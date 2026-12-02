@@ -34,6 +34,7 @@ concurrency:
 permissions:
   contents: read
   actions: read
+  pull-requests: read
 
 jobs:
   test:
@@ -175,6 +176,18 @@ jobs:
             const repo = context.repo.repo;
             const runId = context.runId;
             const current = await github.rest.actions.getWorkflowRun({ owner, repo, run_id: runId });
+            if (context.payload.pull_request?.number) {
+              const pull = await github.rest.pulls.get({
+                owner,
+                repo,
+                pull_number: context.payload.pull_request.number
+              });
+              if (pull.data.head.sha !== current.data.head_sha) {
+                core.notice("El PR avanzó a otro SHA. Se omite el reintento del commit anterior.");
+                core.setOutput("should_retry", "false");
+                return;
+              }
+            }
             const newerRuns = await github.rest.actions.listWorkflowRuns({
               owner,
               repo,
@@ -278,6 +291,18 @@ jobs:
             const repo = context.repo.repo;
             const runId = context.runId;
             const current = await github.rest.actions.getWorkflowRun({ owner, repo, run_id: runId });
+            if (context.payload.pull_request?.number) {
+              const pull = await github.rest.pulls.get({
+                owner,
+                repo,
+                pull_number: context.payload.pull_request.number
+              });
+              if (pull.data.head.sha !== current.data.head_sha) {
+                core.notice("El PR avanzó a otro SHA. Se omite el reintento del commit anterior.");
+                core.setOutput("should_retry", "false");
+                return;
+              }
+            }
             const newerRuns = await github.rest.actions.listWorkflowRuns({
               owner,
               repo,
