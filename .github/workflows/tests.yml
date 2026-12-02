@@ -1,10 +1,37 @@
 name: Desktop tests
 
 on:
+  # El PR ya ejecuta pruebas de la rama feature. No duplicar el mismo commit
+  # con otro workflow disparado por push a esa misma rama.
   push:
-    branches:
-      - "**"
+    branches: [main]
+    paths:
+      - ".github/workflows/**"
+      - "desktop-app/**"
+      - "scripts/**"
+      - "tests/**"
+      - "generador_catalogo.py"
+      - "README.md"
+      - "DESKTOP_APP.md"
   pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/**"
+      - "desktop-app/**"
+      - "scripts/**"
+      - "tests/**"
+      - "generador_catalogo.py"
+      - "README.md"
+      - "DESKTOP_APP.md"
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * *"
+
+# Solo mantener la ejecución más reciente por PR/rama. Evita acumular
+# ejecuciones obsoletas cuando se publican varios commits rápidamente.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -12,48 +39,73 @@ permissions:
 jobs:
   test:
     name: Tests - ${{ matrix.os }} - Python ${{ matrix.python-version }}
+    if: ${{ !matrix.extended || github.event_name != 'pull_request' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
-        os: [macos-latest, windows-latest, ubuntu-latest]
-        python-version: ["3.11", "3.12"]
-    runs-on: ${{ matrix.os }}
+        include:
+          # Verificación rápida para cada PR: las tres plataformas objetivo
+          # usan Python 3.11 y Ubuntu cubre también Python 3.12.
+          - os: ubuntu-latest
+            python-version: "3.11"
+            extended: false
+          - os: ubuntu-latest
+            python-version: "3.12"
+            extended: false
+          - os: macos-latest
+            python-version: "3.11"
+            extended: false
+          - os: windows-latest
+            python-version: "3.11"
+            extended: false
+          # Compatibilidad ampliada en main, ejecución manual y nightly.
+          - os: macos-latest
+            python-version: "3.12"
+            extended: true
+          - os: windows-latest
+            python-version: "3.12"
+            extended: true
     steps:
       - uses: actions/checkout@v6
+        timeout-minutes: 2
       - uses: actions/setup-python@v7
+        timeout-minutes: 3
         with:
           python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: desktop-app/pyproject.toml
       - name: Install root archive-test dependency
-        run: python -m pip install --upgrade pip pytest
+        timeout-minutes: 5
+        run: python -m pip install --retries 3 --timeout 20 pytest
       - name: Test source archive restoration
-        run: python -m pytest -q tests/test_restore_desktop_source.py
-      # The checked-in source is authoritative. Restore the archive only for older commits
-      # that predate desktop-app/; never overwrite reviewed source during a normal build.
+        timeout-minutes: 3
+        run: python -m pytest -q tests/test_restore_desktop_source.py --durations=5
+      # Compatibilidad para commits históricos anteriores a desktop-app/.
+      # En la rama actual el código versionado es la fuente de verdad.
       - name: Restore desktop source from the compatibility archive
         if: ${{ !hashFiles('desktop-app/pyproject.toml') }}
+        timeout-minutes: 3
         run: python scripts/restore_desktop_source.py
       - name: Apply compatibility migration to an archived source
         if: ${{ !hashFiles('desktop-app/pyproject.toml') }}
+        timeout-minutes: 2
         run: python scripts/upgrade_desktop_source.py
       - name: Install desktop application and test dependencies
+        timeout-minutes: 8
         working-directory: desktop-app
-        run: python -m pip install -e ".[dev]"
+        run: python -m pip install --retries 3 --timeout 20 -e ".[dev]"
       - name: Compile desktop application
+        timeout-minutes: 2
         working-directory: desktop-app
         run: python -m compileall -q catalogos_app tests
-      - name: Lint desktop application
+      - name: Lint desktop application and tests
+        timeout-minutes: 3
         working-directory: desktop-app
         run: python -m ruff check catalogos_app tests
       - name: Run desktop application tests
+        timeout-minutes: 8
         working-directory: desktop-app
-        run: python -m pytest -q
-
-      # Permite revisar el árbol ya restaurado y probado, no solo sus fragmentos Base64.
-      - name: Publish restored source for review
-        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
-        uses: actions/upload-artifact@v6
-        with:
-          name: desktop-source-${{ github.sha }}
-          path: desktop-app/
-          include-hidden-files: true
-          retention-days: 3
+        run: python -m pytest -q --durations=10
