@@ -22,34 +22,51 @@ jobs:
       matrix:
         include:
           - os: macos-latest
-            platform: macOS
+            platform: macOS ARM64
             artifact_path: desktop-app/dist/DeLaBuenaCatalogos.app
-            artifact_name: DeLaBuenaCatalogos-macOS
+            artifact_name: DeLaBuenaCatalogos-macOS-ARM64
+          - os: macos-15-intel
+            platform: macOS Intel
+            artifact_path: desktop-app/dist/DeLaBuenaCatalogos.app
+            artifact_name: DeLaBuenaCatalogos-macOS-Intel
           - os: windows-latest
-            platform: Windows
+            platform: Windows x64
             artifact_path: desktop-app/dist/DeLaBuenaCatalogos
-            artifact_name: DeLaBuenaCatalogos-Windows
+            artifact_name: DeLaBuenaCatalogos-Windows-x64
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
+          cache: pip
+          cache-dependency-path: desktop-app/pyproject.toml
       # Prefer the reviewed source tree. The archive is only a fallback for old tags.
       - name: Restore desktop source from the compatibility archive
         if: ${{ !hashFiles('desktop-app/pyproject.toml') }}
+        timeout-minutes: 3
         run: python scripts/restore_desktop_source.py
       - name: Apply compatibility migration to an archived source
         if: ${{ !hashFiles('desktop-app/pyproject.toml') }}
+        timeout-minutes: 2
         run: python scripts/upgrade_desktop_source.py
-      - name: Install desktop application and build dependencies
+      - name: Install desktop application, test and build dependencies
         working-directory: desktop-app
-        timeout-minutes: 8
-        run: python -m pip install --retries 3 --timeout 20 -e ".[build]"
-      - name: Compile and lint desktop application
+        timeout-minutes: 10
+        run: python -m pip install --retries 3 --timeout 20 -e ".[dev,build]"
+      - name: Compile desktop application and original generator
+        working-directory: .
+        timeout-minutes: 2
+        run: python -m py_compile generador_catalogo.py
+      - name: Lint desktop application and tests
         working-directory: desktop-app
-        run: python -m compileall -q catalogos_app && python -m ruff check catalogos_app
+        timeout-minutes: 3
+        run: python -m ruff check catalogos_app tests
+      - name: Run desktop application tests
+        working-directory: desktop-app
+        timeout-minutes: 10
+        run: python -m pytest -q --durations=10
       - name: Build macOS application
         if: runner.os == 'macOS'
         working-directory: desktop-app
@@ -66,3 +83,4 @@ jobs:
           name: ${{ matrix.artifact_name }}
           path: ${{ matrix.artifact_path }}
           if-no-files-found: error
+          retention-days: 14
