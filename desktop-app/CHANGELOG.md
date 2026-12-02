@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.3.5 · Calidad visual y rendimiento de imágenes
+
+- Las fotografías de producto se remuestrean a 300 DPI según su tamaño impreso antes de incrustarlas en el PDF, reduciendo memoria y peso sin ampliar imágenes pequeñas.
+- Se agregan pruebas para impedir filtraciones de costos y precios entre perfiles y para conservar el membrete interno sin leyendas comerciales no deseadas.
+
+
 ## 0.3.4 · Revisión explícita de filas excluidas
 
 - Se distinguen errores estructurales, advertencias y filas excluidas.
