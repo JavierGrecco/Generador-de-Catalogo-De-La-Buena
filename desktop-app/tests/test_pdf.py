@@ -21,6 +21,24 @@ def test_generate_both_pdf_orientations_and_safe_csv(tmp_path: Path):
     csv_path = write_public_csv(result, tmp_path / "public.csv")
     assert vertical.exists() and vertical.stat().st_size > 1000
     assert horizontal.exists() and horizontal.stat().st_size > 1000
+
+    # El rótulo debe quedar separado visualmente del bloque de texto.
+    from pypdf import PdfReader
+
+    positions: dict[str, float] = {}
+
+    def record_description_positions(text, _cm, text_matrix, _font_dict, _font_size):
+        if "Descripción:" in text:
+            positions["heading"] = text_matrix[5]
+        if "Natural & rico" in text:
+            positions["body"] = text_matrix[5]
+
+    for page in PdfReader(vertical).pages:
+        page.extract_text(visitor_text=record_description_positions)
+
+    assert "heading" in positions and "body" in positions
+    assert positions["heading"] - positions["body"] >= 18
+
     csv_text = csv_path.read_text(encoding="utf-8-sig")
     assert "Jugo & manzana" in csv_text
     assert "PRECIO NEGOCIO" not in csv_text
@@ -283,7 +301,7 @@ def test_explicit_seal_mode_does_not_infer_from_legacy_text_or_category(tmp_path
     }
 
 
-def test_internal_pages_restore_original_logo_masthead_and_footer(tmp_path: Path):
+def test_internal_pages_keep_clean_masthead_and_original_footer(tmp_path: Path):
     from PIL import Image
     from pypdf import PdfReader
 
@@ -312,7 +330,8 @@ def test_internal_pages_restore_original_logo_masthead_and_footer(tmp_path: Path
     assert len(reader.pages[1].images) >= 1
     second_page_text = reader.pages[1].extract_text() or ""
     assert "DE LA BUENA" in second_page_text
-    assert "USO INTERNO" in second_page_text
+    assert "USO INTERNO" not in second_page_text
+    assert "INFORMACIÓN COMERCIAL" not in second_page_text
     assert "Catálogo de productos" in second_page_text
 
 
