@@ -24,32 +24,37 @@ Genera catálogos profesionales en PDF a partir de una lista de productos en Exc
 Genera catálogos profesionales en PDF a partir de una lista de productos en Excel. Ordena por categoría y marca, incluye portada, índice, precios, sellos de atributos y dos formatos (vertical y apaisado).
 ## :computer: Aplicación de escritorio
 
-> **De La Buena Catálogos Desktop — v0.3.4**
+> **De La Buena Catálogos Desktop — v0.3.5**
 >
-> Aplicación local para macOS, con compatibilidad prevista para Windows. No es una página web, no inicia un servidor y funciona sin conexión durante el uso normal, después de instalar sus dependencias.
+> Aplicación local para macOS y Windows. No es una página web, no inicia un servidor y funciona sin conexión durante el uso normal, después de instalar sus dependencias.
 >
 > **✨ Conserva lo que ya hacía el generador original y suma herramientas de escritorio**
 >
 > - 🧾 Importación de Excel/CSV y validación de productos, categorías y precios; las filas incompletas y SKU duplicados posteriores se excluyen sin perder los productos válidos.
-> - ✅ Antes de generar, la aplicación solicita confirmar las filas excluidas y registra cada caso en el informe de control. Las filas sin nombre o precio de venta válido se excluyen con advertencias, sin descartar el resto; las categorías vacías usan «Sin categoría».
+> - ✅ Antes de generar, la aplicación solicita confirmar las filas excluidas y registra cada caso en el informe de control.
 > - 🖼️ Detección automática de la carpeta Fotos junto a la planilla y asociación por SKU o referencia.
 > - 🗂️ Portadas por categoría: imagen específica o paleta corporativa histórica de 14 colores.
 > - 🏷️ Sellos gráficos Orgánico, Vegano y Sin TACC, con las reglas históricas de De La Buena activas por defecto y modo explícito opcional.
 > - 💰 **Interno De La Buena es el perfil predeterminado**: conserva Compra, Venta sugerida y Margen declarado cuando existen.
-> - 🛍️ Público y Comercios son perfiles adicionales, no reemplazan el catálogo interno. Los datos internos no se publican en esos perfiles.
+> - 🛍️ Público y Comercios son perfiles adicionales; los datos internos no se publican en esos perfiles.
 > - 📄 PDF vertical y horizontal, índice paginado, descripciones por categoría, previsualización y control de errores.
 > - 📦 El CSV Interno conserva las columnas y valores de origen y agrega RUTA_IMAGEN; Público y Comercios exportan campos filtrados.
+> - 🖼️ Las fotos grandes se optimizan según el tamaño impreso, sin ampliar imágenes pequeñas.
+> - 🖥️ Windows: escalado DPI por monitor, ejecutable con metadatos de versión y paquete ZIP completo con instrucciones.
 > - 🕘 Historial local de generaciones y carpetas de salida que no sobrescriben catálogos anteriores.
 >
 > **🍎 Instalación y uso**
 >
-> La [guía de escritorio](DESKTOP_APP.md) explica cómo iniciar la aplicación desde el código versionado y compilar los paquetes nativos en macOS y Windows.
+> La [guía de escritorio](DESKTOP_APP.md) explica cómo iniciar la aplicación desde el código versionado y obtener los paquetes nativos de macOS y Windows desde GitHub Actions.
 >
-> **🧪 Estado:** versión piloto 0.3.4. La suite contiene 42 pruebas automatizadas. En cada PR se prueban Ubuntu (Python 3.11/3.12), Windows (3.11) y macOS 15 Intel (3.11). Los jobs macOS solo se reintentan hasta 3 veces cuando GitHub los cancela sin asignar runner ni ejecutar pasos; los errores de código no se reintentan. La compatibilidad extendida cubre Windows 3.12. Cada actualización de la rama de prueba activa el empaquetado nativo para macOS ARM64, macOS Intel y Windows x64; los paquetes se descargan desde GitHub Actions cuando el workflow finaliza correctamente. La carpeta desktop-app/ es la fuente de trabajo; el paquete comprimido anterior se conserva como respaldo. Antes de producción hay que validar la planilla, el logo, las fotografías, los sellos y las tipografías reales de De La Buena.
+> **🧪 Estado:** versión piloto 0.3.5. La suite automatizada cubre importación, validación, perfiles comerciales, calidad de PDF y runtime Tcl/Tk. El workflow vuelve a ejecutar pruebas y compilación antes de subir los paquetes macOS ARM64, macOS Intel y Windows x64. Antes de producción hay que completar la revisión de regresión en la MacBook y la primera prueba manual del paquete Windows.
 >
 > [➡️ Ver guía de instalación y uso](DESKTOP_APP.md)
 >
-> [🧪 Protocolo de prueba local en MacBook antes del merge](MACBOOK_TESTING.md)
+> [🧪 Protocolo de regresión en MacBook](MACBOOK_TESTING.md)
+>
+> [🪟 Protocolo de prueba en Windows](WINDOWS_TESTING.md)
+
 ## :sparkles: Características
 
 - Detección automática del archivo de datos (`.xlsx` o `.csv`).
