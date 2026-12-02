@@ -1,6 +1,6 @@
 # Prueba real en MacBook — De La Buena Catálogos Desktop
 
-**Objetivo de esta prueba:** abrir la aplicación de escritorio en tu MacBook, seleccionar tu planilla real y la carpeta de fotografías, y generar un catálogo desde la interfaz. No alcanza con que pasen las pruebas automáticas.
+**Contexto:** la primera entrega 0.3.4 ya se probó en tu MacBook: la aplicación abrió y generó un catálogo. Esta guía es una **prueba de regresión de la versión 0.3.5**, para confirmar las mejoras posteriores con la misma planilla y carpeta de fotografías. No es necesario volver a demostrar desde cero que la app funciona.
 
 **Rama única:** `feature/desktop-app-macos-windows`  
 **Versión piloto:** 0.3.5  
@@ -82,7 +82,7 @@ Compará los PDF nuevos con el catálogo que produce hoy el generador original u
 
 - Cantidad de productos y orden por categoría, marca y producto.
 - Portada general, logo, contacto, portadas de categoría y paleta histórica de 14 colores.
-- Fotografías correctas asociadas por SKU o referencia.
+- Fotografías correctas asociadas por SKU o referencia; revisar que el PDF no se vuelva innecesariamente pesado y que las fotos pequeñas mantengan nitidez.
 - Sellos Orgánico, Vegano y Sin TACC según las reglas históricas de De La Buena.
 - Tamaño, presentación, descripciones y textos introductorios de categoría.
 - Precio de compra/costo, venta sugerida y margen declarado en el perfil Interno.
