@@ -1,11 +1,11 @@
 # De La Buena · Generador de Catálogos (escritorio)
 
 **Versión de trabajo: 0.3.5**  
-Aplicación local para macOS, con preparación y pruebas multiplataforma para Windows. No abre páginas web, no inicia servidores y procesa planillas e imágenes en el equipo.
+Aplicación local para macOS y Windows. No abre páginas web, no inicia servidores y procesa planillas e imágenes en el equipo.
 
 > Se conserva el generador original `generador_catalogo.py` en la raíz del repositorio mientras se valida la paridad de esta aplicación de escritorio.
 >
-> Para probar esta versión en un equipo real antes del merge, seguir el [protocolo de validación en MacBook](../MACBOOK_TESTING.md).
+> Para probar la versión en equipos reales, seguir los [protocolos de validación en MacBook](../MACBOOK_TESTING.md) y [Windows](../WINDOWS_TESTING.md).
 
 ## Qué incluye
 
@@ -61,6 +61,10 @@ python -m pip install --upgrade pip
 python -m pip install -e '.[dev]'
 python -m catalogos_app
 ```
+
+## Probar el paquete Windows
+
+Descargá el artefacto `DeLaBuenaCatalogos-Windows-x64` desde [GitHub Actions](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/workflows/build-desktop.yml). Extraé el artefacto y luego el ZIP de la aplicación que contiene. Conservá completa la carpeta `DeLaBuenaCatalogos`, incluida `_internal`, y abrí `DeLaBuenaCatalogos.exe`. La [guía de prueba en Windows](../WINDOWS_TESTING.md) explica la comprobación con una copia de la planilla y sus fotografías.
 
 ## Ejecutar en Windows
 
@@ -161,7 +165,7 @@ python -m pip install -e ".[dev,build]"
 .\scripts\build_windows.ps1
 ```
 
-La aplicación macOS aún requiere firma y notarización para distribución amplia. El ejecutable Windows debe probarse en una máquina limpia antes de entregarlo a usuarios finales.
+La aplicación macOS aún requiere firma y notarización para distribución amplia. El ZIP Windows incluye metadatos de versión e instrucciones, pero el ejecutable no tiene firma digital ni instalador MSI; debe probarse en un equipo limpio antes de entregarlo a usuarios finales.
 
 ## Configuración y almacenamiento local
 
@@ -180,8 +184,8 @@ Para cambiar la detección de sellos, editar `settings.json` y establecer `"cata
 python -m pytest -q
 ```
 
-La suite de esta revisión contiene **42 pruebas automatizadas**. Incluye importación, fórmulas, atributos booleanos, precios, CSV interno/público, categorías, sellos, imágenes, descripciones extensas, historial y generación vertical/horizontal. En cada PR se prueba Ubuntu (Python 3.11/3.12), Windows (3.11) y macOS 15 Intel (3.11). La compatibilidad extendida cubre Windows 3.12. El empaquetado vuelve a ejecutar la suite en runners nativos para macOS ARM64, macOS Intel y Windows x64.
+La suite automatizada cubre importación, validación, generación de PDF, perfiles comerciales, recursos gráficos y runtime Tcl/Tk. Incluye importación, fórmulas, atributos booleanos, precios, CSV interno/público, categorías, sellos, imágenes, descripciones extensas, historial y generación vertical/horizontal. En cada PR se prueba Ubuntu (Python 3.11/3.12), Windows (3.11) y macOS 15 Intel (3.11). La compatibilidad extendida cubre Windows 3.12. El empaquetado vuelve a ejecutar la suite en runners nativos para macOS ARM64, macOS Intel y Windows x64.
 
 ## Estado del piloto
 
-La versión 0.3.4 recupera funcionalidades de presentación y exportación del generador original, y corrige la validación de filas para que un producto incompleto no impida generar los demás. Sigue siendo necesario probarla con la planilla, el logo, las fotografías, portadas de categoría, sellos y tipografías reales de De La Buena; comparar ambos catálogos con el PDF que utiliza hoy el negocio; y validar los binarios en una MacBook y en Windows.
+La versión 0.3.5 recupera funcionalidades de presentación y exportación del generador original, y corrige la validación de filas para que un producto incompleto no impida generar los demás. Sigue siendo necesario probarla con la planilla, el logo, las fotografías, portadas de categoría, sellos y tipografías reales de De La Buena; comparar ambos catálogos con el PDF que utiliza hoy el negocio; y validar los binarios en una MacBook y en Windows.
