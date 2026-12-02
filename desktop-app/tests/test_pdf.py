@@ -160,8 +160,9 @@ def test_internal_profile_restores_purchase_sale_and_declared_margin(tmp_path: P
 
 
 def test_internal_profile_does_not_fail_when_optional_margin_is_missing(tmp_path: Path):
-    from pypdf import PdfReader
     from catalogos_app.config import DEFAULT_SETTINGS
+
+    from pypdf import PdfReader
 
     source = tmp_path / "sin_margen.csv"
     source.write_text(
@@ -282,9 +283,10 @@ def test_explicit_seal_mode_does_not_infer_from_legacy_text_or_category(tmp_path
 
 
 def test_internal_pages_restore_original_logo_masthead_and_footer(tmp_path: Path):
+    from catalogos_app.config import DEFAULT_SETTINGS
+
     from PIL import Image
     from pypdf import PdfReader
-    from catalogos_app.config import DEFAULT_SETTINGS
 
     source = tmp_path / "products.csv"
     source.write_text(
