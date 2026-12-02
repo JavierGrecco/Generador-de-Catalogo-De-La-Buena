@@ -4,7 +4,7 @@
 
 ## Alcance y estado
 
-De La Buena Catálogos Desktop es una aplicación local para macOS, con compatibilidad multiplataforma en desarrollo para Windows. No es una aplicación web, no inicia un servidor ni requiere servicios en la nube durante el uso normal.
+De La Buena Catálogos Desktop es una aplicación local para macOS y Windows. No es una aplicación web, no inicia un servidor ni requiere servicios en la nube durante el uso normal.
 
 Versión de trabajo: **0.3.5**.
 
@@ -13,6 +13,10 @@ La fuente de la aplicación está versionada directamente en la carpeta desktop-
 ## Probar la aplicación empaquetada en una MacBook
 
 Cada actualización de la rama piloto construye artefactos nativos para Apple Silicon e Intel. Cuando la ejecución [Build desktop packages](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/workflows/build-desktop.yml) termina correctamente, descargá el artefacto de tu arquitectura y seguí el [procedimiento de prueba real en MacBook](MACBOOK_TESTING.md). La aplicación empaquetada incluye Python y sus dependencias: no hace falta instalar Python para generar catálogos desde la interfaz.
+
+## Probar el paquete en Windows
+
+La compilación Windows genera un ZIP autocontenido con la carpeta completa de PyInstaller, un archivo `LEEME.txt`, metadatos de versión y un smoke test del ejecutable que comprueba Tcl y los módulos principales sin abrir la interfaz. Para probarlo en un equipo real, seguí la [guía de prueba en Windows](WINDOWS_TESTING.md). El paquete aún no está firmado digitalmente y puede mostrar una advertencia de SmartScreen.
 
 ## Ejecutar desde el código fuente en macOS
 
@@ -132,7 +136,7 @@ python -m ruff check catalogos_app tests
 python -m pytest -q
 ~~~
 
-La versión 0.3.5 contiene **42 pruebas automatizadas**. En cada PR se valida Ubuntu con Python 3.11 y 3.12, Windows con Python 3.11 y macOS 15 Intel con Python 3.11. Los tres intentos macOS solo se encadenan cuando GitHub cancela el job antes de asignar runner y antes de ejecutar cualquier paso; si el job llega a iniciar y falla Ruff, instalación o pytest, no se reintenta. Una verificación Ubuntu evita reintentar commits que ya fueron reemplazados por una actualización más nueva. La compatibilidad extendida programada/manual comprueba Windows con Python 3.12. El workflow .github/workflows/build-desktop.yml vuelve a ejecutar Ruff y pytest antes de empaquetar macOS ARM64, macOS Intel y Windows x64.
+La versión 0.3.5 incluye pruebas automatizadas de importación, validación, generación de PDF, perfiles comerciales, recursos gráficos y runtime Tcl/Tk. En cada PR se valida Ubuntu con Python 3.11 y 3.12, Windows con Python 3.11 y macOS 15 Intel con Python 3.11. Los tres intentos macOS solo se encadenan cuando GitHub cancela el job antes de asignar runner y antes de ejecutar cualquier paso; si el job llega a iniciar y falla Ruff, instalación o pytest, no se reintenta. Una verificación Ubuntu evita reintentar commits que ya fueron reemplazados por una actualización más nueva. La compatibilidad extendida programada/manual comprueba Windows con Python 3.12. El workflow `.github/workflows/build-desktop.yml` vuelve a ejecutar Ruff y pytest antes de empaquetar macOS ARM64, macOS Intel y Windows x64; en Windows también comprueba los metadatos de versión y arranca el ejecutable con `--self-test`.
 
 ## Antes de producción
 
