@@ -35,6 +35,16 @@ jobs:
       - name: Run desktop application tests
         working-directory: desktop-app
         run: python -m pytest -q
+
+      # Permite revisar el árbol ya restaurado y probado, no solo sus fragmentos Base64.
+      - name: Publish restored source for review
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v6
+        with:
+          name: desktop-source-${{ github.sha }}
+          path: desktop-app/
+          include-hidden-files: true
+          retention-days: 3
       - name: Publish the exact restored source for audit
         if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
         uses: actions/upload-artifact@v6
