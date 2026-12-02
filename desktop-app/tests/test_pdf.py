@@ -49,6 +49,7 @@ def test_commerce_price_is_optional_until_profile_is_selected(tmp_path: Path):
 
 def test_image_lookup_uses_exact_reference_and_extension(tmp_path: Path):
     from PIL import Image
+
     from catalogos_app.images import attach_images
     source = tmp_path / "with_image.csv"
     source.write_text(
@@ -137,6 +138,7 @@ def test_long_product_description_flows_across_multiple_pages(tmp_path: Path):
 
 def test_internal_profile_restores_purchase_sale_and_declared_margin(tmp_path: Path):
     from pypdf import PdfReader
+
     from catalogos_app.config import DEFAULT_SETTINGS
 
     source = tmp_path / "lista_comercios.csv"
@@ -178,6 +180,7 @@ def test_internal_profile_does_not_fail_when_optional_margin_is_missing(tmp_path
 def test_category_cover_assets_and_category_sections_are_preserved(tmp_path: Path):
     from PIL import Image
     from pypdf import PdfReader
+
     from catalogos_app.config import DEFAULT_SETTINGS
 
     source = tmp_path / "products.csv"
@@ -261,8 +264,8 @@ def test_default_seal_detection_matches_original_heuristics(tmp_path: Path):
 
 
 def test_explicit_seal_mode_does_not_infer_from_legacy_text_or_category(tmp_path: Path):
-    from catalogos_app.pdf_generator import _seal_flags
     from catalogos_app.models import Product
+    from catalogos_app.pdf_generator import _seal_flags
 
     product = Product(
         row_number=2,
