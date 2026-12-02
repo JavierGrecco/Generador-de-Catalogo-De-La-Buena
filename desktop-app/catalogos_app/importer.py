@@ -277,7 +277,7 @@ def import_products(path: str | Path) -> ImportResult:
                 "Fila excluida: el precio de venta falta, no es numérico o no es mayor que cero.",
                 "excluded",
             ))
-            row_has_error = True
+            row_should_be_excluded = True
         if row_should_be_excluded:
             continue
 
