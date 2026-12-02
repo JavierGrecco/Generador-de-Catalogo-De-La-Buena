@@ -1,0 +1,46 @@
+# Cambios
+
+## 0.3.3 · Compatibilidad de datos y robustez de imágenes
+
+- Filas sin nombre o precio válido se excluyen con advertencias y no bloquean los productos restantes.
+- Categorías vacías recuperan el fallback histórico Sin categoría.
+- Cambiar de planilla restablece la carpeta de imágenes predeterminada si la nueva ubicación no contiene Fotos/.
+- Los atributos explícitos, incluso los valores negativos, prevalecen sobre inferencias históricas. Se evitan sellos ante negaciones directas y se conserva Org.
+- Se agregan pruebas de integración para generación parcial, exclusiones, categorías e imágenes.
+
+## 0.3.2 · Recuperación de paridad y correcciones de integración
+
+- Se ajustan tipografías, tamaños de título, proporciones de imagen y membrete interior para recuperar el diseño del generador original.
+- Se restaura el logo en las páginas interiores, la banda superior verde, la línea dorada y el pie institucional.
+- Se recupera la barra inferior oscura de contacto en la portada, los iconos y el formato original de teléfonos.
+- Se recupera el fallback histórico `Marca desconocida` para productos sin marca y el orden original por categoría, marca y nombre.
+
+- Se restablece **Interno De La Buena** como perfil predeterminado y se recupera la presentación de Compra, Venta sugerida y Margen declarado, sin fallar cuando alguno de esos campos opcionales está vacío.
+- Se restaura el CSV interno completo del generador anterior: mantiene todas las columnas y valores originales de la planilla y agrega `RUTA_IMAGEN`. Los perfiles Público y Comercios continúan exportando únicamente los campos permitidos.
+- Se recuperan las portadas por categoría: imagen con nombre normalizado si existe y, si no, la paleta corporativa rotativa original de 14 colores.
+- Se recuperan sellos gráficos al lado del nombre del producto y, por defecto, las reglas históricas del generador (detección por nombre/descripción y categorías veganas automáticas). Se ofrece el modo `explicit` como alternativa conservadora configurable.
+- Se recuperan iconos de contacto y tipografía Montserrat opcional, con variantes disponibles y respaldo tipográfico seguro.
+- Se mantiene el índice con páginas, enlaces internos y marcadores de categoría; se mejora la búsqueda de descripciones por categoría para admitir el Excel, la carpeta local de datos o la carpeta de la aplicación.
+- Se recupera la detección automática de una carpeta `Fotos` junto a la planilla cuando el usuario no eligió otra carpeta manualmente.
+- Se elimina una portada de categoría duplicada que se había introducido en la revisión anterior.
+- El restaurador del paquete usa descompresión Zstandard por streaming, compatible con frames sin tamaño declarado, verifica integridad y valida el contenido antes de extraer.
+- Se amplía la suite a 33 pruebas automatizadas con casos de paridad del comportamiento original y normalización de saltos de línea CRLF/LF entre sistemas operativos.
+
+## 0.3.1 · Revisión de calidad
+
+- Corregida la interpretación de booleanos nativos de Excel y valores numéricos 1/0 para atributos verificables.
+- Aplicado redondeo comercial `ROUND_HALF_UP` a importes PDF y CSV.
+- Descripciones largas separadas de la tabla de ficha para permitir paginación real sin `LayoutError`.
+- Interfaz bloquea controles de entrada/opciones durante trabajos en segundo plano y evita que se cambie el contexto de una generación activa.
+- Previsualizaciones con nombres únicos y apertura del visor protegida ante errores del sistema.
+
+## 0.3.0 · Aplicación de escritorio local
+
+- Interfaz gráfica con Tkinter; no requiere navegador ni servidor web.
+- De La Buena configurado como negocio predeterminado.
+- Importación Excel/CSV, normalización de encabezados y validación previa.
+- Importes interpretados con criterio regional argentino y evaluación limitada de fórmulas aritméticas constantes.
+- Atributos comerciales explícitos; los datos vacíos se representan como pendientes.
+- Asociación de imágenes por referencia exacta o SKU, evitando coincidencias ambiguas.
+- Generación PDF vertical/horizontal con índice paginado, enlaces internos y marcadores por categoría.
+- Informe de validación, historial local e integración con pruebas automatizadas.

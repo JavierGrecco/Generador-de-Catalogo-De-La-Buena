@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "de-la-buena-catalogos"
+version = "0.3.3"
+description = "Aplicación local de escritorio para generar catálogos de De La Buena"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "openpyxl>=3.1,<4",
+  "Pillow>=10,<13",
+  "reportlab>=4.0,<5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.6,<1", "pyinstaller>=6.10,<7", "pypdf>=5,<7"]
+
+[project.scripts]
+dela-buena-catalogos = "catalogos_app.ui:main"
+
+[tool.setuptools.packages.find]
+include = ["catalogos_app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E501"]

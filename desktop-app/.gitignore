@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.spec
+*.pyc
+.DS_Store
+desktop.ini
+*.sqlite3
+*.pdf
+*.xlsx
+*.xlsm
+*.csv
+!examples/lista_demo.csv
