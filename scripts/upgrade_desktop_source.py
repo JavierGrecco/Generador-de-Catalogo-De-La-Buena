@@ -148,8 +148,8 @@ def _legacy_seal_flags(product: Product) -> dict[str, bool]:
 def test_empty_category_uses_original_fallback(tmp_path: Path):
     path = tmp_path / "empty_category.csv"
     path.write_text(
-        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\n"
-        ";Jugo A;De La Buena;1500\n",
+        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\\n"
+        ";Jugo A;De La Buena;1500\\n",
         encoding="utf-8",
     )
     result = import_products(path)
@@ -162,10 +162,10 @@ def test_empty_category_uses_original_fallback(tmp_path: Path):
 def test_invalid_product_rows_are_excluded_without_blocking_valid_rows(tmp_path: Path):
     path = tmp_path / "mixed_validity.csv"
     path.write_text(
-        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\n"
-        "Jugos;Jugo válido;De La Buena;1500\n"
-        "Jugos;;De La Buena;1700\n"
-        "Jugos;Jugo sin precio;De La Buena;\n",
+        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\\n"
+        "Jugos;Jugo válido;De La Buena;1500\\n"
+        "Jugos;;De La Buena;1700\\n"
+        "Jugos;Jugo sin precio;De La Buena;\\n",
         encoding="utf-8",
     )
     result = import_products(path)
@@ -181,10 +181,10 @@ def test_generation_continues_with_valid_rows_and_reports_exclusions(tmp_path: P
     monkeypatch.setattr(service, "user_data_dir", lambda: tmp_path / "config" / "DeLaBuenaCatalogos")
     source = tmp_path / "lista_mixta.csv"
     source.write_text(
-        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\n"
-        "Jugos;Jugo válido;De La Buena;1500\n"
-        "Jugos;;De La Buena;1700\n"
-        "Jugos;Jugo sin precio;De La Buena;\n",
+        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\\n"
+        "Jugos;Jugo válido;De La Buena;1500\\n"
+        "Jugos;;De La Buena;1700\\n"
+        "Jugos;Jugo sin precio;De La Buena;\\n",
         encoding="utf-8",
     )
     output = generate_catalogs(source, None, tmp_path / "out", DEFAULT_SETTINGS, "interno")
