@@ -28,7 +28,7 @@ Requiere Python 3.11 o superior.
 ~~~bash
 mkdir -p ~/DeLaBuenaCatalogos
 tar --zstd -xf releases/DeLaBuenaCatalogos-Desktop-src-0.3.0.tar.zst -C ~/DeLaBuenaCatalogos
-cd ~/DeLaBuenaCatalogos/de-la-buena-desktop
+cd ~/DeLaBuenaCatalogos
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
