@@ -333,6 +333,29 @@ class CatalogApp(tk.Tk):
         if not (self.include_portrait.get() or self.include_landscape.get()):
             messagebox.showwarning("Formato requerido", "Seleccioná al menos un formato PDF.")
             return
+        excluded_rows: dict[int, list[str]] = {}
+        for issue in self.result.excluded:
+            excluded_rows.setdefault(issue.row_number, []).append(f"{issue.field}: {issue.message}")
+        if excluded_rows:
+            details = [
+                f"Fila {row}: " + " / ".join(messages)
+                for row, messages in sorted(excluded_rows.items())
+            ]
+            visible_details = details[:8]
+            if len(details) > 8:
+                visible_details.append(f"… y {len(details) - 8} fila(s) más.")
+            confirmed = messagebox.askyesno(
+                "Confirmar filas excluidas",
+                f"Se excluirán {len(excluded_rows)} fila(s) de la planilla. "
+                "Los demás productos válidos sí se incluirán.\n\n"
+                + "\n".join(visible_details)
+                + "\n\n¿Confirmás la generación con estas exclusiones?",
+                icon="warning",
+            )
+            if not confirmed:
+                self._set_report("Generación cancelada. No se creó ningún catálogo.")
+                return
+
         self.settings["catalog"]["portrait"] = self.include_portrait.get()
         self.settings["catalog"]["landscape"] = self.include_landscape.get()
         save_settings(self.settings)
@@ -351,7 +374,8 @@ class CatalogApp(tk.Tk):
             try:
                 output = generate_catalogs(source_path, images_path, output_path,
                                            settings, profile,
-                                           on_progress=lambda message: self.events.put(("status", message)))
+                                           on_progress=lambda message: self.events.put(("status", message)),
+                                           confirm_exclusions=True)
                 self.events.put(("generate_done", output))
             except Exception as exc:
                 self.events.put(("error", str(exc)))
@@ -367,9 +391,17 @@ class CatalogApp(tk.Tk):
                     self.result = payload
                     self.progress.stop()
                     self._set_busy(False)
-                    lines = [f"Productos listos: {len(payload.products)}", f"Errores: {len(payload.errors)}", f"Advertencias: {len(payload.warnings)}", ""]
-                    for issue in payload.errors + payload.warnings:
-                        lines.append(f"[{issue.severity.upper()}] Fila {issue.row_number} · {issue.field}: {issue.message}")
+                    excluded_rows = len({issue.row_number for issue in payload.excluded if issue.row_number > 0})
+                    lines = [
+                        f"Productos listos: {len(payload.products)}",
+                        f"Filas excluidas: {excluded_rows}",
+                        f"Errores: {len(payload.errors)}",
+                        f"Advertencias: {len(payload.warnings)}",
+                        "",
+                    ]
+                    for issue in payload.errors + payload.warnings + payload.excluded:
+                        label = "EXCLUIDA" if issue.severity == "excluded" else issue.severity.upper()
+                        lines.append(f"[{label}] Fila {issue.row_number} · {issue.field}: {issue.message}")
                     if not payload.issues:
                         lines.append("La planilla pasó las validaciones.")
                     self._set_report("\n".join(lines))

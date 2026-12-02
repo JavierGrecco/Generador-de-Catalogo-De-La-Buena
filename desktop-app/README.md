@@ -1,6 +1,6 @@
 # De La Buena · Generador de Catálogos (escritorio)
 
-**Versión de trabajo: 0.3.3**  
+**Versión de trabajo: 0.3.4**  
 Aplicación local para macOS, con preparación y pruebas multiplataforma para Windows. No abre páginas web, no inicia servidores y procesa planillas e imágenes en el equipo.
 
 > Se conserva el generador original `generador_catalogo.py` en la raíz del repositorio mientras se valida la paridad de esta aplicación de escritorio.
@@ -11,7 +11,9 @@ Aplicación local para macOS, con preparación y pruebas multiplataforma para Wi
 - De La Buena como identidad predeterminada: nombre, eslogan, WhatsApp, Instagram y paleta corporativa.
 - Importación de Excel `.xlsx` / `.xlsm` y CSV, con detección de encabezados equivalentes y lectura de formatos numéricos argentinos.
 - Validación previa de columnas, nombres, categorías, precios, SKU repetidos y atributos pendientes.
-- Las filas sin nombre o precio válido se excluyen con una advertencia, sin bloquear los demás productos. Las categorías vacías recuperan el valor histórico «Sin categoría».
+- Las filas sin nombre o precio válido y los SKU duplicados posteriores se excluyen; se conserva la primera aparición y no se bloquean los demás productos válidos.
+- Antes de generar los PDFs, la aplicación muestra las filas excluidas y exige confirmación. El informe JSON conserva cada exclusión por fila y campo.
+- Las categorías vacías recuperan el valor histórico «Sin categoría».
 - Evaluación limitada y segura de fórmulas aritméticas constantes; no se ejecutan fórmulas arbitrarias ni se resuelven referencias a otras celdas.
 - Ordenamiento por categoría, marca y producto, siguiendo el flujo original.
 - **Portadas de categoría recuperadas:** fotografía con nombre normalizado de la categoría cuando existe; en su ausencia, banda con la paleta original de 14 colores.

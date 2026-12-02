@@ -37,7 +37,7 @@ def test_required_columns_report_error(tmp_path: Path):
     assert not result.can_generate
 
 
-def test_duplicate_sku_is_rejected(tmp_path: Path):
+def test_duplicate_sku_excludes_later_row_and_keeps_first(tmp_path: Path):
     path = tmp_path / "duplicate.csv"
     path.write_text(
         "SKU;CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\n"
@@ -47,7 +47,9 @@ def test_duplicate_sku_is_rejected(tmp_path: Path):
     )
     result = import_products(path)
     assert len(result.products) == 1
-    assert any("SKU duplicado" in issue.message for issue in result.errors)
+    assert result.products[0].name == "Jugo A"
+    assert any("SKU duplicado" in issue.message for issue in result.excluded)
+    assert not result.errors
 
 
 def test_bool_values():
@@ -161,5 +163,5 @@ def test_invalid_product_rows_are_excluded_without_blocking_valid_rows(tmp_path:
     result = import_products(path)
     assert result.can_generate
     assert [product.name for product in result.products] == ["Jugo válido"]
-    assert len(result.warnings) >= 2
+    assert len(result.excluded) == 2
     assert not result.errors

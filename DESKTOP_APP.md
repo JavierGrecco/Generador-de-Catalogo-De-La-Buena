@@ -4,7 +4,7 @@
 
 De La Buena Catálogos Desktop es una aplicación local para macOS, con compatibilidad multiplataforma en desarrollo para Windows. No es una aplicación web, no inicia un servidor ni requiere servicios en la nube durante el uso normal.
 
-Versión de trabajo: **0.3.3**.
+Versión de trabajo: **0.3.4**.
 
 La fuente de la aplicación está versionada directamente en la carpeta desktop-app/. Ese directorio es la fuente de verdad para las modificaciones. El generador original generador_catalogo.py de la raíz permanece intacto y puede seguir utilizándose por terminal mientras se valida la nueva interfaz. El archivo comprimido de releases/source-v0.3.2/ se conserva únicamente como respaldo; no debe restaurarse sobre la fuente actual.
 
@@ -105,7 +105,7 @@ Columnas principales:
 | IMAGEN / DESCRIPCION | Opcionales |
 | ORGANICO / VEGANO / SIN TACC | Opcionales; cuando se informan explícitamente tienen prioridad |
 
-Las filas sin nombre o sin precio de venta válido se excluyen con una advertencia; los demás productos pueden continuar hacia la generación. Un encabezado obligatorio ausente o un SKU duplicado se informa como error que debe corregirse. Los campos opcionales se gestionan por separado y no deberían detener por sí solos la generación.
+Las filas sin nombre o sin precio de venta válido se clasifican como excluidas; los demás productos pueden continuar. Cuando un SKU aparece más de una vez, se conserva la primera aparición y las posteriores quedan excluidas. La interfaz muestra las filas afectadas y pide confirmación explícita antes de generar los catálogos definitivos. La capa de servicio también bloquea la generación cuando recibe exclusiones sin confirmación. Un encabezado obligatorio ausente sí es un error estructural que debe corregirse. Los campos opcionales se gestionan por separado.
 
 ## Datos locales y privacidad comercial
 
@@ -124,7 +124,7 @@ python -m ruff check catalogos_app tests
 python -m pytest -q
 ~~~
 
-La versión 0.3.3 contiene **41 pruebas automatizadas**. GitHub Actions ejecuta la matriz de Python 3.11 y 3.12 en Ubuntu, macOS y Windows, y compila/lint antes de ejecutar las pruebas. Los artefactos nativos se generan mediante el workflow .github/workflows/build-desktop.yml en runners macOS y Windows.
+La versión 0.3.4 contiene **42 pruebas automatizadas**. GitHub Actions ejecuta la matriz de Python 3.11 y 3.12 en Ubuntu, macOS y Windows, y compila/lint antes de ejecutar las pruebas. Los artefactos nativos se generan mediante el workflow .github/workflows/build-desktop.yml en runners macOS y Windows.
 
 ## Antes de producción
 

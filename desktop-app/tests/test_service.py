@@ -75,6 +75,19 @@ def test_internal_generation_preserves_full_legacy_csv_columns(tmp_path: Path, m
     assert "7791234567890" in content
     assert "RUTA_IMAGEN" in content
 
+def test_generation_requires_explicit_confirmation_for_excluded_rows(tmp_path: Path):
+    source = tmp_path / "lista_mixta_sin_confirmar.csv"
+    source.write_text(
+        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\n"
+        "Jugos;Jugo válido;De La Buena;1500\n"
+        "Jugos;;De La Buena;1700\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="confirmá explícitamente"):
+        generate_catalogs(source, None, tmp_path / "out", DEFAULT_SETTINGS, "interno")
+    assert not (tmp_path / "out").exists()
+
+
 def test_generation_continues_with_valid_rows_and_reports_exclusions(tmp_path: Path, monkeypatch):
     import json
 
@@ -87,12 +100,14 @@ def test_generation_continues_with_valid_rows_and_reports_exclusions(tmp_path: P
         "Jugos;Jugo sin precio;De La Buena;\n",
         encoding="utf-8",
     )
-    output = generate_catalogs(source, None, tmp_path / "out", DEFAULT_SETTINGS, "interno")
+    output = generate_catalogs(
+        source, None, tmp_path / "out", DEFAULT_SETTINGS, "interno", confirm_exclusions=True
+    )
     assert (output / "catalogo_vertical.pdf").is_file()
     csv_text = (output / "catalogo_completo.csv").read_text(encoding="utf-8-sig")
     assert "Jugo válido" in csv_text
     assert "Jugo sin precio" not in csv_text
     report = json.loads((output / "informe_validacion.json").read_text(encoding="utf-8"))
     assert report["products_ready"] == 1
-    assert len(report["warnings"]) >= 2
+    assert len(report["excluded_rows"]) == 2
     assert report["errors"] == []

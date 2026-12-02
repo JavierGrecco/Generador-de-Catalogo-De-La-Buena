@@ -258,13 +258,13 @@ def import_products(path: str | Path) -> ImportResult:
         name = str(values["name"] or "").strip()
         category = str(values["category"] or "").strip()
         sale_price = parse_decimal(values["sale_price"])
-        row_has_error = False
+        row_should_be_excluded = False
         if not name:
             result.issues.append(Issue(
                 row_number, "PRODUCTOS",
-                "Fila excluida: el producto no tiene nombre.", "warning",
+                "Fila excluida: el producto no tiene nombre.", "excluded",
             ))
-            row_has_error = True
+            row_should_be_excluded = True
         if not category:
             category = "Sin categoría"
             result.issues.append(Issue(
@@ -275,17 +275,17 @@ def import_products(path: str | Path) -> ImportResult:
             result.issues.append(Issue(
                 row_number, "PRECIO VTA SUGERIDO",
                 "Fila excluida: el precio de venta falta, no es numérico o no es mayor que cero.",
-                "warning",
+                "excluded",
             ))
             row_has_error = True
-        if row_has_error:
+        if row_should_be_excluded:
             continue
 
         sku = str(values["sku"] or "").strip()
         if sku:
             sku_key = sku.casefold()
             if sku_key in seen_skus:
-                result.issues.append(Issue(row_number, "SKU", f"SKU duplicado: {sku}.", "error"))
+                result.issues.append(Issue(row_number, "SKU", f"SKU duplicado: {sku}. Se conserva la primera aparición.", "excluded"))
                 continue
             seen_skus.add(sku_key)
 

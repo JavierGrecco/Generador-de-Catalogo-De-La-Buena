@@ -24,13 +24,14 @@ Genera catálogos profesionales en PDF a partir de una lista de productos en Exc
 Genera catálogos profesionales en PDF a partir de una lista de productos en Excel. Ordena por categoría y marca, incluye portada, índice, precios, sellos de atributos y dos formatos (vertical y apaisado).
 ## :computer: Aplicación de escritorio
 
-> **De La Buena Catálogos Desktop — v0.3.3**
+> **De La Buena Catálogos Desktop — v0.3.4**
 >
 > Aplicación local para macOS, con compatibilidad prevista para Windows. No es una página web, no inicia un servidor y funciona sin conexión durante el uso normal, después de instalar sus dependencias.
 >
 > **✨ Conserva lo que ya hacía el generador original y suma herramientas de escritorio**
 >
-> - 🧾 Importación de Excel/CSV y validación de productos, categorías y precios. Las filas sin nombre o precio de venta válido se excluyen con advertencias, sin descartar el resto; las categorías vacías usan «Sin categoría».
+> - 🧾 Importación de Excel/CSV y validación de productos, categorías y precios; las filas incompletas y SKU duplicados posteriores se excluyen sin perder los productos válidos.
+> - ✅ Antes de generar, la aplicación solicita confirmar las filas excluidas y registra cada caso en el informe de control. Las filas sin nombre o precio de venta válido se excluyen con advertencias, sin descartar el resto; las categorías vacías usan «Sin categoría».
 > - 🖼️ Detección automática de la carpeta Fotos junto a la planilla y asociación por SKU o referencia.
 > - 🗂️ Portadas por categoría: imagen específica o paleta corporativa histórica de 14 colores.
 > - 🏷️ Sellos gráficos Orgánico, Vegano y Sin TACC, con las reglas históricas de De La Buena activas por defecto y modo explícito opcional.
@@ -44,7 +45,7 @@ Genera catálogos profesionales en PDF a partir de una lista de productos en Exc
 >
 > La [guía de escritorio](DESKTOP_APP.md) explica cómo iniciar la aplicación desde el código versionado y compilar los paquetes nativos en macOS y Windows.
 >
-> **🧪 Estado:** versión piloto 0.3.3. La suite contiene 41 pruebas automatizadas. GitHub Actions verifica el código versionado con Python 3.11 y 3.12 en macOS, Windows y Ubuntu. La carpeta desktop-app/ es la fuente de trabajo; el paquete comprimido anterior se conserva como respaldo. Antes de producción hay que validar la planilla, el logo, las fotografías, los sellos y las tipografías reales de De La Buena.
+> **🧪 Estado:** versión piloto 0.3.4. La suite contiene 42 pruebas automatizadas. GitHub Actions verifica el código versionado con Python 3.11 y 3.12 en macOS, Windows y Ubuntu. La carpeta desktop-app/ es la fuente de trabajo; el paquete comprimido anterior se conserva como respaldo. Antes de producción hay que validar la planilla, el logo, las fotografías, los sellos y las tipografías reales de De La Buena.
 >
 > [➡️ Ver guía de instalación y uso](DESKTOP_APP.md)
 ## :sparkles: Características

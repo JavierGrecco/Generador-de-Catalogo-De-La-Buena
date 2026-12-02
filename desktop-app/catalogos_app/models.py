@@ -51,5 +51,10 @@ class ImportResult:
         return [issue for issue in self.issues if issue.severity == "warning"]
 
     @property
+    def excluded(self) -> list[Issue]:
+        """Observaciones de filas descartadas del catálogo y pendientes de confirmación."""
+        return [issue for issue in self.issues if issue.severity == "excluded"]
+
+    @property
     def can_generate(self) -> bool:
         return bool(self.products) and not self.errors

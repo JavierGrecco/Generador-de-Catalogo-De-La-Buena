@@ -6,7 +6,7 @@ import json
 import re
 import unicodedata
 from datetime import datetime
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape
@@ -808,6 +808,10 @@ def write_validation_report(result: ImportResult, output: Path) -> Path:
         "warnings": [
             {"row_number": issue.row_number, "field": issue.field, "message": issue.message, "severity": issue.severity}
             for issue in result.warnings
+        ],
+        "excluded_rows": [
+            {"row_number": issue.row_number, "field": issue.field, "message": issue.message, "severity": issue.severity}
+            for issue in result.excluded
         ],
     }
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")

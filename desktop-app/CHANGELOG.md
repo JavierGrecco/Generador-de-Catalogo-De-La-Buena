@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.3.4 · Revisión explícita de filas excluidas
+
+- Se distinguen errores estructurales, advertencias y filas excluidas.
+- Se conservan los productos válidos cuando otras filas no tienen nombre o precio de venta utilizable.
+- En caso de SKU duplicado se conserva la primera aparición y las posteriores quedan excluidas.
+- La interfaz muestra las filas excluidas y solicita confirmación antes de generar los catálogos definitivos.
+- La capa de servicio bloquea la generación si existen exclusiones y no se confirmó expresamente.
+- El informe JSON registra las exclusiones por fila y campo, separadas de errores y advertencias.
+- Se agregan pruebas para la confirmación obligatoria y la trazabilidad de exclusiones.
+
 ## 0.3.3 · Compatibilidad de datos y robustez de imágenes
 
 - Filas sin nombre o precio válido se excluyen con advertencias y no bloquean los productos restantes.

@@ -56,7 +56,7 @@ def validate_profile(result: ImportResult, profile: str) -> list[Issue]:
 
 def generate_catalogs(source: Path, images: Path | None, output_root: Path,
                       settings: dict, profile: str,
-                      on_progress=None) -> Path:
+                      on_progress=None, confirm_exclusions: bool = False) -> Path:
     if profile not in {"interno", "publico", "comercios"}:
         raise ValueError("Seleccioná el perfil Interno, Público o Comercios.")
     result = load_and_validate(source, images)
@@ -67,6 +67,20 @@ def generate_catalogs(source: Path, images: Path | None, output_root: Path,
             + [f"Fila {i.row_number} · {i.field}: {i.message}" for i in profile_errors]
         )
         raise ValueError("La planilla tiene errores que deben corregirse:\n" + messages)
+
+    if result.excluded and not confirm_exclusions:
+        excluded_rows = sorted({issue.row_number for issue in result.excluded if issue.row_number > 0})
+        details = "\n".join(
+            f"Fila {issue.row_number} · {issue.field}: {issue.message}"
+            for issue in result.excluded[:10]
+        )
+        remaining = max(0, len(result.excluded) - 10)
+        if remaining:
+            details += f"\n… y {remaining} observaciones de exclusión más."
+        raise ValueError(
+            f"Hay {len(excluded_rows)} fila(s) con datos excluidos. "
+            "Revisá el informe y confirmá explícitamente antes de generar.\n" + details
+        )
 
     catalog = settings["catalog"]
     if not catalog.get("portrait", True) and not catalog.get("landscape", True):
