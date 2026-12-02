@@ -25,22 +25,23 @@ def test_generate_both_pdf_orientations_and_safe_csv(tmp_path: Path):
     # El rótulo debe quedar separado visualmente del bloque de texto.
     from pypdf import PdfReader
 
-    positions: dict[str, float] = {}
+    def record_description_positions(positions):
+        def visitor(text, canvas_matrix, text_matrix, _font_dict, _font_size):
+            # Suma las transformaciones local y de lienzo para medir coordenadas de página.
+            page_y = canvas_matrix[5] + text_matrix[5]
+            if "Descripción:" in text:
+                positions["heading"] = page_y
+            if "Natural & rico" in text:
+                positions["body"] = page_y
+        return visitor
 
-    def record_description_positions(text, canvas_matrix, text_matrix, _font_dict, _font_size):
-        # ReportLab posiciona cada párrafo con una transformación de lienzo;
-        # sumarla evita comparar coordenadas locales de párrafos distintos.
-        page_y = canvas_matrix[5] + text_matrix[5]
-        if "Descripción:" in text:
-            positions["heading"] = page_y
-        if "Natural & rico" in text:
-            positions["body"] = page_y
-
-    for page in PdfReader(vertical).pages:
-        page.extract_text(visitor_text=record_description_positions)
-
-    assert "heading" in positions and "body" in positions
-    assert positions["heading"] - positions["body"] >= 14
+    # La separación del rótulo debe mantenerse en las dos composiciones.
+    for orientation, pdf_path in (("vertical", vertical), ("horizontal", horizontal)):
+        positions: dict[str, float] = {}
+        for page in PdfReader(pdf_path).pages:
+            page.extract_text(visitor_text=record_description_positions(positions))
+        assert "heading" in positions and "body" in positions, orientation
+        assert positions["heading"] - positions["body"] >= 14, orientation
 
     csv_text = csv_path.read_text(encoding="utf-8-sig")
     assert "Jugo & manzana" in csv_text
