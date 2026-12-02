@@ -103,7 +103,17 @@ def restore(source_dir: Path, destination: Path) -> Path:
         )
 
     try:
-        decompressed = zstandard.ZstdDecompressor().decompress(compressed)
+        # El archivo se genera sin content-size en el encabezado Zstandard.
+        # decompress() falla en ese caso; stream_reader procesa el frame incrementalmente.
+        chunks: list[bytes] = []
+        total_size = 0
+        with zstandard.ZstdDecompressor().stream_reader(io.BytesIO(compressed)) as reader:
+            while chunk := reader.read(1024 * 1024):
+                total_size += len(chunk)
+                if total_size > MAX_UNPACKED_BYTES:
+                    raise ValueError("El contenido descomprimido supera el límite de 100 MiB.")
+                chunks.append(chunk)
+        decompressed = b"".join(chunks)
     except zstandard.ZstdError as exc:
         raise ValueError("El contenido comprimido no es un TAR.ZST válido.") from exc
 
