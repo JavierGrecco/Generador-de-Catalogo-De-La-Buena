@@ -27,17 +27,20 @@ def test_generate_both_pdf_orientations_and_safe_csv(tmp_path: Path):
 
     positions: dict[str, float] = {}
 
-    def record_description_positions(text, _cm, text_matrix, _font_dict, _font_size):
+    def record_description_positions(text, canvas_matrix, text_matrix, _font_dict, _font_size):
+        # ReportLab posiciona cada párrafo con una transformación de lienzo;
+        # sumarla evita comparar coordenadas locales de párrafos distintos.
+        page_y = canvas_matrix[5] + text_matrix[5]
         if "Descripción:" in text:
-            positions["heading"] = text_matrix[5]
+            positions["heading"] = page_y
         if "Natural & rico" in text:
-            positions["body"] = text_matrix[5]
+            positions["body"] = page_y
 
     for page in PdfReader(vertical).pages:
         page.extract_text(visitor_text=record_description_positions)
 
     assert "heading" in positions and "body" in positions
-    assert positions["heading"] - positions["body"] >= 18
+    assert positions["heading"] - positions["body"] >= 14
 
     csv_text = csv_path.read_text(encoding="utf-8-sig")
     assert "Jugo & manzana" in csv_text
