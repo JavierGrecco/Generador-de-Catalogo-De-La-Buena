@@ -56,6 +56,9 @@ jobs:
             coverage: false
     steps:
       - uses: actions/checkout@v6
+      - name: Compile the untouched original generator
+        timeout-minutes: 2
+        run: python -m py_compile generador_catalogo.py
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
@@ -111,10 +114,13 @@ jobs:
   macos_attempt_1:
     name: macOS attempt 1 - Python 3.11
     needs: test
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
+      - name: Compile the untouched original generator
+        timeout-minutes: 2
+        run: python -m py_compile generador_catalogo.py
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
@@ -211,10 +217,13 @@ jobs:
     name: macOS attempt 2 - Python 3.11
     needs: [test, macos_attempt_1, macos_retry_check_1]
     if: ${{ always() && needs.macos_retry_check_1.outputs.should_retry == 'true' }}
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
+      - name: Compile the untouched original generator
+        timeout-minutes: 2
+        run: python -m py_compile generador_catalogo.py
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
@@ -311,10 +320,13 @@ jobs:
     name: macOS attempt 3 - Python 3.11 (final)
     needs: [test, macos_attempt_2, macos_retry_check_2]
     if: ${{ always() && needs.macos_retry_check_2.outputs.should_retry == 'true' }}
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
+      - name: Compile the untouched original generator
+        timeout-minutes: 2
+        run: python -m py_compile generador_catalogo.py
       - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
@@ -392,6 +404,9 @@ jobs:
         os: [windows-latest]
     steps:
       - uses: actions/checkout@v6
+      - name: Compile the untouched original generator
+        timeout-minutes: 2
+        run: python -m py_compile generador_catalogo.py
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
