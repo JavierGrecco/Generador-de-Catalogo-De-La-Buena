@@ -6,7 +6,7 @@ Genera catálogos profesionales en PDF a partir de una lista de productos en Exc
 ![](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white) ![](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=white) ![](https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white) ![](https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white) ![](https://img.shields.io/badge/CSV-217346?style=for-the-badge&logo=csv&logoColor=white) ![](https://img.shields.io/badge/PDF-FF0000?style=for-the-badge&logo=adobeacrobatreader&logoColor=white) ![](https://img.shields.io/badge/License-MPL%202.0-orange?style=for-the-badge)
 
 ## 📋 Tabla de Contenidos
-- [:computer: Aplicación de escritorio (nuevo)](#aplicación-de-escritorio)
+- [:computer: Aplicación de escritorio](#aplicación-de-escritorio)
 - [:sparkles: Características](#características)
 - [:clipboard: Requisitos](#requisitos)
 - [:computer: Instalación por sistema operativo](#instalación-por-sistema-operativo)
@@ -22,9 +22,9 @@ Genera catálogos profesionales en PDF a partir de una lista de productos en Exc
 - [:memo: Notas adicionales](#notas-adicionales)
 
 Genera catálogos profesionales en PDF a partir de una lista de productos en Excel. Ordena por categoría y marca, incluye portada, índice, precios, sellos de atributos y dos formatos (vertical y apaisado).
-## 🖥️ Aplicación de escritorio (nuevo)
+## :computer: Aplicación de escritorio
 
-> **De La Buena Catálogos Desktop — v0.3.0**
+> **De La Buena Catálogos Desktop — v0.3.1**
 >
 > Aplicación local para macOS, con compatibilidad prevista para Windows. No es una página web, no inicia un servidor y puede utilizarse sin conexión una vez instaladas sus dependencias.
 >
@@ -35,14 +35,16 @@ Genera catálogos profesionales en PDF a partir de una lista de productos en Exc
 > - 🏷️ Perfiles **Público** y **Comercios**, con reglas distintas para mostrar precios.
 > - 🔒 Protección de costos y márgenes: no se publican en los catálogos públicos.
 > - ✅ Sellos Orgánico, Vegano y Sin TACC basados en datos explícitos, sin inferirlos desde nombres o descripciones.
-> - 📄 Catálogos PDF vertical y horizontal, índice, previsualización y exportación CSV.
+> - 📄 Catálogos PDF vertical y horizontal, índice paginado, previsualización y exportación CSV.
+> - 🧩 Descripciones extensas con paginación entre páginas y redondeo comercial de importes.
+> - 🪟 Interfaz con controles bloqueados durante los procesos y recuperación de errores.
 > - 🕘 Historial local de generaciones para conservar versiones anteriores.
 >
 > **🍎 Instalación y uso**
 >
 > La nueva [guía de escritorio](DESKTOP_APP.md) explica cómo reconstruir el paquete fuente, ejecutar la aplicación en macOS y Windows, correr las pruebas y preparar los instaladores nativos.
 >
-> **🧪 Estado:** versión piloto de escritorio. La suite de desarrollo contiene 18 pruebas automatizadas; todavía requiere validación con la planilla, el logo y las fotografías reales de De La Buena, además de probar la compilación nativa en macOS y Windows.
+> **🧪 Estado:** versión piloto de escritorio. La suite de desarrollo contiene 22 pruebas automatizadas. GitHub Actions prueba Python 3.11 y 3.12 en macOS, Windows y Linux. todavía requiere validación con la planilla, el logo y las fotografías reales de De La Buena, además de probar la compilación nativa en macOS y Windows.
 >
 > [➡️ Ver guía de instalación y uso](DESKTOP_APP.md)
 

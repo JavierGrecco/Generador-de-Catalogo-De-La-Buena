@@ -2,111 +2,145 @@
 
 ## Alcance
 
-Aplicación local, sin web ni servidor, para De La Buena. macOS es el primer destino; Windows está contemplado mediante scripts y CI. Nombre, eslogan, contactos y colores predeterminados corresponden al negocio.
+Aplicación local, sin web ni servidor, para De La Buena. macOS es el primer destino; Windows está contemplado mediante scripts y compilación nativa. El nombre, eslogan, contactos y colores predeterminados corresponden al negocio.
 
-## Reconstruir el código fuente desde GitHub
+La versión actual es **0.3.1**. Se conserva el generador original por terminal en la raíz del repositorio.
 
-El TAR.ZST está dividido en 11 fragmentos Base64 en `releases/source-v0.3.0/`. Descargá todos, en este orden, sin editarlos:
+## Preparar el código fuente desde GitHub
 
-`part-00.b64, part-01a.b64, part-01b.b64, part-02.b64, part-03.b64, part-04.b64, part-05.b64, part-06a.b64, part-06b.b64, part-07.b64, part-08.b64`
+La fuente de escritorio está versionada en 18 fragmentos Base64 dentro de `releases/source-v0.3.1/`. El script de restauración los une, verifica el SHA-256 y extrae el paquete de forma segura.
+
+SHA-256 esperado del archivo original: `dac2da80939ed01e979f67549ae86958e103f21263088ad966f4704917f3f7a4`.
 
 ### macOS
 
-Desde Terminal:
+Requisitos: Git, Python 3.11 o superior y una distribución de Python que incluya Tcl/Tk.
 
 ```bash
-mkdir -p ~/DeLaBuenaCatalogos
-cd ~/DeLaBuenaCatalogos
-BASE="https://raw.githubusercontent.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/feature/desktop-app-macos-windows/releases/source-v0.3.0"
-: > source.b64
-for n in 00 01a 01b 02 03 04 05 06a 06b 07 08; do
-  curl -fsSL "$BASE/DeLaBuenaCatalogos-Desktop-src-0.3.0.part-$n.b64" >> source.b64
-done
-base64 -D -i source.b64 -o DeLaBuenaCatalogos-Desktop-src-0.3.0.tar.zst
-echo "c483aa6a0c335c359bacb43e6af1160a51ec7edda8e1c504cc909e29a7edd165  DeLaBuenaCatalogos-Desktop-src-0.3.0.tar.zst" | shasum -a 256 -c
-tar --zstd -xf DeLaBuenaCatalogos-Desktop-src-0.3.0.tar.zst
-```
+git clone -b feature/desktop-app-macos-windows https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena.git
+cd Generador-de-Catalogo-De-La-Buena
 
-Luego, en la misma carpeta:
+# Entorno temporal para restaurar el paquete comprimido
+python3 -m venv .restore-venv
+source .restore-venv/bin/activate
+python -m pip install --upgrade pip zstandard
+python scripts/restore_desktop_source.py
+deactivate
 
-```bash
+# Entorno de la aplicación
+cd desktop-app
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
-python -m pip install -e '.[dev]'
+python -m pip install -e ".[dev]"
 python -m catalogos_app
 ```
 
-También está disponible `scripts/run_mac.sh`. Requiere Python 3.11+ y Tkinter. Para compilar:
+También está disponible `scripts/run_mac.sh`, que prepara el entorno de la aplicación y la inicia una vez restaurada la fuente.
+
+### Windows
+
+Requisitos: Git, Python 3.11 o superior con Tcl/Tk habilitado y PowerShell.
+
+```powershell
+git clone -b feature/desktop-app-macos-windows https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena.git
+Set-Location Generador-de-Catalogo-De-La-Buena
+
+# Entorno temporal para restaurar el paquete comprimido
+py -3.11 -m venv .restore-venv
+.\.restore-venv\Scripts\python.exe -m pip install --upgrade pip zstandard
+.\.restore-venv\Scripts\python.exe scripts/restore_desktop_source.py
+
+# Entorno de la aplicación
+Set-Location desktop-app
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.\.venv\Scripts\python.exe -m catalogos_app
+```
+
+Cuando la PR se integre a `main`, se podrá clonar el repositorio sin especificar la rama.
+
+## Construir la aplicación nativa
+
+La compilación se debe realizar en el sistema operativo de destino.
+
+### macOS
+
+Desde `desktop-app`, con el entorno virtual activado:
 
 ```bash
 chmod +x scripts/build_mac.sh
 ./scripts/build_mac.sh
 ```
 
-La app aún no está firmada ni notarizada.
+El resultado es `dist/DeLaBuenaCatalogos.app`. Esta primera compilación no está firmada ni notarizada; macOS puede mostrar advertencias al abrirla.
 
 ### Windows
 
-En PowerShell:
-
-```powershell
-$base = "https://raw.githubusercontent.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/feature/desktop-app-macos-windows/releases/source-v0.3.0"
-$ids = @("00","01a","01b","02","03","04","05","06a","06b","07","08")
-$parts = foreach ($id in $ids) {
-    (Invoke-WebRequest "$base/DeLaBuenaCatalogos-Desktop-src-0.3.0.part-$id.b64").Content.Trim()
-}
-$encoded = $parts -join ""
-[IO.File]::WriteAllBytes("DeLaBuenaCatalogos-Desktop-src-0.3.0.tar.zst", [Convert]::FromBase64String($encoded))
-(Get-FileHash .\DeLaBuenaCatalogos-Desktop-src-0.3.0.tar.zst -Algorithm SHA256).Hash.ToLower()
-```
-
-El hash debe ser `c483aa6a0c335c359bacb43e6af1160a51ec7edda8e1c504cc909e29a7edd165`. Extraé el TAR.ZST con 7-Zip actualizado con soporte Zstandard. Luego:
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
-python -m catalogos_app
-```
-
-Para construir el ejecutable:
+Desde `desktop-app`, en PowerShell:
 
 ```powershell
 .\scripts\build_windows.ps1
 ```
 
-La compilación debe realizarse en el sistema operativo de destino. No hay todavía binarios firmados o publicados.
+El resultado es `dist\DeLaBuenaCatalogos\DeLaBuenaCatalogos.exe` y sus dependencias.
+
+Los workflows de GitHub Actions prueban la aplicación con Python 3.11 y 3.12 en Ubuntu, macOS y Windows. La compilación nativa de paquetes se puede iniciar manualmente o mediante una etiqueta `desktop-v*`; los artefactos de CI no sustituyen la firma/notarización para distribución pública.
 
 ## Uso
 
-1. Elegir un Excel o CSV.
-2. Seleccionar la carpeta de fotos (por defecto `assets/Fotos`).
-3. Revisar errores y advertencias.
-4. Elegir perfil Público o Comercios.
-5. Seleccionar formato vertical y/o horizontal.
-6. Generar y previsualizar los documentos.
+1. Elegir una planilla Excel (.xlsx/.xlsm) o CSV.
+2. Seleccionar la carpeta de fotos; por defecto se propone `assets/Fotos`.
+3. Revisar los errores y advertencias antes de generar.
+4. Elegir el perfil **Público** o **Comercios**.
+5. Seleccionar el formato vertical, horizontal o ambos.
+6. Generar, abrir la previsualización y revisar los documentos.
 7. Abrir la carpeta de salida.
+
+### Datos de productos
 
 Columnas obligatorias: `PRODUCTOS`, `CATEGORIA`, `PRECIO VTA SUGERIDO`.
 
-Opcionales: `SKU`, `MARCAS`, `PRECIO COMERCIO`/`PRECIO MAYORISTA`, `PRECIO NEGOCIO`, `GANANCIA`, `TAMAÑO`, `PRESENTACION`, `IMAGEN`, `DESCRIPCION`, `ORGANICO`, `VEGANO`, `SIN TACC`.
+Columnas opcionales: `SKU`, `MARCAS`, `PRECIO COMERCIO` o `PRECIO MAYORISTA`, `PRECIO NEGOCIO`, `GANANCIA`, `TAMAÑO`, `PRESENTACION`, `IMAGEN`, `DESCRIPCION`, `ORGANICO`, `VEGANO`, `SIN TACC`.
 
-Comercios exige un precio comercial explícito para cada producto. Costos y márgenes no se publican. Atributos sin valor quedan pendientes.
+El perfil Comercios exige un precio comercial explícito para cada producto. No reutiliza automáticamente el precio público como precio mayorista. Costos y márgenes son internos y no se publican en los PDF ni en el CSV público.
 
-## Datos locales
+Los atributos se muestran solo cuando la planilla los declara afirmativamente. Los valores booleanos de Excel (Sí/No y TRUE/FALSE) se interpretan correctamente; un campo vacío queda pendiente y nunca se deduce por el texto del producto.
 
-Configuración e historial SQLite:
+### Fotografías
+
+Se recomienda nombrar las imágenes mediante el SKU estable del producto. También se admite la referencia declarada en la columna `IMAGEN`. Las coincidencias ambiguas se informan: no se selecciona una foto arbitrariamente.
+
+### PDF, precios e historial
+
+- Se generan versiones vertical y horizontal.
+- El índice indica las páginas de inicio de cada categoría y permite navegación interna.
+- Las descripciones largas pueden continuar en páginas siguientes.
+- Los importes se redondean a dos decimales con regla comercial (`ROUND_HALF_UP`).
+- Cada generación conserva su carpeta con fecha y hora; no sobrescribe catálogos anteriores.
+- La previsualización usa nombres temporales únicos y no se registra como catálogo definitivo.
+
+## Datos almacenados localmente
+
+La configuración y el historial SQLite se guardan en el directorio de datos del usuario:
+
 - macOS: `~/Library/Application Support/DeLaBuenaCatalogos/`
-- Windows: `%APPDATA%/DeLaBuenaCatalogos/`
+- Windows: `%APPDATA%\DeLaBuenaCatalogos\`
 
-Las salidas se organizan por fecha/hora para no sobrescribir catálogos anteriores.
+No se requiere un servidor ni una cuenta en la nube para el uso normal.
 
-## Desarrollo
+## Pruebas y desarrollo
+
+Desde `desktop-app`:
 
 ```bash
-python -m pip install -e '.[dev]'
+python -m pip install -e ".[dev]"
 python -m pytest -q
 ```
 
-La suite v0.3.0 contiene 18 pruebas. Validar datos reales, diseño y compilaciones nativas antes de producción.
+La versión 0.3.1 incluye 22 pruebas automatizadas. GitHub Actions restaura el paquete y verifica el SHA-256 antes de ejecutar la matriz multiplataforma.
+
+## Estado antes de producción
+
+La aplicación es un piloto funcional, no un instalador de producción ya validado. Antes de usarla comercialmente se debe probar con la planilla vigente, logo, tipografías y fotografías reales de De La Buena; revisar los PDFs finales y validar los empaquetados en los equipos macOS y Windows de destino. La aplicación macOS todavía requiere firma/notarización.
