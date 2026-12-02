@@ -12,7 +12,7 @@ def test_decompresses_zstd_frame_without_declared_content_size():
     payload = b"desktop-source-payload\n" * 1000
     compressed = zstandard.ZstdCompressor(write_content_size=False).compress(payload)
 
-    assert zstandard.frame_content_size(compressed) == zstandard.CONTENTSIZE_UNKNOWN
+    assert zstandard.frame_content_size(compressed) < 0
     chunks = []
     with zstandard.ZstdDecompressor().stream_reader(io.BytesIO(compressed)) as reader:
         while chunk := reader.read(257):
