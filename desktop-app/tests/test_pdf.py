@@ -49,6 +49,70 @@ def test_generate_both_pdf_orientations_and_safe_csv(tmp_path: Path):
     assert "PRECIO PUBLICO" in csv_text
     assert "Pendiente" in csv_text
 
+def test_public_and_commerce_pdfs_never_expose_internal_prices(tmp_path: Path):
+    from pypdf import PdfReader
+
+    source = tmp_path / "separation.csv"
+    source.write_text(
+        "CATEGORIA;PRODUCTOS;PRECIO VTA SUGERIDO;PRECIO NEGOCIO;PRECIO COMERCIO\\n"
+        "Jugos;Jugo de manzana;9876;1234;5555\\n",
+        encoding="utf-8",
+    )
+    result = import_products(source)
+    assert result.can_generate
+
+    public_pdf = generate_pdf(
+        result, DEFAULT_SETTINGS, tmp_path / "public.pdf",
+        orientation="vertical", profile="publico",
+    )
+    commerce_pdf = generate_pdf(
+        result, DEFAULT_SETTINGS, tmp_path / "commerce.pdf",
+        orientation="vertical", profile="comercios",
+    )
+    public_text = "\\n".join(page.extract_text() or "" for page in PdfReader(public_pdf).pages)
+    commerce_text = "\\n".join(page.extract_text() or "" for page in PdfReader(commerce_pdf).pages)
+
+    assert "9.876" in public_text
+    assert "1.234" not in public_text
+    assert "5.555" not in public_text
+    assert "Compra" not in public_text
+    assert "5.555" in commerce_text
+    assert "1.234" not in commerce_text
+    assert "9.876" not in commerce_text
+    assert "Venta sugerida" not in commerce_text
+
+
+def test_product_photos_are_resampled_to_print_resolution_without_upscaling(tmp_path: Path):
+    import io
+
+    from PIL import Image as PILImage
+    from reportlab.lib.units import cm
+
+    from catalogos_app.pdf_generator import IMAGE_RENDER_DPI, _resize_image
+
+    large = tmp_path / "large.png"
+    PILImage.new("RGB", (4000, 3000), "green").save(large)
+    flowable = _resize_image(large, 3.5 * cm, 3.5 * cm)
+
+    image_buffer = flowable._catalog_image_buffer
+    image_buffer.seek(0)
+    with PILImage.open(io.BytesIO(image_buffer.getvalue())) as embedded:
+        max_width = round(3.5 * cm / 72 * IMAGE_RENDER_DPI)
+        max_height = round(3.5 * cm / 72 * IMAGE_RENDER_DPI)
+        assert embedded.width <= max_width
+        assert embedded.height <= max_height
+        assert embedded.width > 100
+        assert embedded.height > 100
+
+    small = tmp_path / "small.png"
+    PILImage.new("RGB", (80, 40), "blue").save(small)
+    small_flowable = _resize_image(small, 3.5 * cm, 3.5 * cm)
+    small_buffer = small_flowable._catalog_image_buffer
+    small_buffer.seek(0)
+    with PILImage.open(io.BytesIO(small_buffer.getvalue())) as embedded:
+        assert embedded.size == (80, 40)
+
+
 
 def test_commerce_price_is_optional_until_profile_is_selected(tmp_path: Path):
     source = tmp_path / "products_b2b.csv"
