@@ -15,7 +15,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "ruff>=0.6,<1", "pyinstaller>=6.10,<7", "pypdf>=5,<7"]
+dev = ["pytest>=8,<10", "pytest-cov>=5,<7", "ruff>=0.6,<1", "pypdf>=5,<7"]
+build = ["pyinstaller>=6.10,<7"]
 
 [project.scripts]
 dela-buena-catalogos = "catalogos_app.ui:main"
