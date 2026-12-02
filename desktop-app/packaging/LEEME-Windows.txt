@@ -1,0 +1,27 @@
+DE LA BUENA CATALOGOS 0.3.5
+Aplicacion de escritorio para Windows 10/11 de 64 bits.
+
+PRIMER INICIO
+1. Extrae la carpeta DeLaBuenaCatalogos completa del ZIP.
+2. No muevas ni borres archivos de la carpeta interna.
+3. Abre DeLaBuenaCatalogos.exe con doble clic.
+
+USO
+- Selecciona tu planilla Excel o CSV.
+- Selecciona la carpeta Fotos o deja que la aplicacion detecte la carpeta Fotos junto a la planilla.
+- Valida, previsualiza y genera el catalogo.
+- La salida predeterminada se guarda en Documentos\De La Buena\Catalogos.
+
+DATOS Y PRIVACIDAD
+La aplicacion guarda su configuracion e historial en %APPDATA%\DeLaBuenaCatalogos.
+Las planillas, fotografias y catalogos permanecen localmente en tu computadora.
+El CSV del perfil Interno contiene informacion comercial confidencial.
+
+SEGURIDAD
+Este paquete piloto no esta firmado digitalmente. Windows puede mostrar una advertencia de Microsoft Defender SmartScreen.
+Solo ejecutes programas obtenidos del repositorio oficial de De La Buena y de la ejecucion de compilacion correspondiente.
+No desactives Microsoft Defender ni la proteccion global de Windows para usar esta aplicacion.
+
+SOPORTE DEL PILOTO
+Informa la version de Windows, si la aplicacion abrio, si detecto Fotos y si pudo generar ambos PDF.
+No compartas planillas, fotos, precios ni catalogos comerciales privados.
