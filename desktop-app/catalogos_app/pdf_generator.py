@@ -363,11 +363,8 @@ def _draw_header(settings: dict[str, Any], primary: colors.HexColor,
         canvas.setFont(_FONT_BOLD, 12)
         canvas.drawString(2.3 * cm, height - 1.1 * cm, business.get("name", "De La Buena").upper())
 
-        if profile == "interno":
-            canvas.setFillColor(colors.HexColor("#f3d5d5"))
-            canvas.setFont(_FONT_BOLD, 7.2)
-            canvas.drawRightString(width - 1.25 * cm, height - 1.05 * cm, "USO INTERNO · INFORMACIÓN COMERCIAL")
-        elif profile == "comercios":
+        # El perfil interno se identifica por su contenido, no por una leyenda en el membrete.
+        if profile == "comercios":
             canvas.setFillColor(colors.white)
             canvas.setFont(_FONT_REGULAR, 8)
             canvas.drawRightString(width - 1.25 * cm, height - 1.05 * cm, "CATÁLOGO PARA COMERCIOS")
@@ -666,7 +663,8 @@ def generate_pdf(result: ImportResult, settings: dict[str, Any], output: Path, *
                                        backColor=colors.HexColor(CARD_BACKGROUND), borderColor=colors.HexColor("#e1e5e0"),
                                        borderWidth=0.35, borderPadding=5, spaceAfter=5),
         "description_title": ParagraphStyle("DescriptionTitle", parent=base["Normal"], fontName=_FONT_BOLD,
-                                             fontSize=8.5, leading=11, textColor=primary, spaceBefore=2),
+                                             fontSize=8.5, leading=11, textColor=primary,
+                                             spaceBefore=2, spaceAfter=0.25 * cm),
         "placeholder": ParagraphStyle("Placeholder", parent=base["Normal"], fontName=_FONT_ITALIC,
                                        fontSize=8, leading=10, textColor=colors.HexColor("#999999")),
         "badges": ParagraphStyle("Badges", parent=base["Normal"], fontName=_FONT_BOLD,
