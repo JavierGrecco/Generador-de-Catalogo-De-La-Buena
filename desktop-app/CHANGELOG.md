@@ -1,9 +1,12 @@
 # Cambios
 
-## 0.3.5 · Calidad visual y rendimiento de imágenes
+## 0.3.5 · Calidad visual, rendimiento y preparación Windows
 
-- Las fotografías de producto se remuestrean a 300 DPI según su tamaño impreso antes de incrustarlas en el PDF, reduciendo memoria y peso sin ampliar imágenes pequeñas.
-- Se agregan pruebas para impedir filtraciones de costos y precios entre perfiles y para conservar el membrete interno sin leyendas comerciales no deseadas.
+- Las fotos grandes se remuestrean a un máximo de 300 DPI según su tamaño impreso; las fotos pequeñas no se amplían.
+- Se agregan pruebas del espacio de `Descripción:` en PDF vertical y horizontal, de separación de precios entre perfiles y de resolución de imágenes.
+- Windows: escalado DPI por monitor, fuente monoespaciada portable y metadatos de versión en el ejecutable.
+- El paquete Windows se distribuye como ZIP autocontenido con instrucciones; el pipeline comprueba dependencias, versión del EXE y arranque empaquetado con un smoke test sin ventana.
+- Se incorpora una guía para probar el paquete en un equipo Windows real.
 
 
 ## 0.3.4 · Revisión explícita de filas excluidas
