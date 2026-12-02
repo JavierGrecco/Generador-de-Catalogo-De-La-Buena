@@ -11,7 +11,7 @@ El código fuente de la versión 0.3.0 está en releases/DeLaBuenaCatalogos-Desk
 ~~~bash
 mkdir -p ~/DeLaBuenaCatalogos
 tar --zstd -xf releases/DeLaBuenaCatalogos-Desktop-src-0.3.0.tar.zst -C ~/DeLaBuenaCatalogos
-cd ~/DeLaBuenaCatalogos/de-la-buena-desktop
+cd ~/DeLaBuenaCatalogos
 ~~~
 
 ## macOS
