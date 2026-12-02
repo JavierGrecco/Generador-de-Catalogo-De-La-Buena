@@ -1,9 +1,9 @@
 name: Desktop tests
 
 on:
-  # Los PR ya validan la rama feature; no lanzar un segundo workflow por push.
+  # Ejecutar también al actualizar la rama de trabajo mediante commits directos.
   push:
-    branches: [main]
+    branches: [main, feature/desktop-app-macos-windows]
     paths:
       - ".github/workflows/**"
       - "desktop-app/**"
