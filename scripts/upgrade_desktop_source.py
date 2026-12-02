@@ -108,8 +108,8 @@ def _key(value: str) -> str:
     seal_function = """def _has_non_negated_claim(text: str, pattern: str) -> bool:
     # Return True when an attribute mention is not directly negated.
     negative_prefix = re.compile(
-        r"\\bNO\\s+(?:(?:ES|RESULTA|APTO|APTA|PARA|UN|UNA|PRODUCTO|ALIMENTO|"
-        r"CONTIENE|PRESENTA|TIENE)\\s+){0,6}$"
+        r"\bNO\s+(?:(?:ES|RESULTA|APTO|APTA|PARA|UN|UNA|PRODUCTO|ALIMENTO|"
+        r"CONTIENE|PRESENTA|TIENE)\s+){0,6}$"
     )
     for match in re.finditer(pattern, text):
         prefix = text[max(0, match.start() - 64):match.start()]
@@ -124,10 +124,10 @@ def _legacy_seal_flags(product: Product) -> dict[str, bool]:
         "NFKD", f"{product.name} {product.description}"
     )
     text = "".join(char for char in text if not unicodedata.combining(char)).upper()
-    organic_inferred = _has_non_negated_claim(text, r"\\bORGANIC[OA]S?\\b|\\bORG\\.")
-    vegan_inferred = _has_non_negated_claim(text, r"\\bVEGAN[OA]S?\\b")
+    organic_inferred = _has_non_negated_claim(text, r"\bORGANIC[OA]S?\b|\bORG\.")
+    vegan_inferred = _has_non_negated_claim(text, r"\bVEGAN[OA]S?\b")
     gluten_free_inferred = _has_non_negated_claim(
-        text, r"\\b(?:SIN GLUTEN|SIN TACC|APTO CELIACOS)\\b"
+        text, r"\b(?:SIN GLUTEN|SIN TACC|APTO CELIACOS)\b"
     )
     vegan_inferred = vegan_inferred or product.category.upper() in LEGACY_VEGAN_CATEGORIES
     organic = product.organic if product.organic is not None else organic_inferred
@@ -149,8 +149,8 @@ def _legacy_seal_flags(product: Product) -> dict[str, bool]:
 def test_empty_category_uses_original_fallback(tmp_path: Path):
     path = tmp_path / "empty_category.csv"
     path.write_text(
-        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\\n"
-        ";Jugo A;De La Buena;1500\\n",
+        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\n"
+        ";Jugo A;De La Buena;1500\n",
         encoding="utf-8",
     )
     result = import_products(path)
@@ -163,10 +163,10 @@ def test_empty_category_uses_original_fallback(tmp_path: Path):
 def test_invalid_product_rows_are_excluded_without_blocking_valid_rows(tmp_path: Path):
     path = tmp_path / "mixed_validity.csv"
     path.write_text(
-        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\\n"
-        "Jugos;Jugo válido;De La Buena;1500\\n"
-        "Jugos;;De La Buena;1700\\n"
-        "Jugos;Jugo sin precio;De La Buena;\\n",
+        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\n"
+        "Jugos;Jugo válido;De La Buena;1500\n"
+        "Jugos;;De La Buena;1700\n"
+        "Jugos;Jugo sin precio;De La Buena;\n",
         encoding="utf-8",
     )
     result = import_products(path)
@@ -182,10 +182,10 @@ def test_generation_continues_with_valid_rows_and_reports_exclusions(tmp_path: P
     monkeypatch.setattr(service, "user_data_dir", lambda: tmp_path / "config" / "DeLaBuenaCatalogos")
     source = tmp_path / "lista_mixta.csv"
     source.write_text(
-        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\\n"
-        "Jugos;Jugo válido;De La Buena;1500\\n"
-        "Jugos;;De La Buena;1700\\n"
-        "Jugos;Jugo sin precio;De La Buena;\\n",
+        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\n"
+        "Jugos;Jugo válido;De La Buena;1500\n"
+        "Jugos;;De La Buena;1700\n"
+        "Jugos;Jugo sin precio;De La Buena;\n",
         encoding="utf-8",
     )
     output = generate_catalogs(source, None, tmp_path / "out", DEFAULT_SETTINGS, "interno")
@@ -273,9 +273,9 @@ def test_resolve_images_folder_resets_to_fallback_when_new_source_has_no_fotos(t
     replace_once(root / "README.md", "Versión de trabajo: 0.3.2", "Versión de trabajo: 0.3.3")
     replace_once(
         root / "README.md",
-        "- Validación previa de columnas, nombres, categorías, precios, SKU repetidos y atributos pendientes.\\n",
-        "- Validación previa de columnas, nombres, categorías, precios, SKU repetidos y atributos pendientes.\\n"
-        "- Las filas sin nombre o precio válido se excluyen con una advertencia, sin bloquear los demás productos. Las categorías vacías recuperan el valor histórico «Sin categoría».\\n",
+        "- Validación previa de columnas, nombres, categorías, precios, SKU repetidos y atributos pendientes.\n",
+        "- Validación previa de columnas, nombres, categorías, precios, SKU repetidos y atributos pendientes.\n"
+        "- Las filas sin nombre o precio válido se excluyen con una advertencia, sin bloquear los demás productos. Las categorías vacías recuperan el valor histórico «Sin categoría».\n",
     )
     replace_once(root / "README.md", "Marca (si falta, se muestra “Marca no informada”)", "Marca (si falta, se muestra “Marca desconocida”)")
     replace_once(root / "README.md", "33 pruebas automatizadas", "41 pruebas automatizadas")
@@ -287,14 +287,14 @@ def test_resolve_images_folder_resets_to_fallback_when_new_source_has_no_fotos(t
     )
 
     changelog = root / "CHANGELOG.md"
-    marker = "## 0.3.2 · Recuperación de paridad y correcciones de integración\\n"
+    marker = "## 0.3.2 · Recuperación de paridad y correcciones de integración\n"
     addition = (
-        "## 0.3.3 · Compatibilidad de datos y robustez de imágenes\\n\\n"
-        "- Filas sin nombre o precio válido se excluyen con advertencias y no bloquean los productos restantes.\\n"
-        "- Categorías vacías recuperan el fallback histórico Sin categoría.\\n"
-        "- Cambiar de planilla restablece la carpeta de imágenes predeterminada si la nueva ubicación no contiene Fotos/.\\n"
-        "- Los atributos explícitos, incluso los valores negativos, prevalecen sobre inferencias históricas. Se evitan sellos ante negaciones directas y se conserva Org.\\n"
-        "- Se agregan pruebas de integración para generación parcial, exclusiones, categorías e imágenes.\\n\\n"
+        "## 0.3.3 · Compatibilidad de datos y robustez de imágenes\n\n"
+        "- Filas sin nombre o precio válido se excluyen con advertencias y no bloquean los productos restantes.\n"
+        "- Categorías vacías recuperan el fallback histórico Sin categoría.\n"
+        "- Cambiar de planilla restablece la carpeta de imágenes predeterminada si la nueva ubicación no contiene Fotos/.\n"
+        "- Los atributos explícitos, incluso los valores negativos, prevalecen sobre inferencias históricas. Se evitan sellos ante negaciones directas y se conserva Org.\n"
+        "- Se agregan pruebas de integración para generación parcial, exclusiones, categorías e imágenes.\n\n"
     )
     current = changelog.read_text(encoding="utf-8")
     if addition.strip() not in current:
@@ -303,11 +303,11 @@ def test_resolve_images_folder_resets_to_fallback_when_new_source_has_no_fotos(t
         changelog.write_text(current.replace(marker, addition + marker, 1), encoding="utf-8")
 
     checklist = root / "CHECKLIST_PILOTO.md"
-    needle = "- [ ] Revisar productos con SKU vacío o repetido.\\n"
+    needle = "- [ ] Revisar productos con SKU vacío o repetido.\n"
     extra = (
-        "- [ ] Confirmar que filas sin nombre/precio se excluyan con advertencia sin bloquear productos válidos.\\n"
-        "- [ ] Confirmar el fallback de categoría Sin categoría.\\n"
-        "- [ ] Cambiar entre planillas de carpetas distintas y verificar que no se reutilicen fotos anteriores.\\n"
+        "- [ ] Confirmar que filas sin nombre/precio se excluyan con advertencia sin bloquear productos válidos.\n"
+        "- [ ] Confirmar el fallback de categoría Sin categoría.\n"
+        "- [ ] Cambiar entre planillas de carpetas distintas y verificar que no se reutilicen fotos anteriores.\n"
     )
     current = checklist.read_text(encoding="utf-8")
     if extra.strip() not in current:
