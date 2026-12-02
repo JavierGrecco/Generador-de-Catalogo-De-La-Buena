@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install archive dependency
-        run: python -m pip install --upgrade pip zstandard
+        run: python -m pip install --upgrade pip zstandard pytest
       - name: Test source archive restoration
         run: python -m pytest -q tests/test_restore_desktop_source.py
       - name: Restore and verify desktop source
