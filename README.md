@@ -1,225 +1,90 @@
-# Generador-de-Catalogo-De-La-Buena
-Genera catálogos profesionales en PDF a partir de una lista de productos en Excel. Ordena por categoría y marca, incluye portada, índice, precios, sellos de atributos y dos formatos (vertical y apaisado).
+# Generador de Catálogos De La Buena
 
-# Generador-de-Catalogo-De-La-Buena
+Aplicación local para generar catálogos comerciales en PDF a partir de planillas Excel o CSV. Se conserva el generador original por terminal y se suma una aplicación de escritorio con prioridad macOS y compatibilidad prevista para Windows.
 
-![](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white) ![](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=white) ![](https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white) ![](https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white) ![](https://img.shields.io/badge/CSV-217346?style=for-the-badge&logo=csv&logoColor=white) ![](https://img.shields.io/badge/PDF-FF0000?style=for-the-badge&logo=adobeacrobatreader&logoColor=white) ![](https://img.shields.io/badge/License-MPL%202.0-orange?style=for-the-badge)
+## Aplicación de escritorio
 
-## 📋 Tabla de Contenidos
-- [:sparkles: Características](#características)
-- [:clipboard: Requisitos](#requisitos)
-- [:computer: Instalación por sistema operativo](#instalación-por-sistema-operativo)
-- [:computer: Windows](#windows)
-- [:computer: Linux](#linux)
-- [:computer: macOS](#macos)
-- [:file_folder: Estructura de archivos](#estructura-de-archivos)
-- [:bar_chart: Formato de los datos](#formato-de-los-datos)
-- [:page_facing_up: Archivo de descripciones por categoría (opcional)](#archivo-de-descripciones-por-categoría-opcional)
-- [:rocket: Uso](#uso)
-- [:package: Resultados](#resultados)
-- [:art: Personalización](#personalización)
-- [:memo: Notas adicionales](#notas-adicionales)
+La primera entrega de escritorio está disponible en [releases/DeLaBuenaCatalogos-Desktop-src-0.3.0.tar.zst](releases/DeLaBuenaCatalogos-Desktop-src-0.3.0.tar.zst). Incluye código fuente, pruebas, scripts de ejecución y construcción, ejemplos y workflows de GitHub Actions.
 
-Genera catálogos profesionales en PDF a partir de una lista de productos en Excel. Ordena por categoría y marca, incluye portada, índice, precios, sellos de atributos y dos formatos (vertical y apaisado).
-## :sparkles: Características
+Ver la [guía de instalación y uso](DESKTOP_APP.md).
 
-- Detección automática del archivo de datos (`.xlsx` o `.csv`).
+### Funcionalidades
 
-- Interpretación de fórmulas simples de Excel para precios de costo.
+- Interfaz local con Tkinter: no inicia un servidor web ni requiere Internet durante el uso normal.
+- De La Buena está precargado como negocio predeterminado.
+- Importación de Excel (.xlsx/.xlsm) y CSV con detección de encabezados habituales del negocio.
+- Validación de productos, SKU, precios y datos faltantes antes de generar.
+- Asociación de imágenes por SKU o referencia, con advertencias para ausencias o coincidencias ambiguas.
+- Perfiles Público y Comercios. El perfil Comercios exige precio mayorista explícito.
+- Costos y márgenes internos no se publican en los PDF ni en el CSV público.
+- Atributos Orgánico, Vegano y Sin TACC basados en columnas explícitas; un dato vacío queda pendiente.
+- PDF vertical y horizontal, índice con páginas y enlaces, previsualización, CSV e informe de validación.
+- Historial local y carpetas de salida con fecha/hora para no sobrescribir catálogos anteriores.
 
-- Ordenamiento alfabético automático: **categoría → marca → producto**.
+### Inicio rápido en macOS
 
-- Dos versiones de salida:
+Requiere Python 3.11 o superior.
 
-- `catalogo_vertical.pdf` optimizado para celulares.
+~~~bash
+mkdir -p ~/DeLaBuenaCatalogos
+tar --zstd -xf releases/DeLaBuenaCatalogos-Desktop-src-0.3.0.tar.zst -C ~/DeLaBuenaCatalogos
+cd ~/DeLaBuenaCatalogos/de-la-buena-desktop
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e '.[dev]'
+python -m catalogos_app
+~~~
 
-- `catalogo_horizontal.pdf` optimizado para tablets y notebooks.
+También está disponible scripts/run_mac.sh, que prepara el entorno y ejecuta la aplicación.
 
-- Portada con logo, eslogan y datos de contacto (WhatsApp e Instagram).
+### Inicio rápido en Windows
 
-- Paleta de colores rotativa por categoría.
+Requiere Python 3.11 o superior. En PowerShell:
 
-- Sellos automáticos: orgánico, vegano, sin gluten / sin TACC.
+~~~powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+python -m catalogos_app
+~~~
 
-- Texto de presentación por categoría desde archivo `.txt` externo.
+Los scripts de compilación deben ejecutarse en el sistema operativo objetivo.
 
-- Exportación a `catalogo_completo.csv` lista para Google Sheets.
-## :clipboard: Requisitos
+### Pruebas
 
-| Componente       | Descripción                          |
+~~~bash
+python -m pytest -q
+~~~
 
-|------------------|--------------------------------------|
+La suite de la versión 0.3.0 contiene 18 pruebas automatizadas. Los workflows de GitHub Actions están en .github/workflows/.
 
-| Python           | 3.9 o superior                       |
+## Generador original por terminal
 
-| Dependencias     | pandas, openpyxl, reportlab, Pillow  |
+Se conserva generador_catalogo.py para no interrumpir el flujo existente.
 
-Instalación única:
-
-```bash
+~~~bash
 pip install pandas openpyxl reportlab pillow
-```
-## :computer: Instalación por sistema operativo
-## :computer: Windows
+python generador_catalogo.py "Lista Productos.xlsx"
+~~~
 
-Instalar Python desde python.org. Marcar "Add Python to PATH" durante la instalación.
+El script original busca la carpeta Fotos junto a la planilla y genera catálogo vertical, horizontal y CSV.
 
-Abrir cmd y ejecutar:
+## Datos y recursos
 
-```cmd
-pip install pandas openpyxl reportlab pillow
+No se incluyen listas comerciales reales ni fotografías privadas en el repositorio. Los ejemplos son ficticios. Colocá el logo, fotografías y sellos autorizados en assets/Fotos/ para la aplicación de escritorio, o en Fotos/ junto al Excel para el generador original.
 
-Colocar el script, el archivo de datos y la carpeta Fotos en el mismo directorio.
+## Próximos pasos
 
-Navegar a esa carpeta y ejecutar:
+1. Probar con la planilla y los recursos reales de De La Buena.
+2. Comparar el diseño generado con el catálogo comercial vigente.
+3. Probar macOS Apple Silicon y, si sigue en uso, Intel.
+4. Ejecutar suite y empaquetado en Windows.
+5. Publicar instaladores firmados y notarizados luego de validar el flujo.
 
-cmd
+Esta entrega es código fuente de piloto, no un instalador de producción.
 
-python generador_catalogo.py
-```
-## :computer: Linux
+## Licencia
 
-```bash
-sudo apt update && sudo apt install python3 python3-pip   # Debian/Ubuntu
-
-pip3 install pandas openpyxl reportlab pillow
-
-cd /ruta/a/tu/carpeta
-
-python3 generador_catalogo.py
-```
-## :computer: macOS
-
-```bash
-brew install python@3.10   # recomendado
-
-pip3 install pandas openpyxl reportlab pillow
-
-cd /Users/tu_usuario/Desktop/catalogo
-
-python3 generador_catalogo.py
-```
-## :file_folder: Estructura de archivos
-
-```text
-catalogo/
-
-├── generador_catalogo.py
-
-├── LISTA PRECIOS COMERCIOS.xlsx   (o cualquier .xlsx / .csv)
-
-├── descripciones_categorias.txt   (opcional)
-
-├── Fotos/
-
-│   ├── logo.png
-
-│   ├── portada.jpg                (opcional)
-
-│   ├── whatsapp.png               (opcional)
-
-│   ├── instagram.png              (opcional)
-
-│   ├── sello_organico.png
-
-│   ├── sello_vegano.png
-
-│   ├── sello_singluten.png
-
-│   └── ... (imágenes de productos)
-
-└── fonts/                         (opcional)
-
-└── Montserrat-Regular.ttf
-```
-## :bar_chart: Formato de los datos
-
-El archivo Excel o CSV debe incluir las siguientes columnas:
-
-Columna Obligatoria Descripción
-
-Categoria Sí Nombre de la categoría
-
-Productos Sí Nombre del producto
-
-Marcas Sí Marca
-
-PRECIO VTA SUGERIDO Sí Precio de venta sugerido
-
-PRECIO NEGOCIO No Precio de costo (puede contener fórmulas)
-
-GANANCIA No Porcentaje decimal (ej. 0.2)
-
-TAMAÑO No Presentación (1000 ML, 500 GR, etc.)
-
-PRESENTACION No Cantidad por caja o pack
-
-Imagen No Nombre del archivo en Fotos/ sin extensión
-
-Descripcion No Texto libre con la descripción del producto
-
-Si PRECIO NEGOCIO contiene una fórmula, el script intenta evaluarla. Si falla, muestra una advertencia y pide convertir la celda a valor.
-## :page_facing_up: Archivo de descripciones por categoría (opcional)
-
-Crear descripciones_categorias.txt con una línea por categoría:
-
-```text
-JUGO CLASICOS: Sabores clásicos, pureza patagónica. Jugos 100% exprimidos sin TACC.
-
-YERBA MATE: La mejor selección de yerbas de Misiones.
-
-Si el archivo no existe, las categorías no mostrarán texto adicional.
-```
-## :rocket: Uso
-
-Ejecutar desde la terminal en la carpeta donde están los archivos. El script detecta automáticamente el archivo de datos. Si hay varios, elige el que contenga "lista" o "precios" en el nombre.
-
-```bash
-# macOS / Linux
-
-python3 generador_catalogo.py
-
-# Windows
-
-python generador_catalogo.py
-
-Especificar un archivo concreto:
-
-bash
-
-python3 generador_catalogo.py "Lista Productos.xlsx"
-```
-## :package: Resultados
-
-catalogo_vertical.pdf
-
-catalogo_horizontal.pdf
-
-catalogo_completo.csv
-## :art: Personalización
-
-Elemento Dónde se cambia
-
-Eslogan Variable ESLOGAN
-
-Datos de contacto Función _dibujar_portada
-
-Colores corporativos Variables VERDE_CORPORATIVO y DORADO
-
-Paleta de categorías Tupla PALETA_CATEGORIAS
-
-Categorías veganas fijas Tupla CATEGORIAS_VEGANAS_POR_DEFECTO
-
-Tipografía Archivo en fonts/ o función _registrar_fuente_personalizada
-## :memo: Notas adicionales
-
-Las imágenes pueden ser .jpg, .png, .webp, .avif, etc.
-
-Los sellos solo se muestran si el archivo correspondiente existe en Fotos/.
-
-"Sin TACC" y "Sin gluten" se unifican en un único sello.
-
-El script funciona sin conexión una vez instaladas las dependencias.
-
-## ⭐ Créditos
-Generado automáticamente por la herramienta de generación de README generar readmi de mi repositorio.
+El README anterior mostraba un badge MPL-2.0, pero se debe confirmar y agregar el archivo de licencia correspondiente antes de redistribuir el proyecto.
