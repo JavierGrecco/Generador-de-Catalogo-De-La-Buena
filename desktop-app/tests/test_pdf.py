@@ -178,6 +178,8 @@ def test_internal_profile_restores_purchase_sale_and_declared_margin(tmp_path: P
     assert "2.500" in text
     assert "Margen declarado" in text
     assert "20.0%" in text
+    assert "USO INTERNO" not in text.upper()
+    assert "INFORMACIÓN COMERCIAL" not in text.upper()
 
 
 def test_internal_profile_does_not_fail_when_optional_margin_is_missing(tmp_path: Path):
