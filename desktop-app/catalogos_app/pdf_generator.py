@@ -234,7 +234,15 @@ def _resize_image(path: Path, max_w: float, max_h: float) -> Image:
         if width <= 0 or height <= 0:
             raise ValueError(f"Imagen inválida: {path}")
         factor = min(max_w / width, max_h / height, 1)
-        output = source.convert("RGBA")
+        # Las fotos suelen venir de teléfonos en resoluciones de varios megapíxeles.
+        # Se conservan a 300 DPI respecto de su tamaño impreso en el catálogo:
+        # suficiente para impresión, con mucho menos memoria y peso de PDF.
+        max_pixels = (
+            max(1, round(max_w / 72 * IMAGE_RENDER_DPI)),
+            max(1, round(max_h / 72 * IMAGE_RENDER_DPI)),
+        )
+        resized = ImageOps.contain(source, max_pixels, method=PILImage.Resampling.LANCZOS)
+        output = resized.convert("RGBA")
         buffer = io.BytesIO()
         output.save(buffer, format="PNG")
         buffer.seek(0)
