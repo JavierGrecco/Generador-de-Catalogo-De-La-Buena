@@ -174,7 +174,7 @@ Para cambiar la detección de sellos, editar `settings.json` y establecer `"cata
 python -m pytest -q
 ```
 
-La suite de esta revisión contiene **41 pruebas automatizadas**. Incluye importación, fórmulas, atributos booleanos, precios, CSV interno/público, categorías, sellos, imágenes, descripciones extensas, historial y generación vertical/horizontal. GitHub Actions debe confirmar estas pruebas en macOS, Windows y Ubuntu antes de aprobar la integración.
+La suite de esta revisión contiene **42 pruebas automatizadas**. Incluye importación, fórmulas, atributos booleanos, precios, CSV interno/público, categorías, sellos, imágenes, descripciones extensas, historial y generación vertical/horizontal. En cada PR se prueba Ubuntu (Python 3.11/3.12), Windows (3.11) y macOS 15 Intel (3.11). La compatibilidad extendida cubre Windows 3.12. El empaquetado vuelve a ejecutar la suite en runners nativos para macOS ARM64, macOS Intel y Windows x64.
 
 ## Estado del piloto
 
