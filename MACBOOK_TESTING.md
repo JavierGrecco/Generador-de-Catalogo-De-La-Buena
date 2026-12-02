@@ -3,7 +3,7 @@
 **Objetivo de esta prueba:** abrir la aplicación de escritorio en tu MacBook, seleccionar tu planilla real y la carpeta de fotografías, y generar un catálogo desde la interfaz. No alcanza con que pasen las pruebas automáticas.
 
 **Rama única:** `feature/desktop-app-macos-windows`  
-**Versión piloto:** 0.3.4  
+**Versión piloto:** 0.3.5  
 **Regla:** no hacer merge a `main` hasta terminar esta prueba y revisar los catálogos generados.
 
 ## 1. Identificar qué paquete corresponde a tu MacBook
