@@ -48,6 +48,8 @@ Genera catálogos profesionales en PDF a partir de una lista de productos en Exc
 > **🧪 Estado:** versión piloto 0.3.4. La suite contiene 42 pruebas automatizadas. En cada PR se prueban Ubuntu (Python 3.11/3.12), Windows (3.11) y macOS 15 Intel (3.11). Los jobs macOS solo se reintentan hasta 3 veces cuando GitHub los cancela sin asignar runner ni ejecutar pasos; los errores de código no se reintentan. La compatibilidad extendida cubre Windows 3.12. El workflow de empaquetado prueba y genera aplicaciones para macOS ARM64, macOS Intel y Windows x64. La carpeta desktop-app/ es la fuente de trabajo; el paquete comprimido anterior se conserva como respaldo. Antes de producción hay que validar la planilla, el logo, las fotografías, los sellos y las tipografías reales de De La Buena.
 >
 > [➡️ Ver guía de instalación y uso](DESKTOP_APP.md)
+>
+> [🧪 Protocolo de prueba local en MacBook antes del merge](MACBOOK_TESTING.md)
 ## :sparkles: Características
 
 - Detección automática del archivo de datos (`.xlsx` o `.csv`).

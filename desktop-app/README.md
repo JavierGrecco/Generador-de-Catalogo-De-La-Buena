@@ -4,6 +4,8 @@
 Aplicación local para macOS, con preparación y pruebas multiplataforma para Windows. No abre páginas web, no inicia servidores y procesa planillas e imágenes en el equipo.
 
 > Se conserva el generador original `generador_catalogo.py` en la raíz del repositorio mientras se valida la paridad de esta aplicación de escritorio.
+>
+> Para probar esta versión en un equipo real antes del merge, seguir el [protocolo de validación en MacBook](../MACBOOK_TESTING.md).
 
 ## Qué incluye
 
@@ -144,14 +146,14 @@ PyInstaller debe ejecutarse en el sistema operativo de destino.
 macOS:
 
 ```bash
-python -m pip install -e '.[dev]'
+python -m pip install -e '.[dev,build]'
 ./scripts/build_mac.sh
 ```
 
 Windows:
 
 ```powershell
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,build]"
 .\scripts\build_windows.ps1
 ```
 
@@ -178,4 +180,4 @@ La suite de esta revisión contiene **42 pruebas automatizadas**. Incluye import
 
 ## Estado del piloto
 
-La versión 0.3.3 recupera funcionalidades de presentación y exportación del generador original, y corrige la validación de filas para que un producto incompleto no impida generar los demás. Sigue siendo necesario probarla con la planilla, el logo, las fotografías, portadas de categoría, sellos y tipografías reales de De La Buena; comparar ambos catálogos con el PDF que utiliza hoy el negocio; y validar los binarios en una MacBook y en Windows.
+La versión 0.3.4 recupera funcionalidades de presentación y exportación del generador original, y corrige la validación de filas para que un producto incompleto no impida generar los demás. Sigue siendo necesario probarla con la planilla, el logo, las fotografías, portadas de categoría, sellos y tipografías reales de De La Buena; comparar ambos catálogos con el PDF que utiliza hoy el negocio; y validar los binarios en una MacBook y en Windows.

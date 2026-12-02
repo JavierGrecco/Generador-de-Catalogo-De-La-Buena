@@ -1,5 +1,7 @@
 # Aplicación de escritorio De La Buena
 
+> **Antes de incorporar a main:** completar el [protocolo de prueba local en MacBook](MACBOOK_TESTING.md). Esta rama se mantiene separada y el merge queda pendiente de esa validación.
+
 ## Alcance y estado
 
 De La Buena Catálogos Desktop es una aplicación local para macOS, con compatibilidad multiplataforma en desarrollo para Windows. No es una aplicación web, no inicia un servidor ni requiere servicios en la nube durante el uso normal.
