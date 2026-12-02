@@ -105,35 +105,54 @@ def _key(value: str) -> str:
                 self.images_label.configure(text=str(self.images_path))
 """,
     )
-    seal_function = """def _has_non_negated_claim(text: str, pattern: str) -> bool:
-    # Return True when an attribute mention is not directly negated.
-    negative_prefix = re.compile(
-        r"\bNO\s+(?:(?:ES|RESULTA|APTO|APTA|PARA|UN|UNA|PRODUCTO|ALIMENTO|"
-        r"CONTIENE|PRESENTA|TIENE)\s+){0,6}$"
-    )
-    for match in re.finditer(pattern, text):
-        prefix = text[max(0, match.start() - 64):match.start()]
-        if not negative_prefix.search(prefix):
+    seal_function = """def _has_non_negated_claim(text: str, phrase: str) -> bool:
+    # Busca una mención completa y descarta negaciones directas como "no es orgánico".
+    start = 0
+    while True:
+        index = text.find(phrase, start)
+        if index < 0:
+            return False
+        end = index + len(phrase)
+        left_ok = index == 0 or not (phrase[0].isalpha() and text[index - 1].isalpha())
+        right_ok = end == len(text) or not (phrase[-1].isalpha() and text[end].isalpha())
+        prefix = text[max(0, index - 48):index]
+        negated = re.search(r"\\bNO(?:\\s+\\w+){0,5}\\s*$", prefix) is not None
+        if left_ok and right_ok and not negated:
             return True
-    return False
+        start = index + 1
 
 
 def _legacy_seal_flags(product: Product) -> dict[str, bool]:
-    # Keep historical rules while explicit product data takes precedence.
+    # Mantiene las reglas del generador original y respeta un valor explícito,
+    # incluido False, cuando la planilla realmente informa esa columna.
     text = unicodedata.normalize(
         "NFKD", f"{product.name} {product.description}"
     )
     text = "".join(char for char in text if not unicodedata.combining(char)).upper()
-    organic_inferred = _has_non_negated_claim(text, r"\bORGANIC[OA]S?\b|\bORG\.")
-    vegan_inferred = _has_non_negated_claim(text, r"\bVEGAN[OA]S?\b")
-    gluten_free_inferred = _has_non_negated_claim(
-        text, r"\b(?:SIN GLUTEN|SIN TACC|APTO CELIACOS)\b"
+    organic = any(
+        _has_non_negated_claim(text, phrase)
+        for phrase in ("ORGANICO", "ORGANICA", "ORGANICOS", "ORGANICAS", "ORG.")
     )
-    vegan_inferred = vegan_inferred or product.category.upper() in LEGACY_VEGAN_CATEGORIES
-    organic = product.organic if product.organic is not None else organic_inferred
-    vegan = product.vegan if product.vegan is not None else vegan_inferred
-    gluten_free = product.gluten_free if product.gluten_free is not None else gluten_free_inferred
-    return {"organic": organic, "vegan": vegan, "gluten_free": gluten_free}
+    vegan = any(
+        _has_non_negated_claim(text, phrase)
+        for phrase in ("VEGANO", "VEGANA", "VEGANOS", "VEGANAS")
+    )
+    gluten_free = any(
+        _has_non_negated_claim(text, phrase)
+        for phrase in ("SIN GLUTEN", "SIN TACC", "APTO CELIACOS")
+    )
+    # Compatibilidad histórica: estas categorías eran veganas por defecto.
+    vegan = vegan or product.category.upper() in LEGACY_VEGAN_CATEGORIES
+    flags = {
+        "organic": organic,
+        "vegan": vegan,
+        "gluten_free": gluten_free,
+    }
+    for field_name in flags:
+        explicit_value = getattr(product, field_name)
+        if explicit_value is not None:
+            flags[field_name] = explicit_value is True
+    return flags
 """
     replace_function(app / "pdf_generator.py", "_legacy_seal_flags", seal_function, "_seal_flags")
     replace_once(app / "models.py", '    brand: str = "Marca no informada"\n', '    brand: str = "Marca desconocida"\n')
