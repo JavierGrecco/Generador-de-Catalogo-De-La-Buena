@@ -35,7 +35,7 @@ jobs:
             artifact_name: DeLaBuenaCatalogos-macOS-Intel
           - os: windows-latest
             platform: Windows x64
-            artifact_path: desktop-app/dist/DeLaBuenaCatalogos
+            artifact_path: desktop-app/dist/DeLaBuenaCatalogos-Windows-x64.zip
             artifact_name: DeLaBuenaCatalogos-Windows-x64
     runs-on: ${{ matrix.os }}
     timeout-minutes: 35
@@ -108,6 +108,21 @@ jobs:
           $exe = "dist\DeLaBuenaCatalogos\DeLaBuenaCatalogos.exe"
           if (-not (Test-Path $exe -PathType Leaf)) {
             throw "No se encontró el ejecutable esperado: $exe"
+          }
+          $internal = "dist\DeLaBuenaCatalogos\_internal"
+          if (-not (Test-Path $internal -PathType Container)) {
+            throw "No se encontró la carpeta de dependencias PyInstaller: $internal"
+          }
+          $productVersion = (Get-Item $exe).VersionInfo.ProductVersion
+          if ($productVersion -ne "0.3.5") {
+            throw "Versión inesperada en el ejecutable Windows: $productVersion"
+          }
+          $smoke = Start-Process -FilePath (Resolve-Path $exe) -ArgumentList "--self-test" -Wait -PassThru -NoNewWindow
+          if ($smoke.ExitCode -ne 0) {
+            throw "El smoke test del ejecutable Windows falló con código $($smoke.ExitCode)."
+          }
+          if (-not (Test-Path "dist\DeLaBuenaCatalogos-Windows-x64.zip" -PathType Leaf)) {
+            throw "No se encontró el ZIP final de Windows."
           }
       - uses: actions/upload-artifact@v6
         with:
