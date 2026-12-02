@@ -16,7 +16,7 @@ La aplicación de Windows se distribuye como un ZIP que contiene la carpeta comp
 
 1. Entrá en `DeLaBuenaCatalogos`.
 2. Confirmá que estén `DeLaBuenaCatalogos.exe`, la carpeta `_internal` y `LEEME.txt`.
-3. Abrí `DeLaBuenaCatalogos.exe) con doble clic.
+3. Abrí `DeLaBuenaCatalogos.exe` con doble clic.
 
 El paquete incluye Python, Tcl/Tk y las dependencias de la aplicación. No es necesario instalar Python para usar la versión empaquetada.
 
