@@ -58,6 +58,7 @@ CATEGORY_PALETTE: tuple[str, ...] = (
 CORPORATE_GREEN = "#1e4a2e"
 CORPORATE_GOLD = "#d4a373"
 CARD_BACKGROUND = "#fafbf9"
+IMAGE_RENDER_DPI = 300
 SUPPORTED_ASSET_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp", ".gif", ".avif")
 
 
