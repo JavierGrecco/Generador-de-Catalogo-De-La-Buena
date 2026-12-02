@@ -105,7 +105,21 @@ jobs:
         timeout-minutes: 3
         working-directory: desktop-app
         run: python -m ruff check catalogos_app tests
+      - name: Run tests with coverage baseline
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
+        timeout-minutes: 10
+        working-directory: desktop-app
+        run: python -m pytest -q --cov=catalogos_app --cov-report=term-missing:skip-covered --cov-report=xml --durations=10
       - name: Run desktop application tests
+        if: matrix.os != 'ubuntu-latest' || matrix.python-version != '3.11'
         timeout-minutes: 8
         working-directory: desktop-app
         run: python -m pytest -q --durations=10
+      - name: Publish coverage baseline
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
+        uses: actions/upload-artifact@v6
+        with:
+          name: desktop-coverage-${{ github.sha }}
+          path: desktop-app/coverage.xml
+          if-no-files-found: error
+          retention-days: 14
