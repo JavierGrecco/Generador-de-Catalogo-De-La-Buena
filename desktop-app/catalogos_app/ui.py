@@ -13,6 +13,7 @@ from . import __version__
 from .config import load_settings, save_settings, settings_path, user_data_dir
 from .images import resolve_images_folder
 from .pdf_generator import generate_pdf
+from .platform_utils import enable_windows_dpi_awareness
 from .service import generate_catalogs, load_and_validate, recent_generations, validate_profile
 
 
@@ -123,7 +124,7 @@ class CatalogApp(tk.Tk):
         report_box.pack(fill="both", expand=True)
         report_body = ttk.Frame(report_box)
         report_body.pack(fill="both", expand=True)
-        self.report = tk.Text(report_body, height=9, wrap="word", font=("Menlo", 9), relief="flat", bg="#fbfcfa")
+        self.report = tk.Text(report_body, height=9, wrap="word", font=("TkFixedFont", 9), relief="flat", bg="#fbfcfa")
         report_scroll = ttk.Scrollbar(report_body, orient="vertical", command=self.report.yview)
         self.report.configure(yscrollcommand=report_scroll.set)
         self.report.pack(side="left", fill="both", expand=True)
@@ -439,5 +440,8 @@ class CatalogApp(tk.Tk):
 
 
 def main() -> None:
+    # Debe aplicarse antes de crear la primera ventana para respetar el
+    # escalado de Windows en monitores con diferentes factores DPI.
+    enable_windows_dpi_awareness()
     app = CatalogApp()
     app.mainloop()
