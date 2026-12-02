@@ -137,11 +137,10 @@ def _legacy_seal_flags(product: Product) -> dict[str, bool]:
 """
     replace_function(app / "pdf_generator.py", "_legacy_seal_flags", seal_function, "_seal_flags")
     replace_once(app / "models.py", '    brand: str = "Marca no informada"\n', '    brand: str = "Marca desconocida"\n')
-    replace_once(
-        app / "importer.py",
-        """result.issues.append(Issue(row_number, "MARCAS", "No se informó marca; se mostrará 'Marca no informada'.", "warning"))""",
-        """result.issues.append(Issue(row_number, "MARCAS", "No se informó marca; se mostrará 'Marca desconocida'.", "warning"))""",
-    )
+    importer_path = app / "importer.py"
+    importer_text = importer_path.read_text(encoding="utf-8")
+    importer_text = importer_text.replace("Marca no informada", "Marca desconocida")
+    importer_path.write_text(importer_text, encoding="utf-8")
     replace_once(app / "__init__.py", '__version__ = "0.3.2"', '__version__ = "0.3.3"')
     replace_once(root / "pyproject.toml", 'version = "0.3.2"', 'version = "0.3.3"')
 
