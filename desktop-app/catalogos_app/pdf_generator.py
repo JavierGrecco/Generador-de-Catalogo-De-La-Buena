@@ -241,7 +241,9 @@ def _resize_image(path: Path, max_w: float, max_h: float) -> Image:
             max(1, round(max_w / 72 * IMAGE_RENDER_DPI)),
             max(1, round(max_h / 72 * IMAGE_RENDER_DPI)),
         )
-        resized = ImageOps.contain(source, max_pixels, method=PILImage.Resampling.LANCZOS)
+        resized = source.copy()
+        # thumbnail reduce sólo si hace falta; ImageOps.contain podía ampliar fotos pequeñas.
+        resized.thumbnail(max_pixels, PILImage.Resampling.LANCZOS)
         output = resized.convert("RGBA")
         buffer = io.BytesIO()
         output.save(buffer, format="PNG")
