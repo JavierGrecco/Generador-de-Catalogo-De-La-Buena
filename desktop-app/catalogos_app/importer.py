@@ -190,7 +190,7 @@ def _read_rows(path: Path) -> tuple[list[str], list[tuple[int, dict[str, Any]]]]
         next(iterator_formulas, None)
         headers = [str(value or "") for value in (headers_row or [])]
         rows: list[tuple[int, dict[str, Any]]] = []
-        for row_number, (values, formulas) in enumerate(zip(iterator_values, iterator_formulas, strict=False), start=2):
+        for row_number, (values, formulas) in enumerate(zip(iterator_values, iterator_formulas, strict=True), start=2):
             record: dict[str, Any] = {}
             for index, header in enumerate(headers):
                 value = values[index] if index < len(values) else None
