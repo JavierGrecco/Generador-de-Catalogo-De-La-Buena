@@ -37,7 +37,6 @@ from reportlab.platypus.tableofcontents import TableOfContents
 from .config import user_data_dir
 from .models import ImportResult, Issue, Product
 
-
 # Se mantiene la paleta original de las portadas de categoría.
 CATEGORY_PALETTE: tuple[str, ...] = (
     "#2d6a4f",  # Verde hoja
