@@ -1,6 +1,6 @@
 # De La Buena · Generador de Catálogos (escritorio)
 
-**Versión de trabajo: 0.3.4**  
+**Versión de trabajo: 0.3.5**  
 Aplicación local para macOS, con preparación y pruebas multiplataforma para Windows. No abre páginas web, no inicia servidores y procesa planillas e imágenes en el equipo.
 
 > Se conserva el generador original `generador_catalogo.py` en la raíz del repositorio mientras se valida la paridad de esta aplicación de escritorio.
