@@ -77,7 +77,7 @@ def apply(root: Path) -> None:
         "\ndef _key(value: str) -> str:\n",
         """
 def resolve_images_folder(source_file: str | Path, fallback: str | Path) -> Path:
-    """Prefer Fotos beside the selected sheet, otherwise use the local fallback."""
+    # Prefer Fotos beside the selected sheet, otherwise use the local fallback.
     source_dir = Path(source_file).expanduser().resolve().parent
     adjacent = source_dir / "Fotos"
     return adjacent if adjacent.is_dir() else Path(fallback).expanduser()
@@ -106,7 +106,7 @@ def _key(value: str) -> str:
 """,
     )
     seal_function = """def _has_non_negated_claim(text: str, pattern: str) -> bool:
-    """Return True when an attribute mention is not directly negated."""
+    # Return True when an attribute mention is not directly negated.
     negative_prefix = re.compile(
         r"\\bNO\\s+(?:(?:ES|RESULTA|APTO|APTA|PARA|UN|UNA|PRODUCTO|ALIMENTO|"
         r"CONTIENE|PRESENTA|TIENE)\\s+){0,6}$"
