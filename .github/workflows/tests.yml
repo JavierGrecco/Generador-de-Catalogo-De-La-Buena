@@ -35,3 +35,11 @@ jobs:
       - name: Run desktop application tests
         working-directory: desktop-app
         run: python -m pytest -q
+      - name: Publish the exact restored source for audit
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
+        uses: actions/upload-artifact@v6
+        with:
+          name: desktop-source-audit-v0.3.2
+          path: desktop-app/
+          if-no-files-found: error
+          retention-days: 7
