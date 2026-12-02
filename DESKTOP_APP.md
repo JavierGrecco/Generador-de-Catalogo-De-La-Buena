@@ -28,6 +28,7 @@ python -m catalogos_app
 Para compilar una aplicación macOS:
 
 ~~~bash
+python -m pip install -e '.[dev,build]'
 ./scripts/build_mac.sh
 ~~~
 
@@ -51,6 +52,7 @@ python -m catalogos_app
 Para compilar el ejecutable:
 
 ~~~powershell
+python -m pip install -e ".[dev,build]"
 .\scripts\build_windows.ps1
 ~~~
 
