@@ -9,7 +9,7 @@ on:
       - "desktop-v*"
 
 concurrency:
-  group: desktop-build-${ github.ref }}
+  group: desktop-build-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   build:
-    name: Build - ${ matrix.platform }}
+    name: Build - ${{ matrix.platform }}
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -37,7 +37,7 @@ jobs:
             platform: Windows x64
             artifact_path: desktop-app/dist/DeLaBuenaCatalogos
             artifact_name: DeLaBuenaCatalogos-Windows-x64
-    runs-on: ${ matrix.os }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
@@ -47,11 +47,11 @@ jobs:
           cache: pip
           cache-dependency-path: desktop-app/pyproject.toml
       - name: Restore desktop source from the compatibility archive
-        if: ${ !hashFiles('desktop-app/pyproject.toml') }}
+        if: ${{ !hashFiles('desktop-app/pyproject.toml') }}
         timeout-minutes: 3
         run: python scripts/restore_desktop_source.py
       - name: Apply compatibility migration to an archived source
-        if: ${ !hashFiles('desktop-app/pyproject.toml') }}
+        if: ${{ !hashFiles('desktop-app/pyproject.toml') }}
         timeout-minutes: 2
         run: python scripts/upgrade_desktop_source.py
       - name: Install desktop application, test and build dependencies
@@ -89,10 +89,10 @@ jobs:
           ARCHS="$(lipo -archs "$EXECUTABLE")"
           echo "App executable architectures: $ARCHS"
           case " $ARCHS " in
-            *" ${ matrix.expected_arch }} "*) ;;
-            *) echo "Expected ${ matrix.expected_arch }} but found: $ARCHS"; exit 1 ;;
+            *" ${{ matrix.expected_arch }} "*) ;;
+            *) echo "Expected ${{ matrix.expected_arch }} but found: $ARCHS"; exit 1 ;;
           esac
-          ditto -c -k --sequesterRsrc --keepParent "$APP" "dist/DeLaBuenaCatalogos-macOS-${ matrix.expected_arch }}.zip"
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "dist/DeLaBuenaCatalogos-macOS-${{ matrix.expected_arch }}.zip"
       - name: Build Windows application
         if: runner.os == 'Windows'
         working-directory: desktop-app
@@ -111,7 +111,7 @@ jobs:
           }
       - uses: actions/upload-artifact@v6
         with:
-          name: ${ matrix.artifact_name }}
-          path: ${ matrix.artifact_path }}
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.artifact_path }}
           if-no-files-found: error
           retention-days: 14
