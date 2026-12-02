@@ -33,7 +33,6 @@ concurrency:
 
 permissions:
   contents: read
-  actions: write
 
 jobs:
   test:
@@ -154,8 +153,11 @@ jobs:
   retry_macos_runner:
     name: Recover macOS runner allocation (max 3 attempts)
     needs: [test, macos]
-    if: ${{ always() && needs.macos.result == 'cancelled' }}
+    if: ${{ always() && needs.macos.result == 'cancelled' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write
     timeout-minutes: 5
     steps:
       - name: Retry only if GitHub never started the macOS job
