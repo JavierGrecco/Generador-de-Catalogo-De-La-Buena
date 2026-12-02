@@ -19,12 +19,12 @@ jobs:
         python-version: ["3.11", "3.12"]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install archive dependency
-        run: python -m pip install --upgrade pip zstandard pytest
+      - name: Install root archive-test dependency
+        run: python -m pip install --upgrade pip pytest
       - name: Test source archive restoration
         run: python -m pytest -q tests/test_restore_desktop_source.py
       - name: Restore and verify desktop source
@@ -32,6 +32,6 @@ jobs:
       - name: Install desktop application and test dependencies
         working-directory: desktop-app
         run: python -m pip install -e ".[dev]"
-      - name: Run automated tests
+      - name: Run desktop application tests
         working-directory: desktop-app
         run: python -m pytest -q

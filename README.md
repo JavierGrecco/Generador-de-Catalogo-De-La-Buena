@@ -24,30 +24,29 @@ Genera catálogos profesionales en PDF a partir de una lista de productos en Exc
 Genera catálogos profesionales en PDF a partir de una lista de productos en Excel. Ordena por categoría y marca, incluye portada, índice, precios, sellos de atributos y dos formatos (vertical y apaisado).
 ## :computer: Aplicación de escritorio
 
-> **De La Buena Catálogos Desktop — v0.3.1**
+> **De La Buena Catálogos Desktop — v0.3.2**
 >
-> Aplicación local para macOS, con compatibilidad prevista para Windows. No es una página web, no inicia un servidor y puede utilizarse sin conexión una vez instaladas sus dependencias.
+> Aplicación local para macOS, con compatibilidad prevista para Windows. No es una página web, no inicia un servidor y funciona sin conexión durante el uso normal, después de instalar sus dependencias.
 >
-> **✨ ¿Qué incorpora?**
+> **✨ Conserva lo que ya hacía el generador original y suma herramientas de escritorio**
 >
-> - 🧾 Importación de Excel y CSV con validación previa de productos, categorías y precios.
-> - 🖼️ Asociación de fotografías mediante SKU o referencia de imagen.
-> - 🏷️ Perfiles **Público** y **Comercios**, con reglas distintas para mostrar precios.
-> - 🔒 Protección de costos y márgenes: no se publican en los catálogos públicos.
-> - ✅ Sellos Orgánico, Vegano y Sin TACC basados en datos explícitos, sin inferirlos desde nombres o descripciones.
-> - 📄 Catálogos PDF vertical y horizontal, índice paginado, previsualización y exportación CSV.
-> - 🧩 Descripciones extensas con paginación entre páginas y redondeo comercial de importes.
-> - 🪟 Interfaz con controles bloqueados durante los procesos y recuperación de errores.
-> - 🕘 Historial local de generaciones para conservar versiones anteriores.
+> - 🧾 Importación de Excel/CSV y validación de productos, categorías y precios.
+> - 🖼️ Detección automática de la carpeta Fotos junto a la planilla y asociación por SKU o referencia.
+> - 🗂️ Portadas por categoría: imagen específica o paleta corporativa histórica de 14 colores.
+> - 🏷️ Sellos gráficos Orgánico, Vegano y Sin TACC, con las reglas históricas de De La Buena activas por defecto y modo explícito opcional.
+> - 💰 **Interno De La Buena es el perfil predeterminado**: conserva Compra, Venta sugerida y Margen declarado cuando existen.
+> - 🛍️ Público y Comercios son perfiles adicionales, no reemplazan el catálogo interno. Los datos internos no se publican en esos perfiles.
+> - 📄 PDF vertical y horizontal, índice paginado, descripciones por categoría, previsualización y control de errores.
+> - 📦 El CSV Interno conserva las columnas y valores de origen y agrega RUTA_IMAGEN; Público y Comercios exportan campos filtrados.
+> - 🕘 Historial local de generaciones y carpetas de salida que no sobrescriben catálogos anteriores.
 >
 > **🍎 Instalación y uso**
 >
-> La nueva [guía de escritorio](DESKTOP_APP.md) explica cómo reconstruir el paquete fuente, ejecutar la aplicación en macOS y Windows, correr las pruebas y preparar los instaladores nativos.
+> La [guía de escritorio](DESKTOP_APP.md) explica cómo reconstruir la fuente, iniciar la aplicación y generar los paquetes nativos en macOS y Windows.
 >
-> **🧪 Estado:** versión piloto de escritorio. La suite de desarrollo contiene 22 pruebas automatizadas. GitHub Actions prueba Python 3.11 y 3.12 en macOS, Windows y Linux. todavía requiere validación con la planilla, el logo y las fotografías reales de De La Buena, además de probar la compilación nativa en macOS y Windows.
+> **🧪 Estado:** versión piloto 0.3.2. La suite local contiene 33 pruebas automatizadas. GitHub Actions está configurado para probar Python 3.11 y 3.12 en macOS, Windows y Ubuntu. Antes de producción hay que validar la planilla, el logo, las fotografías, los sellos y las tipografías reales de De La Buena.
 >
 > [➡️ Ver guía de instalación y uso](DESKTOP_APP.md)
-
 ## :sparkles: Características
 
 - Detección automática del archivo de datos (`.xlsx` o `.csv`).

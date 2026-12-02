@@ -1,39 +1,86 @@
 from __future__ import annotations
 
+import base64
+import hashlib
 import io
+import tarfile
+from pathlib import Path
 
 import pytest
-import zstandard
 
-from scripts import restore_desktop_source
-
-
-def test_decompresses_zstd_frame_without_declared_content_size():
-    payload = b"desktop-source-payload\n" * 1000
-    compressed = zstandard.ZstdCompressor(write_content_size=False).compress(payload)
-
-    assert zstandard.frame_content_size(compressed) < 0
-    chunks = []
-    with zstandard.ZstdDecompressor().stream_reader(io.BytesIO(compressed)) as reader:
-        while chunk := reader.read(257):
-            chunks.append(chunk)
-
-    assert b"".join(chunks) == payload
+from scripts import restore_desktop_source as restore_module
 
 
-def test_restore_rejects_archive_larger_than_configured_limit(tmp_path, monkeypatch):
-    payload = b"0123456789"
-    compressed = zstandard.ZstdCompressor(write_content_size=False).compress(payload)
-    source = tmp_path / "source"
+def _tar_xz(files: dict[str, bytes]) -> bytes:
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode="w:xz") as archive:
+        for name, content in files.items():
+            info = tarfile.TarInfo(name)
+            info.size = len(content)
+            info.mode = 0o644
+            archive.addfile(info, io.BytesIO(content))
+    return buffer.getvalue()
+
+
+def _write_fixture_shards(tmp_path: Path, archive_data: bytes, monkeypatch) -> Path:
+    source = tmp_path / "shards"
     source.mkdir()
-    monkeypatch.setattr(restore_desktop_source, "SHARD_IDS", ("00",))
-    monkeypatch.setattr(restore_desktop_source, "ARCHIVE_PREFIX", "fixture")
-    monkeypatch.setattr(restore_desktop_source, "EXPECTED_SHA256", __import__("hashlib").sha256(compressed).hexdigest())
-    monkeypatch.setattr(restore_desktop_source, "MAX_UNPACKED_BYTES", 5)
-    (source / "fixture.part-00.b64").write_text(
-        __import__("base64").b64encode(compressed).decode("ascii"), encoding="ascii"
-    )
+    encoded = base64.b64encode(archive_data).decode("ascii")
+    monkeypatch.setattr(restore_module, "SHARD_IDS", ("00",))
+    monkeypatch.setattr(restore_module, "ARCHIVE_PREFIX", "fixture")
+    monkeypatch.setattr(restore_module, "EXPECTED_SHA256", hashlib.sha256(archive_data).hexdigest())
+    (source / "fixture.part-00.b64").write_text(encoded, encoding="ascii")
+    return source
 
-    # The streaming decoder must stop before attempting TAR extraction.
-    with pytest.raises(ValueError, match="100 MiB"):
-        restore_desktop_source.restore(source, tmp_path / "destination")
+
+def test_restore_valid_archive_and_preserves_executable_content(tmp_path, monkeypatch):
+    archive_data = _tar_xz({"pyproject.toml": b"[project]\n", "catalogos_app/__main__.py": b"main()\n"})
+    source = _write_fixture_shards(tmp_path, archive_data, monkeypatch)
+
+    destination = tmp_path / "restored"
+    result = restore_module.restore(source, destination)
+
+    assert result == destination.resolve()
+    assert (destination / "pyproject.toml").read_bytes() == b"[project]\n"
+    assert (destination / "catalogos_app" / "__main__.py").read_bytes() == b"main()\n"
+
+
+def test_restore_rejects_missing_shard(tmp_path, monkeypatch):
+    source = tmp_path / "empty"
+    source.mkdir()
+    monkeypatch.setattr(restore_module, "SHARD_IDS", ("00",))
+    monkeypatch.setattr(restore_module, "ARCHIVE_PREFIX", "fixture")
+
+    with pytest.raises(FileNotFoundError, match="Falta el fragmento"):
+        restore_module.restore(source, tmp_path / "restored")
+
+
+def test_restore_rejects_sha256_mismatch(tmp_path, monkeypatch):
+    source = _write_fixture_shards(tmp_path, _tar_xz({"pyproject.toml": b"x"}), monkeypatch)
+    monkeypatch.setattr(restore_module, "EXPECTED_SHA256", "0" * 64)
+
+    with pytest.raises(ValueError, match="integridad"):
+        restore_module.restore(source, tmp_path / "restored")
+
+
+def test_restore_rejects_tar_path_traversal(tmp_path, monkeypatch):
+    archive_data = _tar_xz({"../outside.txt": b"do not write", "pyproject.toml": b"x"})
+    source = _write_fixture_shards(tmp_path, archive_data, monkeypatch)
+    destination = tmp_path / "restored"
+
+    with pytest.raises(ValueError, match="Ruta insegura"):
+        restore_module.restore(source, destination)
+    assert not (tmp_path / "outside.txt").exists()
+
+
+def test_restore_rejects_symbolic_links(tmp_path, monkeypatch):
+    buffer = io.BytesIO()
+    with tarfile.open(fileobj=buffer, mode="w:xz") as archive:
+        link = tarfile.TarInfo("link")
+        link.type = tarfile.SYMTYPE
+        link.linkname = "../outside"
+        archive.addfile(link)
+    source = _write_fixture_shards(tmp_path, buffer.getvalue(), monkeypatch)
+
+    with pytest.raises(ValueError, match="Tipo de elemento no permitido"):
+        restore_module.restore(source, tmp_path / "restored")

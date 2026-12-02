@@ -26,17 +26,15 @@ jobs:
             artifact_name: DeLaBuenaCatalogos-Windows
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
-      - name: Install archive dependency
-        run: python -m pip install --upgrade pip zstandard
       - name: Restore and verify desktop source
         run: python scripts/restore_desktop_source.py
       - name: Install desktop application and build dependencies
         working-directory: desktop-app
-        run: python -m pip install -e ".[dev]"
+        run: python -m pip install --upgrade pip && python -m pip install -e ".[dev]"
       - name: Build macOS application
         if: runner.os == 'macOS'
         working-directory: desktop-app
@@ -46,7 +44,7 @@ jobs:
         working-directory: desktop-app
         shell: pwsh
         run: ./scripts/build_windows.ps1
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: ${{ matrix.artifact_name }}
           path: ${{ matrix.artifact_path }}
