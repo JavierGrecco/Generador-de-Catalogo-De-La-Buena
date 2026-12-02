@@ -124,7 +124,7 @@ python -m ruff check catalogos_app tests
 python -m pytest -q
 ~~~
 
-La versión 0.3.4 contiene **42 pruebas automatizadas**. GitHub Actions ejecuta la matriz de Python 3.11 y 3.12 en Ubuntu, macOS y Windows, y compila/lint antes de ejecutar las pruebas. Los artefactos nativos se generan mediante el workflow .github/workflows/build-desktop.yml en runners macOS y Windows.
+La versión 0.3.4 contiene **42 pruebas automatizadas**. En cada PR se valida Ubuntu con Python 3.11 y 3.12, Windows con Python 3.11 y macOS 15 Intel con Python 3.11. Los tres intentos macOS solo se encadenan cuando GitHub cancela el job antes de asignar runner y antes de ejecutar cualquier paso; si el job llega a iniciar y falla Ruff, instalación o pytest, no se reintenta. Una verificación Ubuntu evita reintentar commits que ya fueron reemplazados por una actualización más nueva. La compatibilidad extendida programada/manual comprueba Windows con Python 3.12. El workflow .github/workflows/build-desktop.yml vuelve a ejecutar Ruff y pytest antes de empaquetar macOS ARM64, macOS Intel y Windows x64.
 
 ## Antes de producción
 
