@@ -54,8 +54,8 @@ def test_public_and_commerce_pdfs_never_expose_internal_prices(tmp_path: Path):
 
     source = tmp_path / "separation.csv"
     source.write_text(
-        "CATEGORIA;PRODUCTOS;PRECIO VTA SUGERIDO;PRECIO NEGOCIO;PRECIO COMERCIO\\n"
-        "Jugos;Jugo de manzana;9876;1234;5555\\n",
+        "CATEGORIA;PRODUCTOS;PRECIO VTA SUGERIDO;PRECIO NEGOCIO;PRECIO COMERCIO\n"
+        "Jugos;Jugo de manzana;9876;1234;5555\n",
         encoding="utf-8",
     )
     result = import_products(source)
@@ -69,8 +69,8 @@ def test_public_and_commerce_pdfs_never_expose_internal_prices(tmp_path: Path):
         result, DEFAULT_SETTINGS, tmp_path / "commerce.pdf",
         orientation="vertical", profile="comercios",
     )
-    public_text = "\\n".join(page.extract_text() or "" for page in PdfReader(public_pdf).pages)
-    commerce_text = "\\n".join(page.extract_text() or "" for page in PdfReader(commerce_pdf).pages)
+    public_text = "\n".join(page.extract_text() or "" for page in PdfReader(public_pdf).pages)
+    commerce_text = "\n".join(page.extract_text() or "" for page in PdfReader(commerce_pdf).pages)
 
     assert "9.876" in public_text
     assert "1.234" not in public_text
