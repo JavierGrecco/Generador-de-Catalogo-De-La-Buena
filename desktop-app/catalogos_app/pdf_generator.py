@@ -26,6 +26,7 @@ from reportlab.platypus import (
     Image,
     KeepTogether,
     PageBreak,
+    PageBreakIfNotEmpty,
     Paragraph,
     SimpleDocTemplate,
     Spacer,
@@ -74,7 +75,7 @@ class CatalogDocTemplate(SimpleDocTemplate):
         anchor = self.category_anchors[category]
         label = getattr(flowable, "_catalog_toc_label", category)
         self.canv.bookmarkPage(anchor)
-        self.canv.addOutlineEntry(category, anchor, level=0, closed=False)
+        self.canv.addOutlineEntry(_title_case(category), anchor, level=0, closed=False)
         self.notify("TOCEntry", (0, escape(label), self.page, anchor))
 
 
@@ -244,9 +245,17 @@ def _resize_image(path: Path, max_w: float, max_h: float) -> Image:
         resized = source.copy()
         # thumbnail reduce sólo si hace falta; ImageOps.contain podía ampliar fotos pequeñas.
         resized.thumbnail(max_pixels, PILImage.Resampling.LANCZOS)
-        output = resized.convert("RGBA")
         buffer = io.BytesIO()
-        output.save(buffer, format="PNG")
+        has_transparency = (
+            ("A" in resized.getbands() and resized.getchannel("A").getextrema()[0] < 255)
+            or (resized.mode == "P" and "transparency" in resized.info)
+        )
+        if has_transparency:
+            resized.convert("RGBA").save(buffer, format="PNG", optimize=True)
+        else:
+            resized.convert("RGB").save(
+                buffer, format="JPEG", quality=90, optimize=True, progressive=True, subsampling=0
+            )
         buffer.seek(0)
     flowable = Image(buffer, width=width * factor, height=height * factor)
     flowable._catalog_image_buffer = buffer  # mantener el buffer vivo hasta construir el PDF
@@ -606,8 +615,8 @@ def _product_block(product: Product, styles: dict[str, ParagraphStyle], profile:
         ("LINEBEFORE", (0, 0), (0, -1), 2.5, category_color),
         ("LEFTPADDING", (0, 0), (-1, -1), 7),
         ("RIGHTPADDING", (0, 0), (-1, -1), 7),
-        ("TOPPADDING", (0, 0), (-1, -1), 6),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+        ("TOPPADDING", (0, 0), (-1, -1), 5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
     ]))
 
     flowables: list[Any] = [table]
@@ -659,58 +668,58 @@ def generate_pdf(result: ImportResult, settings: dict[str, Any], output: Path, *
                                     fontSize=28 if orientation == "vertical" else 32, leading=34 if orientation == "vertical" else 38,
                                     textColor=primary, spaceAfter=7),
         "brand": ParagraphStyle("Brand", parent=base["Heading2"], fontName=_FONT_BOLD,
-                                 fontSize=14 if orientation == "vertical" else 16, leading=21 if orientation == "vertical" else 24,
-                                 textColor=primary, spaceBefore=7, spaceAfter=4),
+                                 fontSize=14 if orientation == "vertical" else 13, leading=19 if orientation == "vertical" else 16,
+                                 textColor=primary, spaceBefore=5, spaceAfter=3),
         "product": ParagraphStyle("Product", parent=base["Normal"], fontName=_FONT_BOLD,
-                                   fontSize=16 if orientation == "vertical" else 18, leading=24 if orientation == "vertical" else 27,
-                                   textColor=colors.HexColor("#1a1a1a"), spaceAfter=2),
+                                   fontSize=16 if orientation == "vertical" else 15.5, leading=21 if orientation == "vertical" else 19,
+                                   textColor=colors.HexColor("#1a1a1a"), spaceAfter=1),
         "meta": ParagraphStyle("Meta", parent=base["Normal"], fontName=_FONT_REGULAR,
-                                fontSize=9 if orientation == "vertical" else 10,
-                                leading=13 if orientation == "vertical" else 15, textColor=colors.HexColor("#555555"), spaceAfter=2),
+                                fontSize=9 if orientation == "vertical" else 8.5,
+                                leading=12 if orientation == "vertical" else 11, textColor=colors.HexColor("#555555"), spaceAfter=1),
         "description": ParagraphStyle("Description", parent=base["Normal"], fontName=_FONT_ITALIC,
-                                       fontSize=11 if orientation == "vertical" else 12,
-                                       leading=16.5 if orientation == "vertical" else 18,
+                                       fontSize=10.5 if orientation == "vertical" else 10,
+                                       leading=14.5 if orientation == "vertical" else 13.5,
                                        textColor=colors.HexColor("#333333"),
                                        backColor=colors.HexColor(CARD_BACKGROUND), borderColor=colors.HexColor("#e1e5e0"),
                                        borderWidth=0.35, borderPadding=5, spaceAfter=5),
         "description_title": ParagraphStyle("DescriptionTitle", parent=base["Normal"], fontName=_FONT_BOLD,
-                                             fontSize=8.5, leading=11, textColor=primary,
-                                             spaceBefore=2, spaceAfter=0.25 * cm),
+                                             fontSize=8 if orientation == "horizontal" else 8.5, leading=10,
+                                             textColor=primary, spaceBefore=1, spaceAfter=2),
         "placeholder": ParagraphStyle("Placeholder", parent=base["Normal"], fontName=_FONT_ITALIC,
                                        fontSize=8, leading=10, textColor=colors.HexColor("#999999")),
         "badges": ParagraphStyle("Badges", parent=base["Normal"], fontName=_FONT_BOLD,
                                   fontSize=7.5, leading=10, textColor=primary),
         "price_heading": ParagraphStyle("PriceHeading", parent=base["Normal"], fontName=_FONT_BOLD,
-                                          fontSize=8.5 if orientation == "vertical" else 9.5,
-                                          leading=11, textColor=colors.HexColor(CORPORATE_GREEN),
+                                          fontSize=8.5 if orientation == "vertical" else 8,
+                                          leading=10, textColor=colors.HexColor(CORPORATE_GREEN),
                                           spaceAfter=1),
         "price": ParagraphStyle("Price", parent=base["Normal"], fontName=_FONT_REGULAR,
-                                 fontSize=10.5 if orientation == "vertical" else 12,
-                                 leading=15, textColor=colors.HexColor("#202520"), spaceBefore=1),
+                                 fontSize=10 if orientation == "vertical" else 9.5,
+                                 leading=13.5 if orientation == "vertical" else 12, textColor=colors.HexColor("#202520"), spaceBefore=1),
         "index": ParagraphStyle("Index", parent=base["Normal"], fontName=_FONT_REGULAR,
                                  fontSize=11, leading=16, textColor=primary),
     }
     toc = TableOfContents()
     toc.levelStyles = [styles["index"]]
     toc.dotsMinLevel = 0
-    story: list[Any] = [PageBreak(), _paragraph("Índice de categorías", styles["title"]), Spacer(1, 0.2 * cm), toc, PageBreak()]
+    story: list[Any] = [PageBreak(), _paragraph("Índice de categorías", styles["title"]), Spacer(1, 0.2 * cm), toc, PageBreakIfNotEmpty()]
 
-    image_max = (3.5 * cm, 3.5 * cm) if orientation == "vertical" else (4.0 * cm, 4.0 * cm)
+    image_max = (3.3 * cm, 3.3 * cm) if orientation == "vertical" else (3.2 * cm, 3.2 * cm)
     descriptions = _category_intro_map(settings, result)
     intro_style = ParagraphStyle("CategoryIntro", parent=base["Normal"], fontName=_FONT_ITALIC,
-                                 fontSize=11 if orientation == "vertical" else 12,
-                                 leading=16.5 if orientation == "vertical" else 18, textColor=primary, spaceAfter=8)
+                                 fontSize=11 if orientation == "vertical" else 10.5,
+                                 leading=15 if orientation == "vertical" else 14, textColor=primary, spaceAfter=6)
 
     for category_index, category in enumerate(categories):
         if category_index:
-            story.append(PageBreak())
+            story.append(PageBreakIfNotEmpty())
         category_color = category_colors[category]
         category_image = _find_asset(image_dir, _category_file_stem(category))
         # SimpleDocTemplate reserva 6 pt de padding en cada lado del frame.
         frame_width = doc.width - 12
         category_cover = CategoryCover(frame_width, _title_case(category), category_color, category_image,
                                        font_size=28 if orientation == "vertical" else 32)
-        category_cover.height = doc.height - 12 if category_image else 3.9 * cm
+        category_cover.height = doc.height - 12 if category_image else 3.5 * cm
         products = sorted(
             (product for product in result.products if product.category == category),
             key=lambda product: (product.brand.lower(), product.name),
@@ -739,9 +748,9 @@ def generate_pdf(result: ImportResult, settings: dict[str, Any], output: Path, *
                 image_max, category_color, image_dir,
                 settings["catalog"].get("seal_detection", "legacy"),
             )
-            story.append(KeepTogether([blocks[0], Spacer(1, 0.08 * cm)]))
-            story.extend(blocks[1:])
-            story.append(Spacer(1, 0.25 * cm))
+            # Mantiene la ficha, el rótulo y el comienzo de la descripción juntos
+            # cuando hay espacio; descripciones extensas todavía pueden continuar en otra página.
+            story.append(KeepTogether([*blocks, Spacer(1, 0.16 * cm)]))
 
     doc.multiBuild(
         story,
