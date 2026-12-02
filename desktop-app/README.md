@@ -39,7 +39,11 @@ Aplicación local para macOS, con preparación y pruebas multiplataforma para Wi
 
 Dependencias de runtime: `openpyxl`, `Pillow` y `reportlab`. Para desarrollo: `pytest`, `ruff`, `pyinstaller` y `pypdf`.
 
-## Ejecutar en macOS
+## Probar la aplicación en una MacBook
+
+Para probar la aplicación sin instalar Python ni usar Terminal, descargá el artefacto **DeLaBuenaCatalogos-macOS-ARM64** o **DeLaBuenaCatalogos-macOS-Intel** desde [GitHub Actions](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/workflows/build-desktop.yml), según la arquitectura de tu Mac. La rama de prueba construye ambos paquetes en cada actualización. Luego seguí el [paso a paso para abrir la aplicación y generar un catálogo local](../MACBOOK_TESTING.md).
+
+## Ejecutar desde el código fuente en macOS
 
 Desde la carpeta extraída del proyecto:
 

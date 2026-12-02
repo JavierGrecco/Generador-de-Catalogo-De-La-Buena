@@ -1,136 +1,114 @@
-# Prueba local en MacBook — De La Buena Catálogos Desktop
+# Prueba real en MacBook — De La Buena Catálogos Desktop
 
-**Estado: pendiente de validación en el equipo real.**  
-**Rama única de trabajo:** `feature/desktop-app-macos-windows`  
-**Regla de incorporación:** no hacer merge a `main` hasta completar esta prueba y revisar los resultados.
+**Objetivo de esta prueba:** abrir la aplicación de escritorio en tu MacBook, seleccionar tu planilla real y la carpeta de fotografías, y generar un catálogo desde la interfaz. No alcanza con que pasen las pruebas automáticas.
 
-## Objetivo
+**Rama única:** `feature/desktop-app-macos-windows`  
+**Versión piloto:** 0.3.4  
+**Regla:** no hacer merge a `main` hasta terminar esta prueba y revisar los catálogos generados.
 
-Probar la aplicación de escritorio 0.3.4 en una MacBook con los archivos reales del negocio, compararla con el generador original y confirmar que la experiencia funciona en macOS. La planilla, las fotos, el logo, los sellos y los PDF comerciales deben permanecer en tu MacBook: no los subas al repositorio ni a GitHub.
+## 1. Identificar qué paquete corresponde a tu MacBook
 
-## 1. Identificar el equipo y comprobar Tkinter
-
-Abrir Terminal y ejecutar:
+En Terminal ejecutá:
 
 ```bash
-sw_vers -productVersion
 uname -m
-python3 --version
-python3 -c "import sys, platform, tkinter; print(sys.executable); print(platform.machine()); print('Tk', tkinter.TkVersion)"
-python3 -m tkinter
 ```
 
-El último comando debe abrir una pequeña ventana de prueba de Tkinter. Cerrarla para continuar.
+- Si devuelve `arm64`, tu MacBook es Apple Silicon (M1/M2/M3/M4 y posteriores): descargá **DeLaBuenaCatalogos-macOS-ARM64**.
+- Si devuelve `x86_64`, tu MacBook es Intel: descargá **DeLaBuenaCatalogos-macOS-Intel**.
 
-- Apple Silicon normalmente debe informar `arm64`.
-- Mac Intel debe informar `x86_64`.
-- La arquitectura informada por Python debe coincidir con la arquitectura nativa que se quiere probar. Si no coincide o Tkinter no abre, anotar el resultado antes de seguir. En macOS se recomienda instalar Python desde el instalador oficial de python.org que incluya Tcl/Tk.
+## 2. Descargar la aplicación ya compilada
 
-## 2. Descargar exactamente la rama de prueba
+1. Abrí [GitHub Actions — Build desktop packages](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/workflows/build-desktop.yml).
+2. Buscá la ejecución más reciente de la rama `feature/desktop-app-macos-windows`, correspondiente al commit actual de esta prueba.
+3. Esperá a que finalice correctamente el trabajo de tu arquitectura macOS. No uses un artefacto de un commit anterior.
+4. En esa ejecución, descargá el artefacto correspondiente a tu Mac: ARM64 o Intel.
+5. macOS descargará un ZIP del artefacto de GitHub. Descomprimilo; dentro encontrarás el ZIP de la aplicación. Descomprimí también ese segundo ZIP.
+6. Mové `DeLaBuenaCatalogos.app` a Aplicaciones o al Escritorio.
 
-En una carpeta de trabajo, ejecutar:
+La aplicación empaquetada incluye su propio Python y dependencias; para usarla no necesitás instalar Python ni abrir Terminal.
 
-```bash
-git clone --single-branch --branch feature/desktop-app-macos-windows https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena.git
-cd Generador-de-Catalogo-De-La-Buena
-git fetch origin main
-git status --short --branch
-git rev-parse HEAD
+**Primera apertura:** como es una compilación piloto sin firma ni notarización de distribución, macOS puede advertir que el desarrollador no está verificado. Para esta prueba, hacé Control-clic sobre la aplicación, elegí **Abrir** y confirmá **Abrir** en el diálogo de macOS. No desactives Gatekeeper ni cambies la configuración global de seguridad.
+
+## 3. Preparar los archivos del negocio en la MacBook
+
+Creá una carpeta local de trabajo, por ejemplo `Catálogo prueba MacBook`, con esta estructura:
+
+```text
+Catálogo prueba MacBook/
+├── Lista de precios.xlsx
+├── descripciones_categorias.txt       (si se utiliza)
+└── Fotos/
+    ├── logo.png
+    ├── portada.jpg                    (opcional)
+    ├── whatsapp.png                   (opcional)
+    ├── instagram.png                  (opcional)
+    ├── sello_organico.png             (opcional)
+    ├── sello_vegano.png               (opcional)
+    ├── sello_singluten.png             (opcional)
+    ├── JUGOS_CLASICOS.jpg             (portada de categoría, opcional)
+    └── SKU-001.jpg                    (foto de producto)
 ```
 
-La rama activa debe ser `feature/desktop-app-macos-windows`. Para verificar que el generador histórico no fue reemplazado ni modificado:
+Usá una copia de la planilla real y de sus recursos. No muevas ni sobrescribas los originales que usa el negocio. Mantené la carpeta `Fotos` al mismo nivel que la planilla para verificar la detección automática.
 
-```bash
-test "$(git rev-parse origin/main:generador_catalogo.py)" = "$(git rev-parse HEAD:generador_catalogo.py)" && echo "OK: generador original idéntico a main"
-```
+## 4. Abrir la app y generar el catálogo desde la MacBook
 
-El resultado esperado es `OK: generador original idéntico a main`. No cambiar de rama ni hacer merge durante esta validación.
+1. Abrí **De La Buena Catálogos** desde Aplicaciones o el Escritorio.
+2. En **Lista de productos**, pulsá **Seleccionar Excel o CSV…** y elegí la copia de `Lista de precios.xlsx`.
+3. Revisá el apartado **Imágenes**. La aplicación debe detectar automáticamente la carpeta `Fotos` que está junto a la planilla. Si muestra otra ubicación, pulsá **Seleccionar carpeta de imágenes…** y elegí la carpeta correcta.
+4. Dejá el perfil **Interno De La Buena** seleccionado. Es el perfil predeterminado para esta prueba.
+5. Dejá seleccionados **PDF vertical** y **PDF horizontal**.
+6. Pulsá **Validar planilla** y esperá el resultado. La pantalla informa productos listos, filas excluidas, errores y advertencias.
+7. Revisá las advertencias. Las filas sin nombre o sin precio de venta válido y los SKU duplicados posteriores deben figurar como excluidos; los demás productos válidos deben continuar.
+8. Pulsá **Previsualizar PDF** y revisá el diseño antes de crear los archivos definitivos.
+9. Pulsá **Generar catálogo**. Si existen filas excluidas, la aplicación debe explicar cuáles quedarán afuera y pedir confirmación.
+10. Al terminar, la app mostrará la carpeta de salida y ofrecerá abrirla.
 
-## 3. Instalar y ejecutar la aplicación desde el código
+La carpeta de salida predeterminada está en **Documentos / De La Buena / Catálogos**. Cada generación crea una carpeta nueva con fecha y hora para no sobrescribir un catálogo anterior.
 
-```bash
-cd desktop-app
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -e '.[dev]'
-python -m compileall -q catalogos_app tests
-python -m ruff check catalogos_app tests
-python -m pytest -q
-```
+En esa carpeta deben aparecer, según las opciones y perfil elegidos:
 
-La suite actual de la aplicación contiene **42 pruebas**. Deben terminar todas correctamente. Luego, volver al directorio raíz y verificar la compilación sintáctica del generador original y el restaurador de compatibilidad:
+- `catalogo_vertical.pdf`
+- `catalogo_horizontal.pdf`
+- `catalogo_completo.csv` (perfil Interno)
+- `informe_validacion.json`
 
-```bash
-cd ..
-python -m py_compile generador_catalogo.py
-python -m pytest -q tests/test_restore_desktop_source.py
-```
+**Este es el punto central de la prueba:** confirmar que pudiste crear y abrir estos archivos desde la aplicación que corre en tu MacBook, usando la planilla y fotografías locales.
 
-Para abrir la interfaz, volver a `desktop-app/`, activar el entorno virtual si fuera necesario y ejecutar:
+## 5. Qué revisar en el catálogo generado
 
-```bash
-cd desktop-app
-source .venv/bin/activate
-python -m catalogos_app
-```
+Compará los PDF nuevos con el catálogo que produce hoy el generador original usando una copia de la misma planilla y recursos:
 
-## 4. Preparar una comparación segura con el catálogo actual
+- Cantidad de productos y orden por categoría, marca y producto.
+- Portada general, logo, contacto, portadas de categoría y paleta histórica de 14 colores.
+- Fotografías correctas asociadas por SKU o referencia.
+- Sellos Orgánico, Vegano y Sin TACC según las reglas históricas de De La Buena.
+- Tamaño, presentación, descripciones y textos introductorios de categoría.
+- Precio de compra/costo, venta sugerida y margen declarado en el perfil Interno.
+- Índice paginado, marcadores y enlaces internos.
+- CSV Interno: encabezados y valores de origen conservados, más `RUTA_IMAGEN`.
 
-1. Crear una carpeta de prueba fuera del repositorio, por ejemplo `PruebaMacBook/`.
-2. Copiar allí una copia de la planilla que se utiliza habitualmente y la carpeta `Fotos/` correspondiente. Incluir también `descripciones_categorias.txt`, logo, portada, sellos y tipografías si se usan.
-3. Ejecutar el generador original con una copia de esos mismos datos y guardar sus PDF/CSV como referencia.
-4. En la aplicación nueva, seleccionar esa misma planilla de prueba. Mantener la carpeta `Fotos/` junto a la planilla para comprobar la detección automática.
-5. No trabajar sobre la única copia de la planilla ni reemplazar los catálogos que utiliza el negocio.
+También comprobá que el perfil Público no exponga costos ni márgenes y que Comercios no sustituya un precio mayorista faltante por el precio público.
 
-No es necesario ni recomendable compartir esos archivos comerciales para reportar el resultado.
+Si la planilla real no incluye categorías vacías o SKU duplicados, probá esos casos solamente con una copia de prueba, nunca modificando el archivo original.
 
-## 5. Lista de aceptación funcional
+## 6. Comprobaciones técnicas opcionales
 
-Marcar cada punto después de probarlo con la planilla y los recursos reales:
+No son necesarias para crear un catálogo desde la app empaquetada. Si además querés verificar el código fuente, la guía [DESKTOP_APP.md](DESKTOP_APP.md) contiene las instrucciones de Ruff/Pytest y de ejecución desde Python.
 
-- [ ] La ventana abre, responde y permite seleccionar archivos y carpetas.
-- [ ] La identidad, los datos de contacto y la paleta predeterminados corresponden a De La Buena.
-- [ ] El perfil inicial es **Interno De La Buena**.
-- [ ] La carpeta `Fotos/` junto a la planilla se detecta automáticamente; las fotografías se vinculan por SKU o referencia.
-- [ ] Las portadas de categoría muestran su fotografía cuando existe y, si no existe, usan la paleta histórica de 14 colores.
-- [ ] Se muestran correctamente logo, portada general, imágenes, tipografías disponibles y sellos Orgánico, Vegano y Sin TACC.
-- [ ] Las descripciones de categoría se leen desde `descripciones_categorias.txt`.
-- [ ] Las categorías vacías se muestran como «Sin categoría».
-- [ ] Las filas sin nombre o sin precio de venta válido y los SKU duplicados posteriores se informan como excluidos; no desaparecen los demás productos válidos.
-- [ ] Antes de generar, la interfaz muestra las exclusiones y pide confirmación. Cancelar no debe producir una generación definitiva con esas exclusiones pendientes.
-- [ ] El perfil Interno muestra Compra, Venta sugerida y Margen declarado cuando esos datos existen.
-- [ ] El PDF vertical y el horizontal se generan, conservan el orden esperado y tienen índice/navegación funcional.
-- [ ] El CSV Interno conserva los encabezados y valores originales y agrega `RUTA_IMAGEN`.
-- [ ] Los perfiles Público y Comercios no exponen costos ni márgenes internos. Comercios exige un precio mayorista explícito.
-- [ ] La previsualización funciona y no se confunde con una generación definitiva.
-- [ ] El historial local registra las generaciones y una nueva ejecución no sobrescribe catálogos anteriores.
-- [ ] El resultado se compara con el PDF/CSV del generador original: cantidad y orden de productos, precios, textos, fotografías, sellos, portadas e índice.
+El generador histórico permanece en la raíz del repositorio. Su archivo `generador_catalogo.py` conserva el mismo blob SHA que en `main`; no fue sustituido por esta aplicación nueva.
 
-Cuando la planilla real no contenga algún caso (por ejemplo, categoría vacía o SKU duplicado), probarlo solo en una copia de prueba de la planilla, nunca en el archivo original.
+## 7. Cómo informar el resultado
 
-## 6. Compilar y abrir la aplicación macOS (prueba adicional recomendada)
-
-Con el entorno virtual de `desktop-app/` activado:
-
-```bash
-python -m pip install -e '.[dev,build]'
-./scripts/build_mac.sh
-open dist/DeLaBuenaCatalogos.app
-```
-
-La compilación debe ejecutarse en la propia MacBook. Abrir la aplicación empaquetada y repetir las pruebas básicas de inicio, selección de planilla, detección de fotos y generación de un catálogo. Esta es una compilación local de validación: todavía no es un paquete firmado ni notarizado para distribución general.
-
-## 7. Qué resultado devolver para cerrar la validación
-
-Compartir únicamente estos datos, sin adjuntar planillas, precios, imágenes ni PDF comerciales:
+No hace falta subir a GitHub ni compartir planillas comerciales, precios, fotos o PDF privados. Para revisar el resultado alcanza con informar:
 
 - Modelo de MacBook y versión de macOS.
-- Arquitectura informada por `uname -m` y por Python.
-- Versión de Python y resultado de la prueba Tkinter.
-- Resultado de Ruff y Pytest (incluido el número de pruebas aprobadas).
-- Si la interfaz abrió y si se generaron correctamente ambos PDF y el CSV.
-- Puntos de la lista que fallaron, con el texto del error y el paso en el que ocurrió.
-- Si también se compiló y abrió `DeLaBuenaCatalogos.app`.
+- Si es ARM64 o Intel.
+- Si la app abrió correctamente.
+- Si detectó la carpeta `Fotos`.
+- Si la validación terminó y cuántos productos quedaron listos/excluidos.
+- Si generó y abrió los dos PDF y el CSV.
+- Cualquier diferencia visible o mensaje de error.
 
-Con ese resultado corregiremos lo que aparezca en esta misma rama. **El merge a `main` queda pendiente de tu aprobación después de la prueba en la MacBook.**
+Corregiremos cualquier problema en esta misma rama. **El merge a `main` queda pendiente de revisar el catálogo que generaste en la MacBook y de tu aprobación.**

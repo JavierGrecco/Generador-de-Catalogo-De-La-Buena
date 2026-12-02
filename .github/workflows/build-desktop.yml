@@ -3,11 +3,13 @@ name: Build desktop packages
 on:
   workflow_dispatch:
   push:
+    branches:
+      - feature/desktop-app-macos-windows
     tags:
       - "desktop-v*"
 
 concurrency:
-  group: desktop-build-${{ github.ref }}
+  group: desktop-build-${ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -15,7 +17,7 @@ permissions:
 
 jobs:
   build:
-    name: Build - ${{ matrix.platform }}
+    name: Build - ${ matrix.platform }}
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -23,17 +25,19 @@ jobs:
         include:
           - os: macos-latest
             platform: macOS ARM64
-            artifact_path: desktop-app/dist/DeLaBuenaCatalogos.app
+            expected_arch: arm64
+            artifact_path: desktop-app/dist/DeLaBuenaCatalogos-macOS-ARM64.zip
             artifact_name: DeLaBuenaCatalogos-macOS-ARM64
           - os: macos-15-intel
             platform: macOS Intel
-            artifact_path: desktop-app/dist/DeLaBuenaCatalogos.app
+            expected_arch: x86_64
+            artifact_path: desktop-app/dist/DeLaBuenaCatalogos-macOS-Intel.zip
             artifact_name: DeLaBuenaCatalogos-macOS-Intel
           - os: windows-latest
             platform: Windows x64
             artifact_path: desktop-app/dist/DeLaBuenaCatalogos
             artifact_name: DeLaBuenaCatalogos-Windows-x64
-    runs-on: ${{ matrix.os }}
+    runs-on: ${ matrix.os }}
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v6
@@ -42,13 +46,12 @@ jobs:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: desktop-app/pyproject.toml
-      # Prefer the reviewed source tree. The archive is only a fallback for old tags.
       - name: Restore desktop source from the compatibility archive
-        if: ${{ !hashFiles('desktop-app/pyproject.toml') }}
+        if: ${ !hashFiles('desktop-app/pyproject.toml') }}
         timeout-minutes: 3
         run: python scripts/restore_desktop_source.py
       - name: Apply compatibility migration to an archived source
-        if: ${{ !hashFiles('desktop-app/pyproject.toml') }}
+        if: ${ !hashFiles('desktop-app/pyproject.toml') }}
         timeout-minutes: 2
         run: python scripts/upgrade_desktop_source.py
       - name: Install desktop application, test and build dependencies
@@ -72,15 +75,43 @@ jobs:
         working-directory: desktop-app
         timeout-minutes: 15
         run: ./scripts/build_mac.sh
+      - name: Verify architecture and package macOS app
+        if: runner.os == 'macOS'
+        working-directory: desktop-app
+        shell: bash
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          APP="dist/DeLaBuenaCatalogos.app"
+          EXECUTABLE="$APP/Contents/MacOS/DeLaBuenaCatalogos"
+          test -d "$APP"
+          test -x "$EXECUTABLE"
+          ARCHS="$(lipo -archs "$EXECUTABLE")"
+          echo "App executable architectures: $ARCHS"
+          case " $ARCHS " in
+            *" ${ matrix.expected_arch }} "*) ;;
+            *) echo "Expected ${ matrix.expected_arch }} but found: $ARCHS"; exit 1 ;;
+          esac
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "dist/DeLaBuenaCatalogos-macOS-${ matrix.expected_arch }}.zip"
       - name: Build Windows application
         if: runner.os == 'Windows'
         working-directory: desktop-app
         shell: pwsh
         timeout-minutes: 15
         run: ./scripts/build_windows.ps1
+      - name: Verify Windows executable
+        if: runner.os == 'Windows'
+        working-directory: desktop-app
+        shell: pwsh
+        timeout-minutes: 2
+        run: |
+          $exe = "dist\DeLaBuenaCatalogos\DeLaBuenaCatalogos.exe"
+          if (-not (Test-Path $exe -PathType Leaf)) {
+            throw "No se encontró el ejecutable esperado: $exe"
+          }
       - uses: actions/upload-artifact@v6
         with:
-          name: ${{ matrix.artifact_name }}
-          path: ${{ matrix.artifact_path }}
+          name: ${ matrix.artifact_name }}
+          path: ${ matrix.artifact_path }}
           if-no-files-found: error
           retention-days: 14

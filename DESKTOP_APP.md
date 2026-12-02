@@ -10,7 +10,11 @@ Versión de trabajo: **0.3.4**.
 
 La fuente de la aplicación está versionada directamente en la carpeta desktop-app/. Ese directorio es la fuente de verdad para las modificaciones. El generador original generador_catalogo.py de la raíz permanece intacto y puede seguir utilizándose por terminal mientras se valida la nueva interfaz. El archivo comprimido de releases/source-v0.3.2/ se conserva únicamente como respaldo; no debe restaurarse sobre la fuente actual.
 
-## Ejecutar en macOS
+## Probar la aplicación empaquetada en una MacBook
+
+Cada actualización de la rama piloto construye artefactos nativos para Apple Silicon e Intel. Cuando la ejecución [Build desktop packages](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/workflows/build-desktop.yml) termina correctamente, descargá el artefacto de tu arquitectura y seguí el [procedimiento de prueba real en MacBook](MACBOOK_TESTING.md). La aplicación empaquetada incluye Python y sus dependencias: no hace falta instalar Python para generar catálogos desde la interfaz.
+
+## Ejecutar desde el código fuente en macOS
 
 Requisitos: macOS, Python 3.11 o superior y una distribución de Python que incluya Tcl/Tk.
 
