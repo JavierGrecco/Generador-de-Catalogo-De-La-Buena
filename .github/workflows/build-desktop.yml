@@ -31,7 +31,7 @@ jobs:
           - os: macos-15-intel
             platform: macOS Intel
             expected_arch: x86_64
-            artifact_path: desktop-app/dist/DeLaBuenaCatalogos-macOS-Intel.zip
+            artifact_path: desktop-app/dist/DeLaBuenaCatalogos-macOS-x86_64.zip
             artifact_name: DeLaBuenaCatalogos-macOS-Intel
           - os: windows-latest
             platform: Windows x64
