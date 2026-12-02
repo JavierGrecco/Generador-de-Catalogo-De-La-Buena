@@ -119,7 +119,7 @@ def _key(value: str) -> str:
 
 
 def _legacy_seal_flags(product: Product) -> dict[str, bool]:
-    """Keep historical rules while explicit product data takes precedence."""
+    # Keep historical rules while explicit product data takes precedence.
     text = unicodedata.normalize(
         "NFKD", f"{product.name} {product.description}"
     )
