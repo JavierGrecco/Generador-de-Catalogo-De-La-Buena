@@ -7,6 +7,7 @@ import re
 import unicodedata
 from datetime import datetime
 from decimal import ROUND_HALF_UP, Decimal
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape
@@ -98,6 +99,9 @@ class CategoryCover(Flowable):
 
     def draw(self) -> None:
         canvas = self.canv
+        title_lines, title_size, title_height = _fit_category_title(
+            self.title, self.width, self.height, self.font_size, _FONT_BOLD
+        )
         if self.image_path and self.image_path.is_file():
             try:
                 with PILImage.open(self.image_path) as source:
@@ -107,33 +111,165 @@ class CategoryCover(Flowable):
                         method=PILImage.Resampling.LANCZOS,
                     )
                     canvas.drawImage(ImageReader(background), 0, 0, self.width, self.height)
+                panel_height = min(
+                    self.height - 0.4 * cm, max(2.1 * cm, title_height + 0.6 * cm)
+                )
                 canvas.saveState()
                 canvas.setFillColor(colors.black)
                 canvas.setFillAlpha(0.44)
-                canvas.roundRect(0.55 * cm, self.height / 2 - 1.05 * cm,
-                                 self.width - 1.1 * cm, 2.1 * cm, 8,
-                                 fill=1, stroke=0)
+                canvas.roundRect(
+                    0.55 * cm,
+                    (self.height - panel_height) / 2,
+                    self.width - 1.1 * cm,
+                    panel_height,
+                    8,
+                    fill=1,
+                    stroke=0,
+                )
                 canvas.restoreState()
-                canvas.setFillColor(colors.white)
-                canvas.setFont(_FONT_BOLD, self.font_size)
-                canvas.drawCentredString(self.width / 2, self.height / 2 - 0.18 * cm, self.title)
+                self._draw_centered_title(canvas, title_lines, title_size)
             except Exception:
                 self._draw_color_banner(canvas)
         else:
-            self._draw_color_banner(canvas)
+            self._draw_color_banner(canvas, title_lines, title_size)
 
-    def _draw_color_banner(self, canvas: Any) -> None:
+    def _draw_centered_title(
+        self, canvas: Any, lines: list[str], font_size: int
+    ) -> None:
+        canvas.setFillColor(colors.white)
+        canvas.setFont(_FONT_BOLD, font_size)
+        leading = font_size * 1.18
+        first_baseline = (
+            self.height / 2
+            + (len(lines) - 1) * leading / 2
+            - font_size * 0.25
+        )
+        for line_index, line in enumerate(lines):
+            baseline = first_baseline - line_index * leading
+            canvas.drawCentredString(self.width / 2, baseline, line)
+
+    def _draw_color_banner(
+        self,
+        canvas: Any,
+        title_lines: list[str] | None = None,
+        title_size: int | None = None,
+    ) -> None:
         canvas.setFillColor(self.color)
         canvas.roundRect(0, 0, self.width, self.height, 4, fill=1, stroke=0)
-        canvas.setFillColor(colors.white)
-        canvas.setFont(_FONT_BOLD, self.font_size)
-        canvas.drawCentredString(self.width / 2, self.height / 2 - 0.25 * cm, self.title)
+        if title_lines is None or title_size is None:
+            title_lines, title_size, _ = _fit_category_title(
+                self.title, self.width, self.height, self.font_size, _FONT_BOLD
+            )
+        self._draw_centered_title(canvas, title_lines, title_size)
 
 
 _FONT_REGULAR = "Helvetica"
 _FONT_BOLD = "Helvetica-Bold"
 _FONT_ITALIC = "Helvetica-Oblique"
 _FONT_BOLD_ITALIC = "Helvetica-BoldOblique"
+
+
+def _split_category_word(
+    word: str, max_width: float, font_name: str, font_size: int
+) -> list[str]:
+    """Divide sólo palabras excepcionalmente largas que no entran ni solas."""
+    chunks: list[str] = []
+    current = ""
+    for character in word:
+        candidate = current + character
+        if current and pdfmetrics.stringWidth(candidate, font_name, font_size) > max_width:
+            chunks.append(current)
+            current = character
+        else:
+            current = candidate
+    if current:
+        chunks.append(current)
+    return chunks
+
+
+def _balanced_category_lines(
+    title: str, max_width: float, font_name: str, font_size: int, max_lines: int
+) -> list[str] | None:
+    """Busca saltos por palabras y equilibra el ancho de las líneas centradas."""
+    words: list[str] = []
+    for word in title.split():
+        if pdfmetrics.stringWidth(word, font_name, font_size) <= max_width:
+            words.append(word)
+        else:
+            words.extend(_split_category_word(word, max_width, font_name, font_size))
+    if not words:
+        return [""]
+
+    for line_count in range(1, min(max_lines, len(words)) + 1):
+        best_lines: list[str] | None = None
+        best_score: float | None = None
+        for break_points in combinations(range(1, len(words)), line_count - 1):
+            boundaries = (0, *break_points, len(words))
+            lines = [
+                " ".join(words[boundaries[i]:boundaries[i + 1]])
+                for i in range(line_count)
+            ]
+            widths = [
+                pdfmetrics.stringWidth(line, font_name, font_size) for line in lines
+            ]
+            if any(width > max_width for width in widths):
+                continue
+            average_width = sum(widths) / len(widths)
+            width_variance = sum((width - average_width) ** 2 for width in widths)
+            word_counts = [
+                boundaries[i + 1] - boundaries[i] for i in range(line_count)
+            ]
+            average_words = sum(word_counts) / len(word_counts)
+            count_variance = sum(
+                (count - average_words) ** 2 for count in word_counts
+            )
+            score = width_variance + count_variance * (font_size ** 2) * 0.15
+            if best_score is None or score < best_score:
+                best_score = score
+                best_lines = lines
+        if best_lines is not None:
+            return best_lines
+    return None
+
+
+def _fit_category_title(
+    title: str,
+    cover_width: float,
+    cover_height: float,
+    preferred_font_size: int,
+    font_name: str,
+) -> tuple[list[str], int, float]:
+    """Ajusta el título al ancho y alto de la banda sin recortarlo."""
+    horizontal_inset = 0.8 * cm
+    vertical_inset = 0.45 * cm
+    max_width = max(1.0, cover_width - 2 * horizontal_inset)
+    max_height = max(12.0, cover_height - 2 * vertical_inset)
+
+    for font_size in range(preferred_font_size, 7, -1):
+        leading = font_size * 1.18
+        max_lines_by_height = max(
+            1, int((max_height - font_size) // leading) + 1
+        )
+        # Conserva una o dos líneas grandes; usa más líneas sólo cuando haga falta.
+        lines = _balanced_category_lines(
+            title, max_width, font_name, font_size, min(2, max_lines_by_height)
+        )
+        if lines is None:
+            lines = _balanced_category_lines(
+                title, max_width, font_name, font_size, max_lines_by_height
+            )
+        if lines is None:
+            continue
+        text_height = font_size + (len(lines) - 1) * leading
+        if text_height <= max_height:
+            return lines, font_size, text_height
+
+    # Respaldo excepcional: un tamaño pequeño evita recortar un nombre extremo.
+    font_size = 7
+    lines = _balanced_category_lines(title, max_width, font_name, font_size, 99) or [title]
+    leading = font_size * 1.12
+    text_height = font_size + (len(lines) - 1) * leading
+    return lines, font_size, min(text_height, max_height)
 
 
 def _register_fonts() -> None:

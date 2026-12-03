@@ -6,13 +6,13 @@
 
 De La Buena Catálogos Desktop es una aplicación local para macOS y Windows. No es una aplicación web, no inicia un servidor ni requiere servicios en la nube durante el uso normal.
 
-Versión de trabajo: **0.3.10**. Los paquetes instalables para [Mac ARM64, Mac Intel y Windows x64 están en la guía de descargas](DESCARGAS.md).
+Versión de trabajo: **0.3.11**. Los paquetes instalables para [Mac ARM64, Mac Intel y Windows x64 están en la guía de descargas](DESCARGAS.md).
 
 La fuente de la aplicación está versionada directamente en la carpeta desktop-app/. Ese directorio es la fuente de verdad para las modificaciones. El generador original generador_catalogo.py de la raíz permanece intacto y puede seguir utilizándose por terminal mientras se valida la nueva interfaz. El archivo comprimido de releases/source-v0.3.2/ se conserva únicamente como respaldo; no debe restaurarse sobre la fuente actual.
 
 ## Probar la aplicación empaquetada en una MacBook
 
-Los paquetes nativos para Apple Silicon e Intel se descargan siguiendo [Descargas 0.3.10](DESCARGAS.md). Los artefactos de compilación quedan adjuntos al proyecto por 90 días. Después seguí el [procedimiento de prueba real en MacBook](MACBOOK_TESTING.md). La aplicación empaquetada incluye Python y sus dependencias: no hace falta instalar Python para generar catálogos desde la interfaz.
+Los paquetes nativos para Apple Silicon e Intel se descargan siguiendo [Descargas 0.3.11](DESCARGAS.md). Los artefactos de compilación quedan adjuntos al proyecto por 90 días. Después seguí el [procedimiento de prueba real en MacBook](MACBOOK_TESTING.md). La aplicación empaquetada incluye Python y sus dependencias: no hace falta instalar Python para generar catálogos desde la interfaz.
 
 ## Probar el paquete en Windows
 
@@ -97,7 +97,7 @@ La aplicación mantiene el perfil **Interno De La Buena** como predeterminado y 
 - Portadas de categoría: fotografía específica cuando existe o paleta corporativa histórica de 14 colores.
 - Sellos gráficos Orgánico, Vegano y Sin TACC y las reglas históricas por nombre, descripción y categorías veganas predeterminadas.
 - Valores de atributos explícitos con prioridad sobre la inferencia histórica, incluidos los valores negativos expresamente declarados.
-- Catálogos PDF vertical y horizontal, índice paginado con títulos y destinos reales, enlaces internos y marcadores por categoría; las categorías sin portada fotográfica aprovechan el espacio libre y mantienen su encabezado junto al primer producto; las descripciones extensas continúan sin dejar rótulos huérfanos. La versión 0.3.10 amplía el espacio entre «Descripción:» y el bloque descriptivo y exige al menos 20 puntos en la prueba geométrica vertical/horizontal.
+- Catálogos PDF vertical y horizontal, índice paginado con títulos y destinos reales, enlaces internos y marcadores por categoría; las categorías sin portada fotográfica aprovechan el espacio libre y mantienen su encabezado junto al primer producto; las descripciones extensas continúan sin dejar rótulos huérfanos. La versión 0.3.11 amplía el espacio entre «Descripción:» y el bloque descriptivo y exige al menos 20 puntos en la prueba geométrica vertical/horizontal.
 
 Público y Comercios son perfiles adicionales. El perfil Público no exporta costos ni márgenes internos. Comercios requiere un precio mayorista explícito: no reutiliza el precio público como sustituto.
 
@@ -136,7 +136,7 @@ python -m ruff check catalogos_app tests
 python -m pytest -q
 ~~~
 
-La versión 0.3.10 incluye pruebas automatizadas de importación, validación, generación de PDF, perfiles comerciales, recursos gráficos y runtime Tcl/Tk. En cada PR se valida Ubuntu con Python 3.11 y 3.12, Windows con Python 3.11 y macOS 15 Intel con Python 3.11. Los tres intentos macOS solo se encadenan cuando GitHub cancela el job antes de asignar runner y antes de ejecutar cualquier paso; si el job llega a iniciar y falla Ruff, instalación o pytest, no se reintenta. Una verificación Ubuntu evita reintentar commits que ya fueron reemplazados por una actualización más nueva. La compatibilidad extendida programada/manual comprueba Windows con Python 3.12. El workflow `.github/workflows/build-desktop.yml` vuelve a ejecutar Ruff y pytest antes de empaquetar macOS ARM64, macOS Intel y Windows x64; en Windows también comprueba los metadatos de versión y arranca el ejecutable con `--self-test`.
+La versión 0.3.11 incluye pruebas automatizadas de importación, validación, generación de PDF, perfiles comerciales, recursos gráficos y runtime Tcl/Tk. En cada PR se valida Ubuntu con Python 3.11 y 3.12, Windows con Python 3.11 y macOS 15 Intel con Python 3.11. Los tres intentos macOS solo se encadenan cuando GitHub cancela el job antes de asignar runner y antes de ejecutar cualquier paso; si el job llega a iniciar y falla Ruff, instalación o pytest, no se reintenta. Una verificación Ubuntu evita reintentar commits que ya fueron reemplazados por una actualización más nueva. La compatibilidad extendida programada/manual comprueba Windows con Python 3.12. El workflow `.github/workflows/build-desktop.yml` vuelve a ejecutar Ruff y pytest antes de empaquetar macOS ARM64, macOS Intel y Windows x64; en Windows también comprueba los metadatos de versión y arranca el ejecutable con `--self-test`.
 
 ## Antes de producción
 

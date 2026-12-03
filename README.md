@@ -9,7 +9,7 @@
     <img src="https://img.shields.io/badge/Excel-XLSX%20%2F%20XLSM-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="Excel">
     <img src="https://img.shields.io/badge/CSV-Importaci%C3%B3n%20y%20exportaci%C3%B3n-217346?style=for-the-badge&logo=csv&logoColor=white" alt="CSV">
     <img src="https://img.shields.io/badge/PDF-Vertical%20%2F%20Horizontal-B30B00?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="PDF">
-    <img src="https://img.shields.io/badge/Desktop-0.3.10-2D6A4F?style=for-the-badge" alt="Aplicación de escritorio 0.3.10">
+    <img src="https://img.shields.io/badge/Desktop-0.3.11-2D6A4F?style=for-the-badge" alt="Aplicación de escritorio 0.3.11">
   </p>
 </div>
 
@@ -34,7 +34,7 @@
 
 ## ⬇️ Descargas de la aplicación
 
-<h3 align="center">De La Buena Catálogos · Versión 0.3.10</h3>
+<h3 align="center">De La Buena Catálogos · Versión 0.3.11</h3>
 <p align="center"><strong>Elegí el paquete según el equipo donde vas a trabajar.</strong></p>
 
 | Plataforma | Paquete | Descarga |
@@ -45,7 +45,7 @@
 
 <p align="center"><a href="DESCARGAS.md"><strong>Ver instrucciones, verificación y todos los paquetes en DESCARGAS.md →</strong></a></p>
 
-La presentación de cada producto incluye una separación posterior moderada de 0,4 cm entre bloques descriptivos. La paginación del catálogo aprovecha el espacio libre entre categorías sin dejar títulos aislados: mantiene cada encabezado junto a su marca y primer producto, y conserva las portadas fotográficas de página completa. La aplicación de escritorio funciona localmente y no requiere instalar Python. En Mac, los paquetes llevan firma ad-hoc verificada, pero no cuentan con Developer ID ni notarización de Apple; puede aparecer una advertencia de desarrollador no verificado. En Windows, el paquete no tiene firma Authenticode y SmartScreen puede mostrar una advertencia. **No desactives las protecciones del sistema.** Las instrucciones para cada plataforma están en [Descargas](DESCARGAS.md).
+La presentación de cada producto incluye una separación posterior moderada de 0,4 cm entre bloques descriptivos. Los títulos largos de categorías se adaptan al ancho disponible y se centran en varias líneas sin recortarse. La paginación del catálogo aprovecha el espacio libre entre categorías sin dejar títulos aislados: mantiene cada encabezado junto a su marca y primer producto, y conserva las portadas fotográficas de página completa. La aplicación de escritorio funciona localmente y no requiere instalar Python. En Mac, los paquetes llevan firma ad-hoc verificada, pero no cuentan con Developer ID ni notarización de Apple; puede aparecer una advertencia de desarrollador no verificado. En Windows, el paquete no tiene firma Authenticode y SmartScreen puede mostrar una advertencia. **No desactives las protecciones del sistema.** Las instrucciones para cada plataforma están en [Descargas](DESCARGAS.md).
 
 ---
 
@@ -363,7 +363,7 @@ Los workflows de GitHub Actions prueban el código en Ubuntu, Windows y macOS, y
 
 La compilación verifica arquitectura, metadatos de versión, firma ad-hoc de los paquetes Mac, dependencias de Windows y el arranque de prueba `--self-test`. Estas comprobaciones automáticas no sustituyen una prueba visual y funcional en cada equipo.
 
-### Validaciones manuales del piloto 0.3.10
+### Validaciones manuales del piloto 0.3.11
 
 - **MacBook Apple Silicon:** revisar la regresión visual con la planilla y carpeta `Fotos` reales, incluidos el espaciado de «Descripción:», índice, páginas, fotografías y peso final.
 - **Windows 10/11:** primera prueba manual con una copia local de la planilla y la carpeta `Fotos`.
@@ -375,7 +375,7 @@ El desarrollo se mantiene en la rama `feature/desktop-app-macos-windows`. La PR 
 
 ## 📚 Documentación
 
-- [⬇️ Descargas 0.3.10](DESCARGAS.md)
+- [⬇️ Descargas 0.3.11](DESCARGAS.md)
 - [📘 Guía técnica de la aplicación](DESKTOP_APP.md)
 - [🍎 Prueba de regresión en MacBook](MACBOOK_TESTING.md)
 - [🖥️ Prueba manual en Windows](WINDOWS_TESTING.md)

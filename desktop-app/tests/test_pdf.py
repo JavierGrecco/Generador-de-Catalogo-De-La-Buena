@@ -622,3 +622,55 @@ def test_product_options_have_balanced_spacing_after_description(tmp_path: Path)
             f"{gap:.1f} pt en orientación {orientation}; se esperaban al menos 26 pt."
         )
 
+def test_long_category_title_wraps_without_clipping_in_both_orientations(tmp_path: Path):
+    from pypdf import PdfReader
+    from reportlab.lib.units import cm
+    from reportlab.pdfbase import pdfmetrics
+
+    from catalogos_app.pdf_generator import _FONT_BOLD, _fit_category_title
+
+    title = "Mermeladas Naturales Orgánicos Sin Gluten"
+    cover_width = 526.0
+    cover_height = 3.5 * cm
+    lines, font_size, text_height = _fit_category_title(
+        title, cover_width, cover_height, 28, _FONT_BOLD
+    )
+    usable_width = cover_width - 1.6 * cm
+    assert len(lines) == 2
+    assert " ".join(lines) == title
+    assert all(
+        pdfmetrics.stringWidth(line, _FONT_BOLD, font_size) <= usable_width
+        for line in lines
+    )
+    assert text_height <= cover_height - 0.9 * cm
+
+    short_lines, short_size, _ = _fit_category_title(
+        "Jugos", cover_width, cover_height, 28, _FONT_BOLD
+    )
+    assert short_lines == ["Jugos"]
+    assert short_size == 28
+
+    source = tmp_path / "long_category_title.csv"
+    source.write_text(
+        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO\n"
+        f"{title};Mermelada de frutos rojos;De La Buena;3500\n",
+        encoding="utf-8",
+    )
+    result = import_products(source)
+    assert result.can_generate
+
+    for orientation in ("vertical", "horizontal"):
+        output = generate_pdf(
+            result, DEFAULT_SETTINGS, tmp_path / f"long_title_{orientation}.pdf",
+            orientation=orientation, profile="interno",
+        )
+        reader = PdfReader(output)
+        destination = reader.outline[0]
+        page_number = reader.get_destination_page_number(destination)
+        rendered_text = " ".join(
+            (reader.pages[page_number].extract_text() or "").split()
+        )
+        assert title in rendered_text, (
+            f"El título largo debe conservar todas sus palabras en {orientation}."
+        )
+

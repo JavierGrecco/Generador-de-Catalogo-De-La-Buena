@@ -1,5 +1,12 @@
 # Cambios
 
+## 0.3.11 · Títulos largos de categorías
+
+- Las portadas de categoría miden el ancho real del título con la fuente activa y adaptan los saltos de línea para evitar recortes en bandas verticales y horizontales.
+- Los títulos cortos conservan una línea y el tamaño original; los extensos pasan a dos o más líneas centradas y equilibradas, reduciendo la tipografía sólo cuando el espacio disponible lo requiere.
+- La banda translúcida de las portadas con fotografía adapta su altura al título multilínea.
+- Se agregan pruebas unitarias y de generación PDF vertical/horizontal para comprobar que un título largo conserva todas sus palabras y no excede el área disponible.
+
 ## 0.3.10 · Separación visual entre productos
 
 - Se aumenta a 0,4 cm el espacio posterior a cada bloque de descripción para distinguir mejor las opciones de una misma categoría sin crear huecos excesivos.
