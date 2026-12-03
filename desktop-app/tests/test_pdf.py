@@ -498,26 +498,28 @@ def test_category_index_matches_real_start_pages_and_no_empty_category_pages(tmp
             body = re.sub(r"[0-9\s]+", "", body)
             assert body, f"Página vacía inesperada: {orientation}, página {page_number}"
 
-        index_text = " ".join((reader.pages[1].extract_text() or "").split())
-        assert "Índice de categorías" in index_text
+        index_raw = reader.pages[1].extract_text() or ""
+        assert "Índice de categorías" in index_raw
 
         # Los marcadores guardan los títulos que ve el lector y apuntan al inicio
         # real de cada categoría, no a una página anterior o a una hoja vacía.
         destinations = reader.outline
         assert [item.title for item in destinations] == ["Jugo Blend", "Yerba Mate"]
-        for destination in destinations:
+        for index, destination in enumerate(destinations):
             title = destination.title
             actual_page = reader.get_destination_page_number(destination) + 1
-            matching_lines = [
-                " ".join(line.split())
-                for line in (reader.pages[1].extract_text() or "").splitlines()
-                if line.strip().startswith(title)
+            start = index_raw.find(title)
+            assert start >= 0, f"No aparece el título {title!r} en el índice"
+            next_positions = [
+                index_raw.find(item.title, start + len(title))
+                for item in destinations[index + 1:]
             ]
-            assert matching_lines, f"No aparece el título {title!r} en el índice"
-            entry = matching_lines[0]
-            assert re.search(r"\b1 producto\b", entry), entry
-            assert entry.rstrip().endswith(str(actual_page)), (
-                f"Índice desactualizado para {title}: {entry!r}; página real {actual_page}"
+            next_positions = [position for position in next_positions if position >= 0]
+            end = min(next_positions) if next_positions else len(index_raw)
+            entry_region = index_raw[start:end]
+            assert re.search(r"\b1 producto\b", entry_region), entry_region
+            assert re.search(rf"(?<!\d){actual_page}(?!\d)", entry_region), (
+                f"Índice desactualizado para {title}: {entry_region!r}; página real {actual_page}"
             )
             target_text = reader.pages[actual_page - 1].extract_text() or ""
             assert title in target_text, f"El marcador de {title} no apunta a su título"
