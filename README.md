@@ -10,7 +10,7 @@ Herramientas de De La Buena para importar datos, organizar fotografías y genera
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11 o superior">
   <img src="https://img.shields.io/badge/macOS-Apple_Silicon_%26_Intel-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Apple Silicon e Intel">
   <img src="https://img.shields.io/badge/Windows-10%2F11_x64-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10 y 11 x64">
-  <img src="https://img.shields.io/badge/Excel- XLSX%20%2F%20XLSM-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="Excel">
+  <img src="https://img.shields.io/badge/Excel-XLSX%20%2F%20XLSM-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="Excel">
   <img src="https://img.shields.io/badge/CSV-Importaci%C3%B3n%20y%20exportaci%C3%B3n-217346?style=for-the-badge&logo=csv&logoColor=white" alt="CSV">
   <img src="https://img.shields.io/badge/PDF-Vertical%20%2F%20Horizontal-B30B00?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="PDF">
   <img src="https://img.shields.io/badge/Desktop-0.3.8-2D6A4F?style=for-the-badge" alt="Aplicación de escritorio 0.3.8">
