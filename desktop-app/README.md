@@ -3,6 +3,8 @@
 **Versión de trabajo: 0.3.6**  
 Aplicación local para macOS y Windows. No abre páginas web, no inicia servidores y procesa planillas e imágenes en el equipo.
 
+**Descargas compiladas:** [Mac Apple Silicon (ARM64), Mac Intel y Windows x64](../DESCARGAS.md). Los paquetes se publican en los artefactos del proyecto y se conservan durante 90 días.
+
 > Se conserva el generador original `generador_catalogo.py` en la raíz del repositorio mientras se valida la paridad de esta aplicación de escritorio.
 >
 > Para probar la versión en equipos reales, seguir los [protocolos de validación en MacBook](../MACBOOK_TESTING.md) y [Windows](../WINDOWS_TESTING.md).
