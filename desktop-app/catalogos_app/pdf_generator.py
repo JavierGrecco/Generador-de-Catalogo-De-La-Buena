@@ -623,7 +623,7 @@ def _product_block(product: Product, styles: dict[str, ParagraphStyle], profile:
     if show_descriptions and product.description:
         # La versión original insertaba un espacio después de puntos pegados a la palabra siguiente.
         description = re.sub(r"\.([A-Za-zÁÉÍÓÚÜÑáéíóúüñ])", r". \1", product.description)
-        flowables.extend([Spacer(1, 0.08 * cm), _paragraph("Descripción:", styles["description_title"]),
+        flowables.extend([Spacer(1, 0.2 * cm), _paragraph("Descripción:", styles["description_title"]),
                           _paragraph(description, styles["description"])])
     elif show_descriptions:
         flowables.append(_paragraph("Descripción próximamente.", styles["placeholder"]))
@@ -683,8 +683,8 @@ def generate_pdf(result: ImportResult, settings: dict[str, Any], output: Path, *
                                        backColor=colors.HexColor(CARD_BACKGROUND), borderColor=colors.HexColor("#e1e5e0"),
                                        borderWidth=0.35, borderPadding=5, spaceAfter=5),
         "description_title": ParagraphStyle("DescriptionTitle", parent=base["Normal"], fontName=_FONT_BOLD,
-                                             fontSize=8 if orientation == "horizontal" else 8.5, leading=10,
-                                             textColor=primary, spaceBefore=1, spaceAfter=2),
+                                             fontSize=8 if orientation == "horizontal" else 8.5, leading=12,
+                                             textColor=primary, spaceBefore=1, spaceAfter=7),
         "placeholder": ParagraphStyle("Placeholder", parent=base["Normal"], fontName=_FONT_ITALIC,
                                        fontSize=8, leading=10, textColor=colors.HexColor("#999999")),
         "badges": ParagraphStyle("Badges", parent=base["Normal"], fontName=_FONT_BOLD,
