@@ -19,12 +19,10 @@ uname -m
 
 ## 2. Descargar la aplicación ya compilada
 
-1. Abrí la guía [Descargas 0.3.6](DESCARGAS.md) y seguí el enlace al artefacto **Mac Apple Silicon (ARM64)**.
-2. Comprobá que el paquete pertenezca a una ejecución exitosa del build de esta rama.
-3. Esperá a que finalice correctamente el trabajo de tu arquitectura macOS. No uses un artefacto de un commit anterior.
-4. Descargá el artefacto **DeLaBuenaCatalogos-macOS-ARM64**.
-5. macOS descargará un ZIP del artefacto de GitHub. Descomprimilo; dentro encontrarás el ZIP de la aplicación. Descomprimí también ese segundo ZIP.
-6. Mové `DeLaBuenaCatalogos.app` a Aplicaciones o al Escritorio.
+1. Según el resultado de `uname -m` del paso anterior, abrí [Descargas 0.3.6](DESCARGAS.md) y elegí el enlace **Mac Apple Silicon (ARM64)** o **Mac Intel (x86_64)**.
+2. Descargá el artefacto de la arquitectura correspondiente. No uses el paquete Intel en una Mac Apple Silicon ni viceversa.
+3. macOS descargará un ZIP contenedor de GitHub Actions. Descomprimilo; dentro encontrarás el ZIP de la aplicación. Descomprimí también ese segundo ZIP.
+4. Mové `DeLaBuenaCatalogos.app` a Aplicaciones o al Escritorio.
 
 La aplicación empaquetada incluye su propio Python y dependencias; para usarla no necesitás instalar Python ni abrir Terminal.
 
