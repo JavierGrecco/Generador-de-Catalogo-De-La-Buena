@@ -1,6 +1,6 @@
 # Prueba real en MacBook — De La Buena Catálogos Desktop
 
-**Contexto:** la primera entrega 0.3.4 ya se probó en tu MacBook: la aplicación abrió y generó un catálogo. Esta guía es una **prueba de regresión de la versión 0.3.11**, para confirmar las mejoras posteriores con la misma planilla y carpeta de fotografías. No es necesario volver a demostrar desde cero que la app funciona.
+**Contexto:** la versión 0.3.9 ya se probó en tu MacBook: la aplicación abrió y generó el catálogo correctamente. Esta guía es una **prueba de regresión de la versión 0.3.11**, para confirmar las mejoras posteriores con la misma planilla y carpeta de fotografías. No es necesario volver a demostrar desde cero que la app funciona.
 
 **Rama única:** `feature/desktop-app-macos-windows`  
 **Versión piloto:** 0.3.11  
@@ -19,7 +19,7 @@ uname -m
 
 ## 2. Descargar la aplicación ya compilada
 
-1. Según el resultado de `uname -m` del paso anterior, abrí [Descargas 0.3.11](DESCARGAS.md) y elegí el enlace directo **Mac Apple Silicon (ARM64)** o **Mac Intel (x86_64)** del build #100.
+1. Según el resultado de `uname -m` del paso anterior, abrí [Descargas 0.3.11](DESCARGAS.md) y elegí el enlace directo **Mac Apple Silicon (ARM64)** o **Mac Intel (x86_64)** del build #104.
 2. Descargá el artefacto de la arquitectura correspondiente. No uses el paquete Intel en una Mac Apple Silicon ni viceversa.
 3. macOS descargará un ZIP contenedor de GitHub Actions. Descomprimilo; dentro encontrarás el ZIP de la aplicación. Descomprimí también ese segundo ZIP.
 4. Mové `DeLaBuenaCatalogos.app` a Aplicaciones o al Escritorio.
