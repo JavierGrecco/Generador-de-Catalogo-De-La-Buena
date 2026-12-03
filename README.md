@@ -1,21 +1,16 @@
 <div align="center">
-
-# 🍃 De La Buena · Generador de Catálogos
-
-**De una planilla de productos a un catálogo comercial listo para compartir.**
-
-Herramientas de De La Buena para importar datos, organizar fotografías y generar catálogos PDF claros, ordenados y adaptados a cada público.
-
-<p>
-  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11 o superior">
-  <img src="https://img.shields.io/badge/macOS-Apple_Silicon_%26_Intel-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Apple Silicon e Intel">
-  <img src="https://img.shields.io/badge/Windows-10%2F11_x64-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10 y 11 x64">
-  <img src="https://img.shields.io/badge/Excel-XLSX%20%2F%20XLSM-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="Excel">
-  <img src="https://img.shields.io/badge/CSV-Importaci%C3%B3n%20y%20exportaci%C3%B3n-217346?style=for-the-badge&logo=csv&logoColor=white" alt="CSV">
-  <img src="https://img.shields.io/badge/PDF-Vertical%20%2F%20Horizontal-B30B00?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="PDF">
-  <img src="https://img.shields.io/badge/Desktop-0.3.8-2D6A4F?style=for-the-badge" alt="Aplicación de escritorio 0.3.8">
-</p>
-
+  <h1>🍃 De La Buena · Generador de Catálogos</h1>
+  <p><strong>De una planilla de productos a un catálogo comercial listo para compartir.</strong></p>
+  <p>Herramientas de De La Buena para importar datos, organizar fotografías y generar catálogos PDF claros, ordenados y adaptados a cada público.</p>
+  <p>
+    <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11 o superior">
+    <img src="https://img.shields.io/badge/macOS-Apple_Silicon_%26_Intel-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Apple Silicon e Intel">
+    <img src="https://img.shields.io/badge/Windows-10%2F11_x64-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows 10 y 11 x64">
+    <img src="https://img.shields.io/badge/Excel-XLSX%20%2F%20XLSM-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="Excel">
+    <img src="https://img.shields.io/badge/CSV-Importaci%C3%B3n%20y%20exportaci%C3%B3n-217346?style=for-the-badge&logo=csv&logoColor=white" alt="CSV">
+    <img src="https://img.shields.io/badge/PDF-Vertical%20%2F%20Horizontal-B30B00?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="PDF">
+    <img src="https://img.shields.io/badge/Desktop-0.3.8-2D6A4F?style=for-the-badge" alt="Aplicación de escritorio 0.3.8">
+  </p>
 </div>
 
 ---
@@ -39,11 +34,8 @@ Herramientas de De La Buena para importar datos, organizar fotografías y genera
 
 ## ⬇️ Descargas de la aplicación
 
-<div align="center">
-
-### De La Buena Catálogos · Versión 0.3.8
-
-**Elegí el paquete según el equipo donde vas a trabajar.**
+<h3 align="center">De La Buena Catálogos · Versión 0.3.8</h3>
+<p align="center"><strong>Elegí el paquete según el equipo donde vas a trabajar.</strong></p>
 
 | Plataforma | Paquete | Descarga |
 |:---:|---|:---:|
@@ -51,9 +43,7 @@ Herramientas de De La Buena para importar datos, organizar fotografías y genera
 | 🍎 | **Mac Intel** · procesadores Intel | [Descargar](DESCARGAS.md#mac--intel-x86_64) |
 | 🖥️ | **Windows 10/11** · 64 bits (x64) | [Descargar](DESCARGAS.md#windows--64-bits-x64) |
 
-[**Ver instrucciones, verificación y todos los paquetes en DESCARGAS.md →**](DESCARGAS.md)
-
-</div>
+<p align="center"><a href="DESCARGAS.md"><strong>Ver instrucciones, verificación y todos los paquetes en DESCARGAS.md →</strong></a></p>
 
 La aplicación de escritorio funciona localmente y no requiere instalar Python. En Mac, los paquetes llevan firma ad-hoc verificada, pero no cuentan con Developer ID ni notarización de Apple; puede aparecer una advertencia de desarrollador no verificado. En Windows, el paquete no tiene firma Authenticode y SmartScreen puede mostrar una advertencia. **No desactives las protecciones del sistema.** Las instrucciones para cada plataforma están en [Descargas](DESCARGAS.md).
 
@@ -393,8 +383,4 @@ El desarrollo se mantiene en la rama `feature/desktop-app-macos-windows`. La PR 
 - [🔄 Migración y paridad con el generador original](desktop-app/MIGRACION_DESDE_REPOSITORIO.md)
 - [📝 Historial de cambios](desktop-app/CHANGELOG.md)
 
-<div align="center">
-
-**De La Buena · Herramientas para trabajar mejor con tus productos.**
-
-</div>
+<p align="center"><strong>De La Buena · Herramientas para trabajar mejor con tus productos.</strong></p>
