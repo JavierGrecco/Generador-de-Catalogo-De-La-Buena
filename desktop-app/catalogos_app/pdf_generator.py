@@ -759,23 +759,30 @@ def generate_pdf(result: ImportResult, settings: dict[str, Any], output: Path, *
                 image_max, category_color, image_dir,
                 settings["catalog"].get("seal_detection", "legacy"),
             )
-            # Mantiene la ficha, el rótulo y el comienzo de la descripción juntos
-            # cuando hay espacio; descripciones extensas todavía pueden continuar en otra página.
-            product_block = KeepTogether([*blocks, Spacer(1, 0.16 * cm)])
-
+            # El encabezado de categoría y la marca se mantienen junto a la ficha
+            # (la tarjeta), no a toda la descripción. Así una descripción extensa
+            # puede continuar en otra página sin hacer desperdiciar espacio arriba.
             if product_index == 0 and not category_image:
-                # Las bandas de color son compactas: pueden compartir página con
-                # la categoría anterior, siempre que también entre su primer producto.
-                story.append(KeepTogether([*category_prefix, *brand_intro, product_block]))
-            else:
+                # La banda de color y la primera ficha pueden compartir la página anterior.
+                story.append(KeepTogether([*category_prefix, *brand_intro, blocks[0]]))
+                product_details = blocks[1:]
+            elif product_index == 0:
                 # Una portada fotográfica ocupa deliberadamente una página propia.
-                # En el resto de casos, cada encabezado de marca acompaña a su primer producto.
-                if product_index == 0:
-                    story.extend(category_prefix)
-                if brand_intro:
-                    story.append(KeepTogether([*brand_intro, product_block]))
-                else:
-                    story.append(product_block)
+                story.extend(category_prefix)
+                story.append(KeepTogether([*brand_intro, blocks[0]]) if brand_intro else blocks[0])
+                product_details = blocks[1:]
+            elif brand_intro:
+                # También se evita dejar el nombre de una marca separado de su primer producto.
+                story.append(KeepTogether([*brand_intro, blocks[0]]))
+                product_details = blocks[1:]
+            else:
+                # Productos consecutivos de una misma marca mantienen su composición completa.
+                product_details = blocks
+
+            if product_details:
+                story.append(KeepTogether([*product_details, Spacer(1, 0.16 * cm)]))
+            else:
+                story.append(Spacer(1, 0.16 * cm))
 
     doc.multiBuild(
         story,
