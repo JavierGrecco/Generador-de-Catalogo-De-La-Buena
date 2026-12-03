@@ -586,6 +586,19 @@ def test_product_options_have_balanced_spacing_after_description(tmp_path: Path)
     result = import_products(source)
     assert result.can_generate
 
+    def collect_positions(
+        positions: dict[str, tuple[int, float]], page_number: int
+    ):
+        def visitor(text, canvas_matrix, text_matrix, _font_dict, _font_size):
+            if not text.strip():
+                return
+            page_y = canvas_matrix[5] + text_matrix[5]
+            if "Primera descripción de referencia" in text:
+                positions["description"] = (page_number, page_y)
+            if "Blend Verde" in text:
+                positions["next_product"] = (page_number, page_y)
+        return visitor
+
     for orientation in ("vertical", "horizontal"):
         output = generate_pdf(
             result, DEFAULT_SETTINGS, tmp_path / f"spacing_{orientation}.pdf",
@@ -594,19 +607,8 @@ def test_product_options_have_balanced_spacing_after_description(tmp_path: Path)
         reader = PdfReader(output)
         positions: dict[str, tuple[int, float]] = {}
 
-        def collect_positions(page_number: int):
-            def visitor(text, canvas_matrix, text_matrix, _font_dict, _font_size):
-                if not text.strip():
-                    return
-                page_y = canvas_matrix[5] + text_matrix[5]
-                if "Primera descripción de referencia" in text:
-                    positions["description"] = (page_number, page_y)
-                if "Blend Verde" in text:
-                    positions["next_product"] = (page_number, page_y)
-            return visitor
-
         for page_number, page in enumerate(reader.pages):
-            page.extract_text(visitor_text=collect_positions(page_number))
+            page.extract_text(visitor_text=collect_positions(positions, page_number))
 
         assert "description" in positions and "next_product" in positions, orientation
         description_page, description_y = positions["description"]
