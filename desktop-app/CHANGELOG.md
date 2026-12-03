@@ -5,6 +5,7 @@
 - Se aumenta a 0,4 cm el espacio posterior a cada bloque de descripción para distinguir mejor las opciones de una misma categoría sin crear huecos excesivos.
 - La tarjeta y su descripción conservan su agrupación; la separación se aplica después del bloque descriptivo.
 - Se agrega una prueba de regresión que mide la distancia entre la descripción de un producto y la ficha siguiente en PDF vertical y horizontal.
+- El espacio adicional queda integrado al flujo de cada producto, también cuando la composición continúa en otra página.
 
 ## 0.3.9 · Paginación compacta por categoría
 
