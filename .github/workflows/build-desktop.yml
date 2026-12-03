@@ -86,6 +86,14 @@ jobs:
           EXECUTABLE="$APP/Contents/MacOS/DeLaBuenaCatalogos"
           test -d "$APP"
           test -x "$EXECUTABLE"
+          INFO_PLIST="$APP/Contents/Info.plist"
+          EXPECTED_VERSION="$(python -c 'import catalogos_app; print(catalogos_app.__version__)')"
+          BUNDLE_VERSION="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$INFO_PLIST")"
+          BUILD_VERSION="$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$INFO_PLIST")"
+          if [[ "$BUNDLE_VERSION" != "$EXPECTED_VERSION" || "$BUILD_VERSION" != "$EXPECTED_VERSION" ]]; then
+            echo "Unexpected macOS bundle version: short=$BUNDLE_VERSION build=$BUILD_VERSION expected=$EXPECTED_VERSION"
+            exit 1
+          fi
           ARCHS="$(lipo -archs "$EXECUTABLE")"
           echo "App executable architectures: $ARCHS"
           case " $ARCHS " in
