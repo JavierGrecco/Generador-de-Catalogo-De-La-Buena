@@ -1,13 +1,11 @@
 <div align="center">
-
-# ⬇️ Descargas · De La Buena Catálogos
-
-**Aplicación de escritorio · Versión 0.3.8**
-
-<img src="https://img.shields.io/badge/Build-81%20verificado-2D6A4F?style=for-the-badge" alt="Build 81 verificado">
-<img src="https://img.shields.io/badge/macOS-ARM64%20%7C%20Intel-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Apple Silicon e Intel">
-<img src="https://img.shields.io/badge/Windows-x64-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows x64">
-
+  <h1>⬇️ Descargas · De La Buena Catálogos</h1>
+  <p><strong>Aplicación de escritorio · Versión 0.3.8</strong></p>
+  <p>
+    <img src="https://img.shields.io/badge/Build-81%20verificado-2D6A4F?style=for-the-badge" alt="Build 81 verificado">
+    <img src="https://img.shields.io/badge/macOS-ARM64%20%7C%20Intel-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Apple Silicon e Intel">
+    <img src="https://img.shields.io/badge/Windows-x64-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows x64">
+  </p>
 </div>
 
 Los tres paquetes pertenecen a la misma ejecución exitosa **[build #81 en GitHub Actions](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47009615150)**. Cada paquete fue compilado y verificado para su plataforma.
@@ -22,11 +20,7 @@ Los tres paquetes pertenecen a la misma ejecución exitosa **[build #81 en GitHu
 
 Para Mac con procesadores Apple M1, M2, M3, M4 y posteriores.
 
-<div align="center">
-
-[**🍎 DESCARGAR De La Buena Catálogos 0.3.8 · Mac Apple Silicon**](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47009615150/artifacts/15673664631)
-
-</div>
+<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47009615150/artifacts/15673664631"><strong>🍎 DESCARGAR De La Buena Catálogos 0.3.8 · Mac Apple Silicon</strong></a></p>
 
 Artefacto: `DeLaBuenaCatalogos-macOS-ARM64`.
 
@@ -34,11 +28,7 @@ Artefacto: `DeLaBuenaCatalogos-macOS-ARM64`.
 
 Para Mac con procesador Intel.
 
-<div align="center">
-
-[**🍎 DESCARGAR De La Buena Catálogos 0.3.8 · Mac Intel**](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47009615150/artifacts/15673719390)
-
-</div>
+<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47009615150/artifacts/15673719390"><strong>🍎 DESCARGAR De La Buena Catálogos 0.3.8 · Mac Intel</strong></a></p>
 
 Artefacto: `DeLaBuenaCatalogos-macOS-Intel`.
 
@@ -46,11 +36,7 @@ Artefacto: `DeLaBuenaCatalogos-macOS-Intel`.
 
 Para Windows 10/11 de 64 bits.
 
-<div align="center">
-
-[**🖥️ DESCARGAR De La Buena Catálogos 0.3.8 · Windows x64**](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47009615150/artifacts/15673174171)
-
-</div>
+<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47009615150/artifacts/15673174171"><strong>🖥️ DESCARGAR De La Buena Catálogos 0.3.8 · Windows x64</strong></a></p>
 
 Artefacto: `DeLaBuenaCatalogos-Windows-x64`.
 
