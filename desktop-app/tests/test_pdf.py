@@ -495,7 +495,7 @@ def test_category_index_matches_real_start_pages_and_no_empty_category_pages(tmp
             page_text = page.extract_text() or ""
             body = page_text.replace("DE LA BUENA", "")
             body = body.replace("De La Buena — Catálogo de productos", "")
-            body = re.sub(r"[0-9\\s]+", "", body)
+            body = re.sub(r"[0-9\s]+", "", body)
             assert body, f"Página vacía inesperada: {orientation}, página {page_number}"
 
         index_text = " ".join((reader.pages[1].extract_text() or "").split())
@@ -515,7 +515,7 @@ def test_category_index_matches_real_start_pages_and_no_empty_category_pages(tmp
             ]
             assert matching_lines, f"No aparece el título {title!r} en el índice"
             entry = matching_lines[0]
-            assert re.search(r"\\b1 producto\\b", entry), entry
+            assert re.search(r"\b1 producto\b", entry), entry
             assert entry.rstrip().endswith(str(actual_page)), (
                 f"Índice desactualizado para {title}: {entry!r}; página real {actual_page}"
             )
