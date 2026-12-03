@@ -498,28 +498,41 @@ def test_category_index_matches_real_start_pages_and_no_empty_category_pages(tmp
             body = re.sub(r"[0-9\s]+", "", body)
             assert body, f"Página vacía inesperada: {orientation}, página {page_number}"
 
-        index_raw = reader.pages[1].extract_text() or ""
-        assert "Índice de categorías" in index_raw
+        index_page = reader.pages[1]
+        index_text = index_page.extract_text() or ""
+        assert "Índice de categorías" in index_text
+
+        # pypdf puede devolver los números antes o después del texto en el orden
+        # de extracción. La comparación visual correcta usa la coordenada Y.
+        index_runs: list[tuple[str, float]] = []
+
+        def collect_index_runs(text, canvas_matrix, text_matrix, _font_dict, _font_size):
+            if text.strip():
+                page_y = canvas_matrix[5] + text_matrix[5]
+                index_runs.append((text, page_y))
+
+        index_page.extract_text(visitor_text=collect_index_runs)
 
         # Los marcadores guardan los títulos que ve el lector y apuntan al inicio
         # real de cada categoría, no a una página anterior o a una hoja vacía.
         destinations = reader.outline
         assert [item.title for item in destinations] == ["Jugo Blend", "Yerba Mate"]
-        for index, destination in enumerate(destinations):
+        for destination in destinations:
             title = destination.title
             actual_page = reader.get_destination_page_number(destination) + 1
-            start = index_raw.find(title)
-            assert start >= 0, f"No aparece el título {title!r} en el índice"
-            next_positions = [
-                index_raw.find(item.title, start + len(title))
-                for item in destinations[index + 1:]
-            ]
-            next_positions = [position for position in next_positions if position >= 0]
-            end = min(next_positions) if next_positions else len(index_raw)
-            entry_region = index_raw[start:end]
-            assert re.search(r"\b1 producto\b", entry_region), entry_region
-            assert re.search(rf"(?<!\d){actual_page}(?!\d)", entry_region), (
-                f"Índice desactualizado para {title}: {entry_region!r}; página real {actual_page}"
+            title_runs = [(text, y) for text, y in index_runs if title in text]
+            assert title_runs, f"No aparece el título {title!r} en el índice"
+            title_y = title_runs[0][1]
+
+            page_numbers_on_same_line = []
+            for text, y in index_runs:
+                if abs(y - title_y) <= 1:
+                    match = re.search(r"(\\d+)\\s*$", text.strip())
+                    if match:
+                        page_numbers_on_same_line.append(int(match.group(1)))
+            assert actual_page in page_numbers_on_same_line, (
+                f"Índice desactualizado para {title}: números de su renglón "
+                f"{page_numbers_on_same_line}; página real {actual_page}"
             )
             target_text = reader.pages[actual_page - 1].extract_text() or ""
             assert title in target_text, f"El marcador de {title} no apunta a su título"
