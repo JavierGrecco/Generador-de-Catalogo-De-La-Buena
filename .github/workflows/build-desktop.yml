@@ -74,7 +74,7 @@ jobs:
         if: runner.os == 'macOS'
         working-directory: desktop-app
         timeout-minutes: 15
-        run: ./scripts/build_mac.sh
+        run: bash ./scripts/build_mac.sh
       - name: Verify architecture and package macOS app
         if: runner.os == 'macOS'
         working-directory: desktop-app
