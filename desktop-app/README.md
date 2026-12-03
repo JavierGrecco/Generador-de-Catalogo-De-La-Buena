@@ -1,6 +1,6 @@
 # De La Buena · Generador de Catálogos (escritorio)
 
-**Versión de trabajo: 0.3.5**  
+**Versión de trabajo: 0.3.6**  
 Aplicación local para macOS y Windows. No abre páginas web, no inicia servidores y procesa planillas e imágenes en el equipo.
 
 > Se conserva el generador original `generador_catalogo.py` en la raíz del repositorio mientras se valida la paridad de esta aplicación de escritorio.
@@ -23,7 +23,7 @@ Aplicación local para macOS y Windows. No abre páginas web, no inicia servidor
 - **Sellos gráficos originales** `sello_organico`, `sello_vegano` y `sello_singluten`. Por defecto se preservan las reglas históricas del generador: detección por nombre/descripción y categorías veganas automáticas. Si se prefiere evitar inferencias, se puede cambiar `catalog.seal_detection` a `explicit` en `settings.json`. Sin imagen disponible se muestra una etiqueta textual.
 - Portada general con fondo, logo e iconos de contacto opcionales; admite orientación vertical y horizontal.
 - Compatibilidad con Montserrat opcional (Regular y variantes disponibles); usa Helvetica como respaldo cuando no se incluyen las fuentes.
-- Índice paginado con enlaces internos y marcadores de navegación por categoría.
+- Índice paginado con títulos de categoría, números recalculados en cada generación, enlaces internos y marcadores que apuntan a la página real de inicio.
 - Descripciones introductorias por categoría desde `descripciones_categorias.txt`, junto a la planilla, en la carpeta de datos de usuario o junto a la aplicación.
 - **Perfil predeterminado Interno De La Buena:** muestra Compra, Venta sugerida y Margen declarado cuando cada dato está disponible. La ausencia de un dato opcional no impide generar el documento.
 - Perfiles **Público** y **Comercios** con reglas de información separadas. Comercios exige un precio mayorista explícito; nunca reutiliza automáticamente el precio público.
@@ -188,4 +188,4 @@ La suite automatizada cubre importación, validación, generación de PDF, perfi
 
 ## Estado del piloto
 
-La versión 0.3.5 recupera funcionalidades de presentación y exportación del generador original, y corrige la validación de filas para que un producto incompleto no impida generar los demás. Sigue siendo necesario probarla con la planilla, el logo, las fotografías, portadas de categoría, sellos y tipografías reales de De La Buena; comparar ambos catálogos con el PDF que utiliza hoy el negocio; y validar los binarios en una MacBook y en Windows.
+La versión 0.3.6 recupera funcionalidades de presentación y exportación del generador original, y corrige la validación de filas para que un producto incompleto no impida generar los demás. Sigue siendo necesario probarla con la planilla, el logo, las fotografías, portadas de categoría, sellos y tipografías reales de De La Buena; comparar ambos catálogos con el PDF que utiliza hoy el negocio; y validar los binarios en una MacBook y en Windows.
