@@ -577,9 +577,9 @@ def test_product_options_have_balanced_spacing_after_description(tmp_path: Path)
     source = tmp_path / "same_category_options.csv"
     source.write_text(
         "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO;DESCRIPCION\n"
-        "JUGOS;Manzana Frutal;Pura Frutta;2500;"
+        "JUGOS;A Manzana Frutal;Pura Frutta;2500;"
         "Primera descripción de referencia para medir el espacio.\n"
-        "JUGOS;Blend Verde;Pura Frutta;2700;"
+        "JUGOS;Z Blend Verde;Pura Frutta;2700;"
         "Segunda descripción de referencia para medir el espacio.\n",
         encoding="utf-8",
     )
@@ -595,7 +595,7 @@ def test_product_options_have_balanced_spacing_after_description(tmp_path: Path)
             page_y = canvas_matrix[5] + text_matrix[5]
             if "Primera descripción de referencia" in text:
                 positions["description"] = (page_number, page_y)
-            if "Blend Verde" in text:
+            if "Z Blend Verde" in text:
                 positions["next_product"] = (page_number, page_y)
         return visitor
 
