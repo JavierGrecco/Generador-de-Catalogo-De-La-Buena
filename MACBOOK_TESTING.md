@@ -1,9 +1,9 @@
 # Prueba real en MacBook — De La Buena Catálogos Desktop
 
-**Contexto:** la primera entrega 0.3.4 ya se probó en tu MacBook: la aplicación abrió y generó un catálogo. Esta guía es una **prueba de regresión de la versión 0.3.8**, para confirmar las mejoras posteriores con la misma planilla y carpeta de fotografías. No es necesario volver a demostrar desde cero que la app funciona.
+**Contexto:** la primera entrega 0.3.4 ya se probó en tu MacBook: la aplicación abrió y generó un catálogo. Esta guía es una **prueba de regresión de la versión 0.3.9**, para confirmar las mejoras posteriores con la misma planilla y carpeta de fotografías. No es necesario volver a demostrar desde cero que la app funciona.
 
 **Rama única:** `feature/desktop-app-macos-windows`  
-**Versión piloto:** 0.3.8  
+**Versión piloto:** 0.3.9  
 **Regla:** no hacer merge a `main` hasta terminar esta prueba y revisar los catálogos generados.
 
 ## 1. Identificar qué paquete corresponde a tu MacBook
@@ -19,14 +19,14 @@ uname -m
 
 ## 2. Descargar la aplicación ya compilada
 
-1. Según el resultado de `uname -m` del paso anterior, abrí [Descargas 0.3.8](DESCARGAS.md) y elegí el enlace directo **Mac Apple Silicon (ARM64)** o **Mac Intel (x86_64)** del build #81.
+1. Según el resultado de `uname -m` del paso anterior, abrí [Descargas 0.3.9](DESCARGAS.md) y elegí el enlace directo **Mac Apple Silicon (ARM64)** o **Mac Intel (x86_64)** del build #81.
 2. Descargá el artefacto de la arquitectura correspondiente. No uses el paquete Intel en una Mac Apple Silicon ni viceversa.
 3. macOS descargará un ZIP contenedor de GitHub Actions. Descomprimilo; dentro encontrarás el ZIP de la aplicación. Descomprimí también ese segundo ZIP.
 4. Mové `DeLaBuenaCatalogos.app` a Aplicaciones o al Escritorio.
 
 La aplicación empaquetada incluye su propio Python y dependencias; para usarla no necesitás instalar Python ni abrir Terminal.
 
-**Firma del paquete 0.3.8:** la app tiene una firma ad-hoc verificada para corregir el estado de firma dañada de 0.3.6, pero todavía no cuenta con certificado Developer ID ni notarización. macOS puede mostrar una advertencia de desarrollador no verificado. Después de intentar abrirla, revisá **Configuración del Sistema → Privacidad y seguridad** y, si aparece **Abrir igualmente**, usá esa autorización puntual. No desactives Gatekeeper ni cambies globalmente la seguridad. Consultá la [guía oficial de Apple](https://support.apple.com/en-us/102445).
+**Firma del paquete 0.3.9:** la app tiene una firma ad-hoc verificada para corregir el estado de firma dañada de 0.3.6, pero todavía no cuenta con certificado Developer ID ni notarización. macOS puede mostrar una advertencia de desarrollador no verificado. Después de intentar abrirla, revisá **Configuración del Sistema → Privacidad y seguridad** y, si aparece **Abrir igualmente**, usá esa autorización puntual. No desactives Gatekeeper ni cambies globalmente la seguridad. Consultá la [guía oficial de Apple](https://support.apple.com/en-us/102445).
 
 ## 3. Preparar los archivos del negocio en la MacBook
 

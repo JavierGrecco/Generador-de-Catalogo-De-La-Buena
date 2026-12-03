@@ -1,5 +1,13 @@
 # Cambios
 
+## 0.3.9 · Paginación compacta por categoría
+
+- Se elimina el salto de página obligatorio entre categorías que usan una banda de color compacta; estas pueden comenzar en el espacio disponible de la página anterior.
+- El bloque de inicio mantiene juntos el título de categoría, la descripción breve, la marca y el primer producto. Si no entra completo, pasa a la página siguiente evitando encabezados huérfanos.
+- Las categorías con portada fotográfica de página completa conservan su página separadora.
+- Los encabezados de marcas también se mantienen con el primer producto de cada marca.
+- Se incorpora una prueba de regresión que confirma el uso del espacio y la página real de los marcadores/índice en PDF vertical y horizontal.
+
 ## 0.3.8 · Separación visual de las descripciones
 
 - Se aumenta el espacio vertical antes del rótulo «Descripción:» y entre el rótulo y el bloque de texto, tanto en PDF vertical como horizontal.

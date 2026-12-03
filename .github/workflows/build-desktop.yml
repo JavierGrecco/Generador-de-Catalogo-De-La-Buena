@@ -137,7 +137,7 @@ jobs:
           }
           $fileVersion = (Get-Item $exe).VersionInfo.FileVersion
           $productVersion = (Get-Item $exe).VersionInfo.ProductVersion
-          if ($fileVersion -ne "0.3.8" -or $productVersion -ne "0.3.8") {
+          if ($fileVersion -ne "0.3.9" -or $productVersion -ne "0.3.9") {
             throw "Versiones inesperadas en el ejecutable Windows: FileVersion=$fileVersion ProductVersion=$productVersion"
           }
           $smoke = Start-Process -FilePath (Resolve-Path $exe) -ArgumentList "--self-test" -Wait -PassThru -NoNewWindow

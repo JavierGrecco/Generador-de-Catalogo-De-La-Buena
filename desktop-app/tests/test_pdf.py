@@ -538,3 +538,36 @@ def test_category_index_matches_real_start_pages_and_no_empty_category_pages(tmp
             )
             target_text = reader.pages[actual_page - 1].extract_text() or ""
             assert title in target_text, f"El marcador de {title} no apunta a su título"
+
+def test_short_categories_share_available_page_in_both_orientations(tmp_path: Path):
+    from pypdf import PdfReader
+
+    from catalogos_app.config import DEFAULT_SETTINGS
+
+    source = tmp_path / "short_categories.csv"
+    source.write_text(
+        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO;DESCRIPCION\n"
+        "BEBIDAS;Jugo de manzana;De La Buena;2500;Jugo natural.\n"
+        "INFUSIONES;Yerba mate;De La Buena;3200;Yerba seleccionada.\n",
+        encoding="utf-8",
+    )
+    result = import_products(source)
+    assert result.can_generate
+
+    for orientation in ("vertical", "horizontal"):
+        output = generate_pdf(
+            result, DEFAULT_SETTINGS, tmp_path / f"compact_{orientation}.pdf",
+            orientation=orientation, profile="interno",
+        )
+        reader = PdfReader(output)
+        assert [item.title for item in reader.outline] == ["Bebidas", "Infusiones"]
+        category_pages = [
+            reader.get_destination_page_number(item) + 1 for item in reader.outline
+        ]
+        assert category_pages == [3, 3], (
+            f"Las categorías breves deberían compartir la página disponible "
+            f"en orientación {orientation}; páginas obtenidas: {category_pages}"
+        )
+        page_text = reader.pages[2].extract_text() or ""
+        assert "Bebidas" in page_text and "Infusiones" in page_text
+

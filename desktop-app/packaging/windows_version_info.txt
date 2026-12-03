@@ -1,7 +1,7 @@
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(0, 3, 8, 0),
-    prodvers=(0, 3, 8, 0),
+    filevers=(0,3,9,0),
+    prodvers=(0,3,9,0),
     mask=0x3F,
     flags=0x0,
     OS=0x40004,
@@ -16,11 +16,11 @@ VSVersionInfo(
         [
           StringStruct('CompanyName', 'De La Buena'),
           StringStruct('FileDescription', 'De La Buena - Generador de Catalogos'),
-          StringStruct('FileVersion', '0.3.8'),
+          StringStruct('FileVersion', '0.3.9'),
           StringStruct('InternalName', 'DeLaBuenaCatalogos'),
           StringStruct('OriginalFilename', 'DeLaBuenaCatalogos.exe'),
           StringStruct('ProductName', 'De La Buena Catalogos'),
-          StringStruct('ProductVersion', '0.3.8'),
+          StringStruct('ProductVersion', '0.3.9'),
           StringStruct('LegalCopyright', 'De La Buena')
         ]
       )

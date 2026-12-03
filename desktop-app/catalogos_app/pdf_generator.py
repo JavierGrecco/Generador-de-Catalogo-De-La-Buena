@@ -710,9 +710,9 @@ def generate_pdf(result: ImportResult, settings: dict[str, Any], output: Path, *
                                  fontSize=11 if orientation == "vertical" else 10.5,
                                  leading=15 if orientation == "vertical" else 14, textColor=primary, spaceAfter=6)
 
-    for category_index, category in enumerate(categories):
-        if category_index:
-            story.append(PageBreakIfNotEmpty())
+    # Las categorías sin portada fotográfica pueden aprovechar el espacio libre.
+    # KeepTogether decidirá si el comienzo completo entra aquí o debe pasar a otra página.
+    for category in categories:
         category_color = category_colors[category]
         category_image = _find_asset(image_dir, _category_file_stem(category))
         # SimpleDocTemplate reserva 6 pt de padding en cada lado del frame.
@@ -727,19 +727,30 @@ def generate_pdf(result: ImportResult, settings: dict[str, Any], output: Path, *
         count = len(products)
         category_cover._catalog_category = category
         category_cover._catalog_toc_label = f"{_title_case(category)}  ·  {count} {'producto' if count == 1 else 'productos'}"
-        story.append(category_cover)
+
+        # El inicio de sección se prepara como un bloque: título, introducción,
+        # marca y primer producto. Si no cabe en el espacio restante, ReportLab
+        # lo traslada completo a la página siguiente y evita títulos huérfanos.
+        category_prefix: list[Any] = [category_cover]
         if category.casefold() in descriptions:
-            story.append(Spacer(1, 0.2 * cm))
-            story.append(_paragraph(descriptions[category.casefold()], intro_style))
-        story.append(Spacer(1, 0.15 * cm))
+            category_prefix.extend([
+                Spacer(1, 0.2 * cm),
+                _paragraph(descriptions[category.casefold()], intro_style),
+            ])
+        category_prefix.append(Spacer(1, 0.15 * cm))
+
         current_brand: str | None = None
-        for product in products:
+        for product_index, product in enumerate(products):
+            brand_intro: list[Any] = []
             if product.brand != current_brand:
-                story.append(Spacer(1, 0.1 * cm))
-                story.append(Table([[""]], colWidths=[doc.width], rowHeights=[1],
-                                   style=TableStyle([("LINEBELOW", (0, 0), (-1, 0), 0.6, secondary)])))
-                story.append(_paragraph(_title_case(product.brand), styles["brand"]))
+                brand_intro.extend([
+                    Spacer(1, 0.1 * cm),
+                    Table([[""]], colWidths=[doc.width], rowHeights=[1],
+                          style=TableStyle([("LINEBELOW", (0, 0), (-1, 0), 0.6, secondary)])),
+                    _paragraph(_title_case(product.brand), styles["brand"]),
+                ])
                 current_brand = product.brand
+
             blocks = _product_block(
                 product, styles, profile,
                 settings["catalog"].get("show_prices", True),
@@ -750,7 +761,21 @@ def generate_pdf(result: ImportResult, settings: dict[str, Any], output: Path, *
             )
             # Mantiene la ficha, el rótulo y el comienzo de la descripción juntos
             # cuando hay espacio; descripciones extensas todavía pueden continuar en otra página.
-            story.append(KeepTogether([*blocks, Spacer(1, 0.16 * cm)]))
+            product_block = KeepTogether([*blocks, Spacer(1, 0.16 * cm)])
+
+            if product_index == 0 and not category_image:
+                # Las bandas de color son compactas: pueden compartir página con
+                # la categoría anterior, siempre que también entre su primer producto.
+                story.append(KeepTogether([*category_prefix, *brand_intro, product_block]))
+            else:
+                # Una portada fotográfica ocupa deliberadamente una página propia.
+                # En el resto de casos, cada encabezado de marca acompaña a su primer producto.
+                if product_index == 0:
+                    story.extend(category_prefix)
+                if brand_intro:
+                    story.append(KeepTogether([*brand_intro, product_block]))
+                else:
+                    story.append(product_block)
 
     doc.multiBuild(
         story,

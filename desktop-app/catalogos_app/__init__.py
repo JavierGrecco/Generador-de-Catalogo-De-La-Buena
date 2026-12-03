@@ -1,3 +1,3 @@
 """Aplicación local de escritorio para generar catálogos de De La Buena."""
 
-__version__ = "0.3.8"
+__version__ = "0.3.9"

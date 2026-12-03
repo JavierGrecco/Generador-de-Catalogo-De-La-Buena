@@ -1,6 +1,6 @@
 # De La Buena · Generador de Catálogos (escritorio)
 
-**Versión de trabajo: 0.3.8**  
+**Versión de trabajo: 0.3.9**  
 Aplicación local para macOS y Windows. No abre páginas web, no inicia servidores y procesa planillas e imágenes en el equipo.
 
 **Descargas compiladas:** [Mac Apple Silicon (ARM64), Mac Intel y Windows x64](../DESCARGAS.md). Los paquetes se publican en los artefactos del proyecto y se conservan durante 90 días.
@@ -43,7 +43,7 @@ Dependencias de runtime: `openpyxl`, `Pillow` y `reportlab`. Para desarrollo: `p
 
 ## Probar la aplicación en una MacBook
 
-Para probar la aplicación sin instalar Python ni usar Terminal, descargá el artefacto **DeLaBuenaCatalogos-macOS-ARM64** o **DeLaBuenaCatalogos-macOS-Intel** desde los enlaces directos de [Descargas 0.3.8](../DESCARGAS.md), según la arquitectura de tu Mac. La rama de prueba construye ambos paquetes en las compilaciones de distribución. Luego seguí el [paso a paso para abrir la aplicación y generar un catálogo local](../MACBOOK_TESTING.md).
+Para probar la aplicación sin instalar Python ni usar Terminal, descargá el artefacto **DeLaBuenaCatalogos-macOS-ARM64** o **DeLaBuenaCatalogos-macOS-Intel** desde los enlaces directos de [Descargas 0.3.9](../DESCARGAS.md), según la arquitectura de tu Mac. La rama de prueba construye ambos paquetes en las compilaciones de distribución. Luego seguí el [paso a paso para abrir la aplicación y generar un catálogo local](../MACBOOK_TESTING.md).
 
 ## Ejecutar desde el código fuente en macOS
 
@@ -66,7 +66,7 @@ python -m catalogos_app
 
 ## Probar el paquete Windows
 
-Descargá el artefacto `DeLaBuenaCatalogos-Windows-x64` desde los enlaces directos de [Descargas 0.3.8](../DESCARGAS.md). Extraé el artefacto y luego el ZIP de la aplicación que contiene. Conservá completa la carpeta `DeLaBuenaCatalogos`, incluida `_internal`, y abrí `DeLaBuenaCatalogos.exe`. La [guía de prueba en Windows](../WINDOWS_TESTING.md) explica la comprobación con una copia de la planilla y sus fotografías.
+Descargá el artefacto `DeLaBuenaCatalogos-Windows-x64` desde los enlaces directos de [Descargas 0.3.9](../DESCARGAS.md). Extraé el artefacto y luego el ZIP de la aplicación que contiene. Conservá completa la carpeta `DeLaBuenaCatalogos`, incluida `_internal`, y abrí `DeLaBuenaCatalogos.exe`. La [guía de prueba en Windows](../WINDOWS_TESTING.md) explica la comprobación con una copia de la planilla y sus fotografías.
 
 ## Ejecutar en Windows
 
@@ -190,4 +190,4 @@ La suite automatizada cubre importación, validación, generación de PDF, perfi
 
 ## Estado del piloto
 
-La versión 0.3.8 recupera funcionalidades de presentación y exportación del generador original, y corrige la validación de filas para que un producto incompleto no impida generar los demás. Sigue siendo necesario probarla con la planilla, el logo, las fotografías, portadas de categoría, sellos y tipografías reales de De La Buena; comparar ambos catálogos con el PDF que utiliza hoy el negocio; y validar los binarios en una MacBook y en Windows.
+La versión 0.3.9 recupera funcionalidades de presentación y exportación del generador original, y corrige la validación de filas para que un producto incompleto no impida generar los demás. Sigue siendo necesario probarla con la planilla, el logo, las fotografías, portadas de categoría, sellos y tipografías reales de De La Buena; comparar ambos catálogos con el PDF que utiliza hoy el negocio; y validar los binarios en una MacBook y en Windows.
