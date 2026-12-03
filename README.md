@@ -24,7 +24,7 @@ Genera catálogos profesionales en PDF a partir de una lista de productos en Exc
 Genera catálogos profesionales en PDF a partir de una lista de productos en Excel. Ordena por categoría y marca, incluye portada, índice, precios, sellos de atributos y dos formatos (vertical y apaisado).
 ## :computer: Aplicación de escritorio
 
-> **De La Buena Catálogos Desktop — v0.3.5**
+> **De La Buena Catálogos Desktop — v0.3.6**
 >
 > Aplicación local para macOS y Windows. No es una página web, no inicia un servidor y funciona sin conexión durante el uso normal, después de instalar sus dependencias.
 >
@@ -37,9 +37,9 @@ Genera catálogos profesionales en PDF a partir de una lista de productos en Exc
 > - 🏷️ Sellos gráficos Orgánico, Vegano y Sin TACC, con las reglas históricas de De La Buena activas por defecto y modo explícito opcional.
 > - 💰 **Interno De La Buena es el perfil predeterminado**: conserva Compra, Venta sugerida y Margen declarado cuando existen.
 > - 🛍️ Público y Comercios son perfiles adicionales; los datos internos no se publican en esos perfiles.
-> - 📄 PDF vertical y horizontal, índice paginado, descripciones por categoría, previsualización y control de errores.
+> - 📄 PDF vertical y horizontal con paginación optimizada, índice con títulos y páginas reales, marcadores por categoría y sin hojas vacías.
 > - 📦 El CSV Interno conserva las columnas y valores de origen y agrega RUTA_IMAGEN; Público y Comercios exportan campos filtrados.
-> - 🖼️ Las fotos grandes se optimizan según el tamaño impreso, sin ampliar imágenes pequeñas.
+> - 🖼️ Las fotos se optimizan según el tamaño impreso: JPEG de alta calidad para fotografías opacas y PNG sin pérdida cuando necesitan transparencia.
 > - 🖥️ Windows: escalado DPI por monitor, ejecutable con metadatos de versión y paquete ZIP completo con instrucciones.
 > - 🕘 Historial local de generaciones y carpetas de salida que no sobrescriben catálogos anteriores.
 >
@@ -47,7 +47,7 @@ Genera catálogos profesionales en PDF a partir de una lista de productos en Exc
 >
 > La [guía de escritorio](DESKTOP_APP.md) explica cómo iniciar la aplicación desde el código versionado y obtener los paquetes nativos de macOS y Windows desde GitHub Actions.
 >
-> **🧪 Estado:** versión piloto 0.3.5. La suite automatizada cubre importación, validación, perfiles comerciales, calidad de PDF y runtime Tcl/Tk. El workflow vuelve a ejecutar pruebas y compilación antes de subir los paquetes macOS ARM64, macOS Intel y Windows x64. Antes de producción hay que completar la revisión de regresión en la MacBook y la primera prueba manual del paquete Windows.
+> **🧪 Estado:** versión piloto 0.3.6. La suite automatizada cubre importación, validación, perfiles comerciales, calidad de PDF y runtime Tcl/Tk. El workflow vuelve a ejecutar pruebas y compilación antes de subir los paquetes macOS ARM64, macOS Intel y Windows x64. Antes de producción hay que completar la revisión de regresión en la MacBook y la primera prueba manual del paquete Windows.
 >
 > [➡️ Ver guía de instalación y uso](DESKTOP_APP.md)
 >
