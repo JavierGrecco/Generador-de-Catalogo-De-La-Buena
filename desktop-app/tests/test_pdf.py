@@ -527,7 +527,7 @@ def test_category_index_matches_real_start_pages_and_no_empty_category_pages(tmp
             page_numbers_on_same_line = []
             for text, y in index_runs:
                 if abs(y - title_y) <= 1:
-                    match = re.search(r"(\\d+)\\s*$", text.strip())
+                    match = re.search(r"(\d+)\s*$", text.strip())
                     if match:
                         page_numbers_on_same_line.append(int(match.group(1)))
             assert actual_page in page_numbers_on_same_line, (
