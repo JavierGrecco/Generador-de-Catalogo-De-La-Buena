@@ -1,4 +1,4 @@
-DE LA BUENA CATALOGOS 0.3.5
+DE LA BUENA CATALOGOS 0.3.6
 Aplicacion de escritorio para Windows 10/11 de 64 bits.
 
 PRIMER INICIO
