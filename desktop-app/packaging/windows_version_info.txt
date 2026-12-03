@@ -16,11 +16,11 @@ VSVersionInfo(
         [
           StringStruct('CompanyName', 'De La Buena'),
           StringStruct('FileDescription', 'De La Buena - Generador de Catalogos'),
-          StringStruct('FileVersion', '0.3.5'),
+          StringStruct('FileVersion', '0.3.6'),
           StringStruct('InternalName', 'DeLaBuenaCatalogos'),
           StringStruct('OriginalFilename', 'DeLaBuenaCatalogos.exe'),
           StringStruct('ProductName', 'De La Buena Catalogos'),
-          StringStruct('ProductVersion', '0.3.5'),
+          StringStruct('ProductVersion', '0.3.6'),
           StringStruct('LegalCopyright', 'De La Buena')
         ]
       )
