@@ -19,10 +19,10 @@ uname -m
 
 ## 2. Descargar la aplicación ya compilada
 
-1. Abrí [GitHub Actions — Build desktop packages](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/workflows/build-desktop.yml).
-2. Buscá la ejecución más reciente de la rama `feature/desktop-app-macos-windows`, correspondiente al commit actual de esta prueba.
+1. Abrí la guía [Descargas 0.3.6](DESCARGAS.md) y seguí el enlace al artefacto **Mac Apple Silicon (ARM64)**.
+2. Comprobá que el paquete pertenezca a una ejecución exitosa del build de esta rama.
 3. Esperá a que finalice correctamente el trabajo de tu arquitectura macOS. No uses un artefacto de un commit anterior.
-4. En esa ejecución, descargá el artefacto correspondiente a tu Mac: ARM64 o Intel.
+4. Descargá el artefacto **DeLaBuenaCatalogos-macOS-ARM64**.
 5. macOS descargará un ZIP del artefacto de GitHub. Descomprimilo; dentro encontrarás el ZIP de la aplicación. Descomprimí también ese segundo ZIP.
 6. Mové `DeLaBuenaCatalogos.app` a Aplicaciones o al Escritorio.
 
