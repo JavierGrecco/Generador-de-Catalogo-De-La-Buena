@@ -100,6 +100,7 @@ def test_product_photos_are_resampled_to_print_resolution_without_upscaling(tmp_
     with PILImage.open(io.BytesIO(image_buffer.getvalue())) as embedded:
         max_width = round(3.5 * cm / 72 * IMAGE_RENDER_DPI)
         max_height = round(3.5 * cm / 72 * IMAGE_RENDER_DPI)
+        assert embedded.format == "JPEG"
         assert embedded.width <= max_width
         assert embedded.height <= max_height
         assert embedded.width > 100
@@ -111,7 +112,17 @@ def test_product_photos_are_resampled_to_print_resolution_without_upscaling(tmp_
     small_buffer = small_flowable._catalog_image_buffer
     small_buffer.seek(0)
     with PILImage.open(io.BytesIO(small_buffer.getvalue())) as embedded:
+        assert embedded.format == "JPEG"
         assert embedded.size == (80, 40)
+
+    transparent = tmp_path / "transparent.png"
+    PILImage.new("RGBA", (80, 40), (0, 80, 20, 0)).save(transparent)
+    transparent_flowable = _resize_image(transparent, 3.5 * cm, 3.5 * cm)
+    transparent_buffer = transparent_flowable._catalog_image_buffer
+    transparent_buffer.seek(0)
+    with PILImage.open(io.BytesIO(transparent_buffer.getvalue())) as embedded:
+        assert embedded.format == "PNG"
+        assert embedded.getchannel("A").getextrema() == (0, 0)
 
 
 
@@ -450,3 +461,63 @@ def test_legacy_seal_detection_keeps_original_org_abbreviation():
         description="El proveedor indica Org.",
     )
     assert _seal_flags(product, "legacy")["organic"] is True
+
+
+
+def test_category_index_matches_real_start_pages_and_no_empty_category_pages(tmp_path: Path):
+    import re
+
+    from pypdf import PdfReader
+
+    from catalogos_app.config import DEFAULT_SETTINGS
+
+    source = tmp_path / "catalog_with_multiple_categories.csv"
+    long_description = "Descripción comercial extensa para comprobar la continuidad de la paginación. " * 300
+    source.write_text(
+        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO;DESCRIPCION\n"
+        f'JUGO BLEND;Blend especial;Pura Frutta;2500;"{long_description}"\n'
+        "YERBA MATE;Yerba tradicional;De La Buena;3000;Producto natural de calidad.\n",
+        encoding="utf-8",
+    )
+    result = import_products(source)
+    assert result.can_generate
+
+    for orientation in ("vertical", "horizontal"):
+        output = generate_pdf(
+            result, DEFAULT_SETTINGS, tmp_path / f"toc_{orientation}.pdf",
+            orientation=orientation, profile="interno",
+        )
+        reader = PdfReader(output)
+        assert len(reader.pages) > 4
+
+        # Ninguna página de contenido debe quedar reducida al membrete y al pie.
+        for page_number, page in enumerate(reader.pages[2:], start=3):
+            page_text = page.extract_text() or ""
+            body = page_text.replace("DE LA BUENA", "")
+            body = body.replace("De La Buena — Catálogo de productos", "")
+            body = re.sub(r"[0-9\\s]+", "", body)
+            assert body, f"Página vacía inesperada: {orientation}, página {page_number}"
+
+        index_text = " ".join((reader.pages[1].extract_text() or "").split())
+        assert "Índice de categorías" in index_text
+
+        # Los marcadores guardan los títulos que ve el lector y apuntan al inicio
+        # real de cada categoría, no a una página anterior o a una hoja vacía.
+        destinations = reader.outline
+        assert [item.title for item in destinations] == ["Jugo Blend", "Yerba Mate"]
+        for destination in destinations:
+            title = destination.title
+            actual_page = reader.get_destination_page_number(destination) + 1
+            matching_lines = [
+                " ".join(line.split())
+                for line in (reader.pages[1].extract_text() or "").splitlines()
+                if line.strip().startswith(title)
+            ]
+            assert matching_lines, f"No aparece el título {title!r} en el índice"
+            entry = matching_lines[0]
+            assert re.search(r"\\b1 producto\\b", entry), entry
+            assert entry.rstrip().endswith(str(actual_page)), (
+                f"Índice desactualizado para {title}: {entry!r}; página real {actual_page}"
+            )
+            target_text = reader.pages[actual_page - 1].extract_text() or ""
+            assert title in target_text, f"El marcador de {title} no apunta a su título"
