@@ -114,7 +114,7 @@ jobs:
             throw "No se encontró la carpeta de dependencias PyInstaller: $internal"
           }
           $productVersion = (Get-Item $exe).VersionInfo.ProductVersion
-          if ($productVersion -ne "0.3.5") {
+          if ($productVersion -ne "0.3.6") {
             throw "Versión inesperada en el ejecutable Windows: $productVersion"
           }
           $smoke = Start-Process -FilePath (Resolve-Path $exe) -ArgumentList "--self-test" -Wait -PassThru -NoNewWindow
