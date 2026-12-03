@@ -506,10 +506,12 @@ def test_category_index_matches_real_start_pages_and_no_empty_category_pages(tmp
         # de extracción. La comparación visual correcta usa la coordenada Y.
         index_runs: list[tuple[str, float]] = []
 
-        def collect_index_runs(text, canvas_matrix, text_matrix, _font_dict, _font_size):
+        def collect_index_runs(
+            text, canvas_matrix, text_matrix, _font_dict, _font_size, runs=index_runs
+        ):
             if text.strip():
                 page_y = canvas_matrix[5] + text_matrix[5]
-                index_runs.append((text, page_y))
+                runs.append((text, page_y))
 
         index_page.extract_text(visitor_text=collect_index_runs)
 
