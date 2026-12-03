@@ -41,7 +41,7 @@ def test_generate_both_pdf_orientations_and_safe_csv(tmp_path: Path):
         for page in PdfReader(pdf_path).pages:
             page.extract_text(visitor_text=record_description_positions(positions))
         assert "heading" in positions and "body" in positions, orientation
-        assert positions["heading"] - positions["body"] >= 14, orientation
+        assert positions["heading"] - positions["body"] >= 20, orientation
 
     csv_text = csv_path.read_text(encoding="utf-8-sig")
     assert "Jugo & manzana" in csv_text
