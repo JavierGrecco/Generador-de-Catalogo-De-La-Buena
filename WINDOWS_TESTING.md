@@ -6,8 +6,8 @@ La aplicación de Windows se distribuye como un ZIP que contiene la carpeta comp
 
 ## 1. Descargar el paquete correcto
 
-1. Abrí [GitHub Actions — Build desktop packages](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/workflows/build-desktop.yml).
-2. Buscá la ejecución más reciente de `feature/desktop-app-macos-windows` y confirmá que corresponde al commit actual.
+1. Abrí la guía [Descargas 0.3.6](DESCARGAS.md) y seguí el enlace al artefacto **Windows x64**.
+2. Comprobá que el paquete pertenezca a una ejecución exitosa del build de esta rama.
 3. Esperá a que finalice correctamente **Build - Windows x64**.
 4. Descargá el artefacto `DeLaBuenaCatalogos-Windows-x64` y extraé el ZIP descargado de GitHub. Dentro está `DeLaBuenaCatalogos-Windows-x64.zip`, el paquete de la aplicación.
 5. Extraé ese segundo ZIP en una carpeta local, por ejemplo el Escritorio. Debe quedar la carpeta `DeLaBuenaCatalogos` completa.
