@@ -6,17 +6,17 @@
 
 De La Buena Catálogos Desktop es una aplicación local para macOS y Windows. No es una aplicación web, no inicia un servidor ni requiere servicios en la nube durante el uso normal.
 
-Versión de trabajo: **0.3.6**.
+Versión de trabajo: **0.3.6**. Los paquetes instalables para [Mac ARM64, Mac Intel y Windows x64 están en la guía de descargas](DESCARGAS.md).
 
 La fuente de la aplicación está versionada directamente en la carpeta desktop-app/. Ese directorio es la fuente de verdad para las modificaciones. El generador original generador_catalogo.py de la raíz permanece intacto y puede seguir utilizándose por terminal mientras se valida la nueva interfaz. El archivo comprimido de releases/source-v0.3.2/ se conserva únicamente como respaldo; no debe restaurarse sobre la fuente actual.
 
 ## Probar la aplicación empaquetada en una MacBook
 
-Cada actualización de la rama piloto construye artefactos nativos para Apple Silicon e Intel. Cuando la ejecución [Build desktop packages](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/workflows/build-desktop.yml) termina correctamente, descargá el artefacto de tu arquitectura y seguí el [procedimiento de prueba real en MacBook](MACBOOK_TESTING.md). La aplicación empaquetada incluye Python y sus dependencias: no hace falta instalar Python para generar catálogos desde la interfaz.
+Los paquetes nativos para Apple Silicon e Intel se descargan siguiendo [Descargas 0.3.6](DESCARGAS.md). Los artefactos de compilación quedan adjuntos al proyecto por 90 días. Después seguí el [procedimiento de prueba real en MacBook](MACBOOK_TESTING.md). La aplicación empaquetada incluye Python y sus dependencias: no hace falta instalar Python para generar catálogos desde la interfaz.
 
 ## Probar el paquete en Windows
 
-La compilación Windows genera un ZIP autocontenido con la carpeta completa de PyInstaller, un archivo `LEEME.txt`, metadatos de versión y un smoke test del ejecutable que comprueba Tcl y los módulos principales sin abrir la interfaz. Para probarlo en un equipo real, seguí la [guía de prueba en Windows](WINDOWS_TESTING.md). El paquete aún no está firmado digitalmente y puede mostrar una advertencia de SmartScreen.
+El [paquete Windows x64](DESCARGAS.md) es un ZIP autocontenido con la carpeta completa de PyInstaller, un archivo `LEEME.txt`, metadatos de versión y un smoke test del ejecutable que comprueba Tcl y los módulos principales sin abrir la interfaz. Para probarlo en un equipo real, seguí la [guía de prueba en Windows](WINDOWS_TESTING.md). El paquete aún no está firmado digitalmente y puede mostrar una advertencia de SmartScreen.
 
 ## Ejecutar desde el código fuente en macOS
 
