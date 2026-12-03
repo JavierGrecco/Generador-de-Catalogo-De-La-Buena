@@ -6,7 +6,7 @@ import importlib
 def run_runtime_smoke_test() -> None:
     """Comprueba dependencias gráficas y módulos clave en el entorno empaquetado.
 
-    Se ejecuta con --self-test en el runner Windows sin abrir la ventana principal.
+    Se ejecuta con --self-test en los runners Windows y macOS sin abrir la ventana principal.
     """
     import tkinter
 

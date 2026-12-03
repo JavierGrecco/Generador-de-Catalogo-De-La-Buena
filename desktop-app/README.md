@@ -1,6 +1,6 @@
 # De La Buena · Generador de Catálogos (escritorio)
 
-**Versión de trabajo: 0.3.6**  
+**Versión de trabajo: 0.3.7**  
 Aplicación local para macOS y Windows. No abre páginas web, no inicia servidores y procesa planillas e imágenes en el equipo.
 
 **Descargas compiladas:** [Mac Apple Silicon (ARM64), Mac Intel y Windows x64](../DESCARGAS.md). Los paquetes se publican en los artefactos del proyecto y se conservan durante 90 días.
@@ -190,4 +190,4 @@ La suite automatizada cubre importación, validación, generación de PDF, perfi
 
 ## Estado del piloto
 
-La versión 0.3.6 recupera funcionalidades de presentación y exportación del generador original, y corrige la validación de filas para que un producto incompleto no impida generar los demás. Sigue siendo necesario probarla con la planilla, el logo, las fotografías, portadas de categoría, sellos y tipografías reales de De La Buena; comparar ambos catálogos con el PDF que utiliza hoy el negocio; y validar los binarios en una MacBook y en Windows.
+La versión 0.3.7 recupera funcionalidades de presentación y exportación del generador original, y corrige la validación de filas para que un producto incompleto no impida generar los demás. Sigue siendo necesario probarla con la planilla, el logo, las fotografías, portadas de categoría, sellos y tipografías reales de De La Buena; comparar ambos catálogos con el PDF que utiliza hoy el negocio; y validar los binarios en una MacBook y en Windows.

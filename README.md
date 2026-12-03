@@ -5,23 +5,19 @@ Herramienta de De La Buena para convertir listas de productos en catálogos come
 El repositorio contiene **dos formas de uso**:
 
 1. **Generador original por línea de comandos**: el archivo histórico `generador_catalogo.py`, conservado en la raíz.
-2. **Aplicación de escritorio De La Buena Catálogos 0.3.6**: interfaz gráfica local para macOS (Apple Silicon e Intel) y Windows x64, desarrollada en `desktop-app/`.
+2. **Aplicación de escritorio De La Buena Catálogos 0.3.7**: interfaz gráfica local para macOS (Apple Silicon e Intel) y Windows x64, desarrollada en `desktop-app/`.
 
 La aplicación de escritorio recupera el flujo y la presentación del generador original, y suma validación previa, perfiles comerciales, previsualización, historial y paquetes nativos.
 
 ---
 
-## Descargas de la aplicación 0.3.6
+## Descargas de la aplicación 0.3.7
 
-Los tres paquetes 0.3.6 tienen enlaces directos desde la página [**Descargas 0.3.6**](DESCARGAS.md):
+La versión 0.3.7 se está reconstruyendo después de detectar una firma inválida en las dos aplicaciones Mac 0.3.6. **No uses los paquetes Mac anteriores.** La nueva entrega incluirá Apple Silicon (ARM64), Mac Intel y Windows x64 cuando los tres paquetes hayan pasado las verificaciones finales de firma, ZIP y arranque.
 
-- **[Descargar Mac — Apple Silicon (ARM64)](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47004115052/artifacts/15670853367)**: M1, M2, M3, M4 y posteriores.
-- **[Descargar Mac — Intel (x86_64)](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47004115052/artifacts/15671965937)**: únicamente equipos Mac con procesador Intel.
-- **[Descargar Windows — 64 bits (x64)](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47004115052/artifacts/15670938514)**: Windows 10/11.
+Consultá [**Descargas 0.3.7**](DESCARGAS.md) para el estado de publicación.
 
-[Ver instrucciones de descarga, extracción e instalación](DESCARGAS.md).
-
-**Estado del piloto:** la aplicación abrió y generó catálogos en la primera prueba 0.3.4 en una MacBook Apple Silicon. La revisión 0.3.6 incluye cambios de paginación, índice y optimización; queda pendiente confirmar esa regresión con los archivos reales del negocio. También está pendiente la primera prueba manual en un equipo Windows real. La compilación y el smoke test automatizados no reemplazan esas pruebas manuales.
+**Corrección de distribución:** la firma macOS ahora se vuelve a generar después de modificar `Info.plist`; el pipeline verifica la firma del bundle y del ZIP extraído y ejecuta el smoke test del paquete. También se corrigen los campos numéricos de versión del ejecutable Windows.
 
 ---
 
@@ -87,7 +83,7 @@ El perfil Comercios exige un precio mayorista válido para cada producto. **Nunc
 
 ## Cómo usar la aplicación descargada
 
-1. Descargá el paquete correspondiente a tu sistema desde [**Descargas 0.3.6**](DESCARGAS.md).
+1. Descargá el paquete correspondiente a tu sistema desde [**Descargas 0.3.7**](DESCARGAS.md).
 2. Extraé el ZIP descargado de GitHub Actions. Dentro encontrarás el ZIP de la aplicación; extraé también ese segundo ZIP.
 3. En Mac, abrí `DeLaBuenaCatalogos.app`. En Windows, conservá completa la carpeta `DeLaBuenaCatalogos`, incluida `_internal`, y ejecutá `DeLaBuenaCatalogos.exe`.
 4. Seleccioná tu planilla Excel o CSV. Dejá que la aplicación detecte `Fotos` junto a ella o seleccioná la carpeta manualmente.
@@ -277,7 +273,7 @@ Los workflows de GitHub Actions prueban el código en Ubuntu, Windows y macOS, y
 
 La compilación valida la arquitectura de cada app Mac y los metadatos de versión; Windows comprueba la carpeta de dependencias, la versión del EXE y el arranque de prueba `--self-test`. Estas verificaciones automáticas no sustituyen una prueba de uso real en cada equipo.
 
-### Validaciones manuales pendientes del piloto 0.3.6
+### Validaciones manuales pendientes del piloto 0.3.7
 
 - **MacBook Apple Silicon:** regresión con la planilla y carpeta de fotos reales, revisando índice, número de páginas, fotografías, descripciones y peso final.
 - **Windows 10/11:** primera prueba manual con una copia local de la planilla y carpeta `Fotos`.
@@ -313,7 +309,7 @@ El desarrollo de escritorio se mantiene en la rama `feature/desktop-app-macos-wi
 
 ## Documentación del proyecto
 
-- [Descargas 0.3.6](DESCARGAS.md)
+- [Descargas 0.3.7](DESCARGAS.md)
 - [Guía técnica de la aplicación de escritorio](DESKTOP_APP.md)
 - [Prueba de regresión en MacBook](MACBOOK_TESTING.md)
 - [Prueba manual en Windows](WINDOWS_TESTING.md)

@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.3.7 · Integridad de paquetes y firma macOS
+
+- Se corrige el orden de empaquetado macOS: los metadatos de versión se establecen antes de volver a firmar el bundle completo.
+- Se verifica la firma ad-hoc de las apps ARM64 e Intel después de firmar y nuevamente después de extraer el ZIP final.
+- Se ejecuta `--self-test` dentro del bundle empaquetado en ambos runners macOS, comprobando Tcl/Tk y los módulos de la aplicación sin abrir la interfaz.
+- El pipeline rechaza cualquier app cuya firma no valide o cuyo ZIP final no conserve la firma.
+- Se corrigen los campos numéricos FileVersion/ProductVersion de Windows para que coincidan con la versión textual.
+- Se reconstruyen los tres paquetes como 0.3.7. Los paquetes Mac 0.3.6 quedan retirados por firma inválida.
+
 ## 0.3.6 · Maquetación, índice y optimización de PDF
 
 - Se evitan saltos de página redundantes al terminar una categoría y después del índice, eliminando hojas vacías.

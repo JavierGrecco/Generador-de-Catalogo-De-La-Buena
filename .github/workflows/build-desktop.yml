@@ -100,7 +100,21 @@ jobs:
             *" ${{ matrix.expected_arch }} "*) ;;
             *) echo "Expected ${{ matrix.expected_arch }} but found: $ARCHS"; exit 1 ;;
           esac
-          ditto -c -k --sequesterRsrc --keepParent "$APP" "dist/DeLaBuenaCatalogos-macOS-${{ matrix.expected_arch }}.zip"
+
+          # Check the signature after all bundle metadata edits and exercise the packaged runtime.
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          "$EXECUTABLE" --self-test
+
+          PACKAGE="dist/DeLaBuenaCatalogos-macOS-${{ matrix.expected_arch }}.zip"
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "$PACKAGE"
+
+          # Verify that the exact uploaded ZIP preserves the signature and executable runtime.
+          VERIFY_DIR="$(mktemp -d)"
+          trap 'rm -rf "$VERIFY_DIR"' EXIT
+          ditto -x -k "$PACKAGE" "$VERIFY_DIR"
+          PACKAGED_APP="$VERIFY_DIR/DeLaBuenaCatalogos.app"
+          codesign --verify --deep --strict --verbose=2 "$PACKAGED_APP"
+          "$PACKAGED_APP/Contents/MacOS/DeLaBuenaCatalogos" --self-test
       - name: Build Windows application
         if: runner.os == 'Windows'
         working-directory: desktop-app
@@ -121,9 +135,10 @@ jobs:
           if (-not (Test-Path $internal -PathType Container)) {
             throw "No se encontró la carpeta de dependencias PyInstaller: $internal"
           }
+          $fileVersion = (Get-Item $exe).VersionInfo.FileVersion
           $productVersion = (Get-Item $exe).VersionInfo.ProductVersion
-          if ($productVersion -ne "0.3.6") {
-            throw "Versión inesperada en el ejecutable Windows: $productVersion"
+          if ($fileVersion -ne "0.3.7" -or $productVersion -ne "0.3.7") {
+            throw "Versiones inesperadas en el ejecutable Windows: FileVersion=$fileVersion ProductVersion=$productVersion"
           }
           $smoke = Start-Process -FilePath (Resolve-Path $exe) -ArgumentList "--self-test" -Wait -PassThru -NoNewWindow
           if ($smoke.ExitCode -ne 0) {
