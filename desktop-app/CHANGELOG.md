@@ -6,6 +6,7 @@
 - El bloque de inicio mantiene juntos el título de categoría, la descripción breve, la marca y el primer producto. Si no entra completo, pasa a la página siguiente evitando encabezados huérfanos.
 - Las categorías con portada fotográfica de página completa conservan su página separadora.
 - Los encabezados de marcas también se mantienen con el primer producto de cada marca.
+- El bloque inicial de una categoría protege su primera ficha, no la descripción completa: el texto extenso puede continuar sin desplazar innecesariamente toda la sección.
 - Se incorpora una prueba de regresión que confirma el uso del espacio y la página real de los marcadores/índice en PDF vertical y horizontal.
 
 ## 0.3.8 · Separación visual de las descripciones
