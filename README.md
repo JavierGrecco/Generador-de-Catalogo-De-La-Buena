@@ -1,259 +1,315 @@
-# Generador-de-Catalogo-De-La-Buena
-Genera catálogos profesionales en PDF a partir de una lista de productos en Excel. Ordena por categoría y marca, incluye portada, índice, precios, sellos de atributos y dos formatos (vertical y apaisado).
+# De La Buena · Generador de Catálogos
 
-# Generador-de-Catalogo-De-La-Buena
+Herramienta de De La Buena para convertir listas de productos en catálogos comerciales: importa planillas, valida los datos, vincula fotografías y genera documentos PDF y archivos CSV para distintos públicos.
 
-![](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white) ![](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white) ![](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=white) ![](https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white) ![](https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white) ![](https://img.shields.io/badge/CSV-217346?style=for-the-badge&logo=csv&logoColor=white) ![](https://img.shields.io/badge/PDF-FF0000?style=for-the-badge&logo=adobeacrobatreader&logoColor=white) ![](https://img.shields.io/badge/License-MPL%202.0-orange?style=for-the-badge)
+El repositorio contiene **dos formas de uso**:
 
-## 📋 Tabla de Contenidos
-- [:computer: Aplicación de escritorio](#aplicación-de-escritorio)
-- [:sparkles: Características](#características)
-- [:clipboard: Requisitos](#requisitos)
-- [:computer: Instalación por sistema operativo](#instalación-por-sistema-operativo)
-- [:computer: Windows](#windows)
-- [:computer: Linux](#linux)
-- [:computer: macOS](#macos)
-- [:file_folder: Estructura de archivos](#estructura-de-archivos)
-- [:bar_chart: Formato de los datos](#formato-de-los-datos)
-- [:page_facing_up: Archivo de descripciones por categoría (opcional)](#archivo-de-descripciones-por-categoría-opcional)
-- [:rocket: Uso](#uso)
-- [:package: Resultados](#resultados)
-- [:art: Personalización](#personalización)
-- [:memo: Notas adicionales](#notas-adicionales)
+1. **Generador original por línea de comandos**: el archivo histórico `generador_catalogo.py`, conservado en la raíz.
+2. **Aplicación de escritorio De La Buena Catálogos 0.3.6**: interfaz gráfica local para macOS (Apple Silicon e Intel) y Windows x64, desarrollada en `desktop-app/`.
 
-Genera catálogos profesionales en PDF a partir de una lista de productos en Excel. Ordena por categoría y marca, incluye portada, índice, precios, sellos de atributos y dos formatos (vertical y apaisado).
-## :computer: Aplicación de escritorio
+La aplicación de escritorio recupera el flujo y la presentación del generador original, y suma validación previa, perfiles comerciales, previsualización, historial y paquetes nativos.
 
-> **De La Buena Catálogos Desktop — v0.3.6**
->
-> Aplicación local para macOS y Windows. No es una página web, no inicia un servidor y funciona sin conexión durante el uso normal, después de instalar sus dependencias.
->
-> **✨ Conserva lo que ya hacía el generador original y suma herramientas de escritorio**
->
-> - 🧾 Importación de Excel/CSV y validación de productos, categorías y precios; las filas incompletas y SKU duplicados posteriores se excluyen sin perder los productos válidos.
-> - ✅ Antes de generar, la aplicación solicita confirmar las filas excluidas y registra cada caso en el informe de control.
-> - 🖼️ Detección automática de la carpeta Fotos junto a la planilla y asociación por SKU o referencia.
-> - 🗂️ Portadas por categoría: imagen específica o paleta corporativa histórica de 14 colores.
-> - 🏷️ Sellos gráficos Orgánico, Vegano y Sin TACC, con las reglas históricas de De La Buena activas por defecto y modo explícito opcional.
-> - 💰 **Interno De La Buena es el perfil predeterminado**: conserva Compra, Venta sugerida y Margen declarado cuando existen.
-> - 🛍️ Público y Comercios son perfiles adicionales; los datos internos no se publican en esos perfiles.
-> - 📄 PDF vertical y horizontal con paginación optimizada, índice con títulos y páginas reales, marcadores por categoría y sin hojas vacías.
-> - 📦 El CSV Interno conserva las columnas y valores de origen y agrega RUTA_IMAGEN; Público y Comercios exportan campos filtrados.
-> - 🖼️ Las fotos se optimizan según el tamaño impreso: JPEG de alta calidad para fotografías opacas y PNG sin pérdida cuando necesitan transparencia.
-> - 🖥️ Windows: escalado DPI por monitor, ejecutable con metadatos de versión y paquete ZIP completo con instrucciones.
-> - 🕘 Historial local de generaciones y carpetas de salida que no sobrescriben catálogos anteriores.
->
-> **🍎 Instalación y uso**
->
-> La [guía de escritorio](DESKTOP_APP.md) explica cómo iniciar la aplicación desde el código versionado y obtener los paquetes nativos de macOS y Windows desde GitHub Actions.
->
-> **🧪 Estado:** versión piloto 0.3.6. La suite automatizada cubre importación, validación, perfiles comerciales, calidad de PDF y runtime Tcl/Tk. El workflow vuelve a ejecutar pruebas y compilación antes de subir los paquetes macOS ARM64, macOS Intel y Windows x64. Antes de producción hay que completar la revisión de regresión en la MacBook y la primera prueba manual del paquete Windows.
->
-> [➡️ Ver guía de instalación y uso](DESKTOP_APP.md)
->
-> [🧪 Protocolo de regresión en MacBook](MACBOOK_TESTING.md)
->
-> [🪟 Protocolo de prueba en Windows](WINDOWS_TESTING.md)
+---
 
-## :sparkles: Características
+## Descargas de la aplicación 0.3.6
 
-- Detección automática del archivo de datos (`.xlsx` o `.csv`).
+Los tres paquetes se compilan y verifican en GitHub Actions. La página [**Descargas 0.3.6**](DESCARGAS.md) explica cuál corresponde a cada equipo y cómo extraer el paquete.
 
-- Interpretación de fórmulas simples de Excel para precios de costo.
+- **Mac — Apple Silicon (ARM64)**: M1, M2, M3, M4 y posteriores.
+- **Mac — Intel (x86_64)**: únicamente equipos Mac con procesador Intel.
+- **Windows — 64 bits (x64)**: Windows 10/11.
 
-- Ordenamiento alfabético automático: **categoría → marca → producto**.
+**Estado del piloto:** la aplicación abrió y generó catálogos en la primera prueba 0.3.4 en una MacBook Apple Silicon. La revisión 0.3.6 incluye cambios de paginación, índice y optimización; queda pendiente confirmar esa regresión con los archivos reales del negocio. También está pendiente la primera prueba manual en un equipo Windows real. La compilación y el smoke test automatizados no reemplazan esas pruebas manuales.
 
-- Dos versiones de salida:
+---
 
-- `catalogo_vertical.pdf` optimizado para celulares.
+## Qué hace la aplicación de escritorio
 
-- `catalogo_horizontal.pdf` optimizado para tablets y notebooks.
+### Importación y control de datos
 
-- Portada con logo, eslogan y datos de contacto (WhatsApp e Instagram).
+- Importa Excel `.xlsx` y `.xlsm`, además de archivos CSV.
+- Reconoce nombres de columnas equivalentes, aunque cambien tildes, mayúsculas o separadores habituales.
+- Interpreta importes con formato regional argentino, incluidos valores como `1.234,56`.
+- Puede evaluar fórmulas aritméticas constantes sencillas cuando Excel no entrega un valor calculado. No ejecuta código ni fórmulas arbitrarias y no resuelve referencias a otras celdas.
+- Comprueba encabezados obligatorios, nombres, categorías, precios, SKU, marcas y atributos.
+- Distingue errores que bloquean la generación, advertencias y filas excluidas.
+- Las filas sin nombre o sin precio de venta válido se excluyen sin descartar los demás productos correctos. Si un SKU está duplicado, conserva la primera aparición y excluye las siguientes.
+- Si una categoría está vacía, utiliza «Sin categoría». Si falta la marca, muestra «Marca desconocida».
+- Antes de generar, muestra las exclusiones y solicita confirmación. El informe JSON registra los detalles por fila y campo.
 
-- Paleta de colores rotativa por categoría.
+### Catálogos PDF
 
-- Sellos automáticos: orgánico, vegano, sin gluten / sin TACC.
+- Genera PDF **vertical**, pensado para celular, y **horizontal**, pensado para tablet y computadora. Se puede seleccionar uno o ambos.
+- Portada con identidad De La Buena, logo, eslogan, colores y datos de contacto configurados.
+- Secciones y portadas por categoría, con imagen específica cuando existe o la paleta corporativa histórica de 14 colores.
+- Productos ordenados por categoría, marca y nombre.
+- Fichas con fotografía, nombre, marca, tamaño, presentación, precios habilitados, atributos y descripción.
+- Descripciones introductorias por categoría desde `descripciones_categorias.txt`.
+- Índice paginado con títulos, enlaces internos y marcadores de navegación que apuntan al inicio real de cada categoría.
+- Paginación ajustada para evitar hojas vacías y separar lo menos posible una ficha del comienzo de su descripción.
+- Las fotografías se adaptan a su tamaño impreso. Las fotos opacas se comprimen como JPEG de alta calidad; los recursos con transparencia conservan PNG.
 
-- Texto de presentación por categoría desde archivo `.txt` externo.
+### Perfiles comerciales y exportaciones
 
-- Exportación a `catalogo_completo.csv` lista para Google Sheets.
-## :clipboard: Requisitos
+La aplicación tiene tres perfiles, con reglas de datos diferentes:
 
-| Componente       | Descripción                          |
+| Perfil | PDF | CSV |
+|---|---|---|
+| **Interno De La Buena** (predeterminado) | Compra/costo, venta sugerida y margen declarado cuando están disponibles | `catalogo_completo.csv`: conserva columnas y valores de origen y agrega `RUTA_IMAGEN` |
+| **Público** | Información destinada al consumidor y precio público; no muestra costos ni márgenes internos | `catalogo_productos.csv`: campos públicos seleccionados |
+| **Comercios** | Precio mayorista/comercio explícito | `catalogo_comercios.csv`: campos comerciales seleccionados |
 
-|------------------|--------------------------------------|
+El perfil Comercios exige un precio mayorista válido para cada producto. **Nunca reemplaza un precio mayorista faltante por el precio público.** Los perfiles Público y Comercios no deben exponer costos ni márgenes internos.
 
-| Python           | 3.9 o superior                       |
+### Imágenes, sellos y recursos gráficos
 
-| Dependencias     | pandas, openpyxl, reportlab, Pillow  |
+- Busca automáticamente una carpeta `Fotos` junto a la planilla. También permite seleccionar otra carpeta.
+- Relaciona fotos por la referencia indicada en `Imagen` y, como alternativa, por SKU.
+- Evita elegir automáticamente una imagen cuando hay varias coincidencias ambiguas.
+- Admite JPG/JPEG, PNG, WEBP, TIFF, BMP, GIF y AVIF cuando el formato está disponible en Pillow.
+- Reconoce recursos de marca como `logo.png`, `portada.jpg`, `whatsapp.png`, `instagram.png`, `sello_organico.png`, `sello_vegano.png` y `sello_singluten.png`.
+- Permite portadas de categoría con nombres normalizados, por ejemplo `JUGOS_CLASICOS.jpg`.
+- Conserva por defecto el comportamiento histórico de detección de sellos. Se puede elegir el modo `explicit` para mostrar solamente atributos declarados expresamente en la planilla.
 
-Instalación única:
+### Herramientas de escritorio
 
-```bash
-pip install pandas openpyxl reportlab pillow
-```
-## :computer: Instalación por sistema operativo
-## :computer: Windows
+- Interfaz gráfica local con Tkinter: no necesita navegador ni servidor web.
+- Selección de planilla, imágenes, perfil, orientaciones y carpeta de salida.
+- Validación, previsualización PDF y generación definitiva.
+- Historial local de las generaciones recientes.
+- Cada generación crea una carpeta nueva con fecha y nombre de la planilla para no sobrescribir catálogos anteriores.
+- Informe `informe_validacion.json` con errores, advertencias, exclusiones y cantidad de productos listos.
+- Configuración y datos del historial guardados localmente en el equipo.
 
-Instalar Python desde python.org. Marcar "Add Python to PATH" durante la instalación.
+---
 
-Abrir cmd y ejecutar:
+## Cómo usar la aplicación descargada
 
-```cmd
-pip install pandas openpyxl reportlab pillow
+1. Descargá el paquete correspondiente a tu sistema desde [**Descargas 0.3.6**](DESCARGAS.md).
+2. Extraé el ZIP descargado de GitHub Actions. Dentro encontrarás el ZIP de la aplicación; extraé también ese segundo ZIP.
+3. En Mac, abrí `DeLaBuenaCatalogos.app`. En Windows, conservá completa la carpeta `DeLaBuenaCatalogos`, incluida `_internal`, y ejecutá `DeLaBuenaCatalogos.exe`.
+4. Seleccioná tu planilla Excel o CSV. Dejá que la aplicación detecte `Fotos` junto a ella o seleccioná la carpeta manualmente.
+5. Elegí el perfil comercial y los formatos PDF.
+6. Pulsá **Validar planilla**, revisá errores, advertencias y exclusiones.
+7. Usá **Previsualizar PDF** para revisar el diseño.
+8. Pulsá **Generar catálogo** y confirmá las exclusiones, si las hubiera.
 
-Colocar el script, el archivo de datos y la carpeta Fotos en el mismo directorio.
+La carpeta de salida predeterminada es `Documentos/De La Buena/Catálogos`. Cada ejecución genera una carpeta independiente.
 
-Navegar a esa carpeta y ejecutar:
+**Advertencias de seguridad del piloto:** las aplicaciones macOS todavía no están firmadas ni notarizadas para distribución amplia; Windows no tiene firma digital. macOS puede mostrar una advertencia de desarrollador no verificado y Windows puede mostrar Microsoft Defender SmartScreen. Descargá solamente los paquetes publicados por este repositorio y no desactives las protecciones del sistema.
 
-cmd
+Guías paso a paso: [prueba en MacBook](MACBOOK_TESTING.md) · [prueba en Windows](WINDOWS_TESTING.md).
 
-python generador_catalogo.py
-```
-## :computer: Linux
+---
 
-```bash
-sudo apt update && sudo apt install python3 python3-pip   # Debian/Ubuntu
+## Formato de la planilla
 
-pip3 install pandas openpyxl reportlab pillow
+La primera hoja activa del Excel debe contener los encabezados en una fila y los productos debajo.
 
-cd /ruta/a/tu/carpeta
+### Columnas obligatorias
 
-python3 generador_catalogo.py
-```
-## :computer: macOS
+| Dato | Encabezado habitual | Uso |
+|---|---|---|
+| Producto | `PRODUCTOS` | Nombre del producto |
+| Categoría | `CATEGORIA` | Grupo donde aparece en el catálogo |
+| Precio de venta | `PRECIO VTA SUGERIDO` | Precio público mayor que cero |
 
-```bash
-brew install python@3.10   # recomendado
+### Columnas opcionales o recomendadas
 
-pip3 install pandas openpyxl reportlab pillow
+| Dato | Encabezados reconocidos |
+|---|---|
+| SKU / código | `SKU`, `CODIGO`, `CODIGO PRODUCTO`, `ID PRODUCTO`, `ID` |
+| Marca | `MARCAS`, `MARCA` |
+| Precio mayorista | `PRECIO COMERCIO`, `PRECIO MAYORISTA`, `PRECIO DISTRIBUIDOR`, `PRECIO REVENDEDOR` |
+| Costo | `PRECIO NEGOCIO`, `PRECIO COSTO`, `COSTO`, `COSTO UNITARIO` |
+| Margen | `GANANCIA`, `MARGEN`, `MARGEN PORCENTUAL` |
+| Tamaño | `TAMANO`, `TAMAÑO`, `MEDIDA`, `CONTENIDO NETO` |
+| Presentación | `PRESENTACION`, `PACK`, `UNIDADES POR CAJA` |
+| Descripción | `DESCRIPCION`, `DESCRIPCIÓN`, `DETALLE` |
+| Imagen | `IMAGEN`, `FOTO`, `ARCHIVO IMAGEN` |
+| Orgánico | `ORGANICO`, `ORGÁNICO`, `ECOLOGICO`, `ECOLÓGICO` |
+| Vegano | `VEGANO`, `VEGANA`, `APTO VEGANO` |
+| Sin TACC | `SIN TACC`, `SIN GLUTEN`, `APTO CELÍACOS` |
 
-cd /Users/tu_usuario/Desktop/catalogo
+Los encabezados se normalizan para tolerar diferencias de tildes, mayúsculas y separadores. Si hay dos columnas que representan el mismo dato, la validación lo informa para evitar tomar un valor equivocado.
 
-python3 generador_catalogo.py
-```
-## :file_folder: Estructura de archivos
+Para los atributos Orgánico, Vegano y Sin TACC se reconocen valores afirmativos como `Sí`, `1`, `TRUE`, `X` y `Apto`, y negativos como `No`, `0` y `FALSE`. Un campo vacío queda como pendiente; no equivale a una confirmación negativa.
+
+### Fórmulas e importes
+
+Se interpretan importes con convención argentina. Se admiten fórmulas aritméticas constantes sencillas, por ejemplo `=(2896*1.0911)+0.17`. Por seguridad no se ejecuta `eval`, no se aceptan funciones arbitrarias ni se resuelven referencias a otras celdas. Cuando el precio depende de otra celda, recalculá la planilla en Excel o LibreOffice y guardá los valores antes de importarla.
+
+---
+
+## Organización de las fotos y recursos
+
+Una estructura sencilla para el trabajo diario es:
 
 ```text
-catalogo/
-
-├── generador_catalogo.py
-
-├── LISTA PRECIOS COMERCIOS.xlsx   (o cualquier .xlsx / .csv)
-
+Catalogo/
+├── Lista de precios.xlsx
 ├── descripciones_categorias.txt   (opcional)
-
-├── Fotos/
-
-│   ├── logo.png
-
-│   ├── portada.jpg                (opcional)
-
-│   ├── whatsapp.png               (opcional)
-
-│   ├── instagram.png              (opcional)
-
-│   ├── sello_organico.png
-
-│   ├── sello_vegano.png
-
-│   ├── sello_singluten.png
-
-│   └── ... (imágenes de productos)
-
-└── fonts/                         (opcional)
-
-└── Montserrat-Regular.ttf
+└── Fotos/
+    ├── logo.png
+    ├── portada.jpg                (opcional)
+    ├── whatsapp.png               (opcional)
+    ├── instagram.png              (opcional)
+    ├── sello_organico.png         (opcional)
+    ├── sello_vegano.png            (opcional)
+    ├── sello_singluten.png          (opcional)
+    ├── JUGOS_CLASICOS.jpg          (portada de categoría, opcional)
+    └── SKU-001.jpg                 (foto de producto)
 ```
-## :bar_chart: Formato de los datos
 
-El archivo Excel o CSV debe incluir las siguientes columnas:
+La imagen de producto puede indicarse en la columna `Imagen` o vincularse por SKU. El nombre del archivo se compara sin exigir que la planilla incluya la extensión. Si no se encuentra o la coincidencia es ambigua, la validación lo advierte.
 
-Columna Obligatoria Descripción
+### Descripciones por categoría
 
-Categoria Sí Nombre de la categoría
-
-Productos Sí Nombre del producto
-
-Marcas Sí Marca
-
-PRECIO VTA SUGERIDO Sí Precio de venta sugerido
-
-PRECIO NEGOCIO No Precio de costo (puede contener fórmulas)
-
-GANANCIA No Porcentaje decimal (ej. 0.2)
-
-TAMAÑO No Presentación (1000 ML, 500 GR, etc.)
-
-PRESENTACION No Cantidad por caja o pack
-
-Imagen No Nombre del archivo en Fotos/ sin extensión
-
-Descripcion No Texto libre con la descripción del producto
-
-Si PRECIO NEGOCIO contiene una fórmula, el script intenta evaluarla. Si falla, muestra una advertencia y pide convertir la celda a valor.
-## :page_facing_up: Archivo de descripciones por categoría (opcional)
-
-Crear descripciones_categorias.txt con una línea por categoría:
+El archivo opcional `descripciones_categorias.txt` admite una línea por categoría:
 
 ```text
-JUGO CLASICOS: Sabores clásicos, pureza patagónica. Jugos 100% exprimidos sin TACC.
-
-YERBA MATE: La mejor selección de yerbas de Misiones.
-
-Si el archivo no existe, las categorías no mostrarán texto adicional.
+JUGO CLASICOS: Sabores clásicos, pureza patagónica.
+YERBA MATE: Una selección de yerbas de Misiones.
 ```
-## :rocket: Uso
 
-Ejecutar desde la terminal en la carpeta donde están los archivos. El script detecta automáticamente el archivo de datos. Si hay varios, elige el que contenga "lista" o "precios" en el nombre.
+La aplicación busca este archivo junto a la planilla y en las ubicaciones locales configuradas.
+
+---
+
+## Generador original por línea de comandos
+
+El archivo `generador_catalogo.py` permanece en la raíz como herramienta histórica, separada de la interfaz de escritorio. Se puede seguir utilizando sin abrir la aplicación Tkinter.
+
+Requiere Python y las dependencias `pandas`, `openpyxl`, `Pillow` y `reportlab`:
 
 ```bash
-# macOS / Linux
-
-python3 generador_catalogo.py
-
-# Windows
-
+python -m pip install pandas openpyxl Pillow reportlab
 python generador_catalogo.py
-
-Especificar un archivo concreto:
-
-bash
-
-python3 generador_catalogo.py "Lista Productos.xlsx"
 ```
-## :package: Resultados
 
-catalogo_vertical.pdf
+También se puede indicar una planilla concreta:
 
-catalogo_horizontal.pdf
+```bash
+python generador_catalogo.py "Lista de precios.xlsx"
+```
 
-catalogo_completo.csv
-## :art: Personalización
+El generador original produce los archivos históricos `catalogo_vertical.pdf`, `catalogo_horizontal.pdf` y `catalogo_completo.csv` en su carpeta de trabajo. Los recursos gráficos se organizan en `Fotos/`. La aplicación nueva se desarrolla en `desktop-app/`; no reemplaza ni sobrescribe ese archivo.
 
-Elemento Dónde se cambia
+---
 
-Eslogan Variable ESLOGAN
+## Ejecutar la aplicación desde el código fuente
 
-Datos de contacto Función _dibujar_portada
+Requisitos de desarrollo: Python **3.11 o superior** y Tkinter/Tcl-Tk disponible.
 
-Colores corporativos Variables VERDE_CORPORATIVO y DORADO
+### macOS
 
-Paleta de categorías Tupla PALETA_CATEGORIAS
+```bash
+git clone -b feature/desktop-app-macos-windows https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena.git
+cd Generador-de-Catalogo-De-La-Buena/desktop-app
 
-Categorías veganas fijas Tupla CATEGORIAS_VEGANAS_POR_DEFECTO
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+python -m catalogos_app
+```
 
-Tipografía Archivo en fonts/ o función _registrar_fuente_personalizada
-## :memo: Notas adicionales
+Para compilar la aplicación macOS en un Mac:
 
-Las imágenes pueden ser .jpg, .png, .webp, .avif, etc.
+```bash
+python -m pip install -e ".[dev,build]"
+./scripts/build_mac.sh
+```
 
-Los sellos solo se muestran si el archivo correspondiente existe en Fotos/.
+### Windows 10/11 x64
 
-"Sin TACC" y "Sin gluten" se unifican en un único sello.
+En PowerShell:
 
-El script funciona sin conexión una vez instaladas las dependencias.
+```powershell
+git clone -b feature/desktop-app-macos-windows https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena.git
+cd Generador-de-Catalogo-De-La-Buena/desktop-app
 
-## ⭐ Créditos
-Generado automáticamente por la herramienta de generación de README generar readmi de mi repositorio.
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+python -m catalogos_app
+```
+
+Para compilar el paquete Windows en Windows:
+
+```powershell
+python -m pip install -e ".[dev,build]"
+.\scripts\build_windows.ps1
+```
+
+PyInstaller genera cada aplicación en su sistema de destino: macOS se compila en macOS y Windows se compila en Windows.
+
+---
+
+## Datos locales y privacidad
+
+El procesamiento de planillas, fotografías y generación de catálogos se realiza en el equipo del usuario. La aplicación no sube esos archivos a un servidor ni necesita conexión a internet para el uso normal, una vez instalada.
+
+La configuración, el historial y la carpeta local de fotos se guardan en:
+
+- **macOS:** `~/Library/Application Support/DeLaBuenaCatalogos/`
+- **Windows:** `%APPDATA%\DeLaBuenaCatalogos\`
+- **Linux al ejecutar desde el código:** `$XDG_CONFIG_HOME/DeLaBuenaCatalogos/` o `~/.config/DeLaBuenaCatalogos/`
+
+La configuración está en `settings.json`, el historial en `history.sqlite3` y la carpeta local de fotos es `Fotos/`. La salida queda en la carpeta de documentos configurada por la aplicación.
+
+El CSV del perfil Interno puede contener costos, márgenes y columnas completas de la planilla original: tratá ese archivo como información comercial confidencial.
+
+---
+
+## Calidad, pruebas y estado
+
+La suite automatizada cubre importación, normalización de encabezados, lectura regional de importes, fórmulas aritméticas seguras, exclusiones, perfiles comerciales, CSV, imágenes, sellos, descripciones extensas, paginación, índice, enlaces/marcadores y ejecución empaquetada.
+
+Los workflows de GitHub Actions prueban el código en Ubuntu, Windows y macOS, y compilan paquetes específicos para:
+
+- macOS Apple Silicon (ARM64).
+- macOS Intel (x86_64).
+- Windows x64.
+
+La compilación valida la arquitectura de cada app Mac y los metadatos de versión; Windows comprueba la carpeta de dependencias, la versión del EXE y el arranque de prueba `--self-test`. Estas verificaciones automáticas no sustituyen una prueba de uso real en cada equipo.
+
+### Validaciones manuales pendientes del piloto 0.3.6
+
+- **MacBook Apple Silicon:** regresión con la planilla y carpeta de fotos reales, revisando índice, número de páginas, fotografías, descripciones y peso final.
+- **Windows 10/11:** primera prueba manual con una copia local de la planilla y carpeta `Fotos`.
+- Comparación comercial de los catálogos contra el generador original antes de aprobar su distribución.
+
+El desarrollo de escritorio se mantiene en la rama `feature/desktop-app-macos-windows`. La PR correspondiente sigue en borrador; `main` y el generador original se mantienen sin modificar hasta completar las validaciones y recibir aprobación.
+
+---
+
+## Estructura del repositorio
+
+```text
+.
+├── generador_catalogo.py          # Generador histórico por línea de comandos
+├── desktop-app/
+│   ├── catalogos_app/             # Interfaz, importación, validación y PDF
+│   ├── assets/                    # Recursos empaquetados de la aplicación
+│   ├── packaging/                 # Metadatos e instrucciones de distribución
+│   ├── scripts/                   # Ejecución y compilación por plataforma
+│   ├── tests/                     # Pruebas automatizadas
+│   ├── run_app.py
+│   └── pyproject.toml
+├── .github/workflows/             # Pruebas y compilación multiplataforma
+├── DESKTOP_APP.md                 # Guía técnica de la aplicación
+├── DESCARGAS.md                   # Descargas compiladas de la versión piloto
+├── MACBOOK_TESTING.md             # Prueba de regresión en MacBook
+└── WINDOWS_TESTING.md             # Primera prueba manual en Windows
+```
+
+## Documentación del proyecto
+
+- [Descargas 0.3.6](DESCARGAS.md)
+- [Guía técnica de la aplicación de escritorio](DESKTOP_APP.md)
+- [Prueba de regresión en MacBook](MACBOOK_TESTING.md)
+- [Prueba manual en Windows](WINDOWS_TESTING.md)
+- [Checklist de validación del piloto](desktop-app/CHECKLIST_PILOTO.md)
+- [Historial de cambios](desktop-app/CHANGELOG.md)
