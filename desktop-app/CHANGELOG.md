@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.3.10 · Separación visual entre productos
+
+- Se aumenta a 0,4 cm el espacio posterior a cada bloque de descripción para distinguir mejor las opciones de una misma categoría sin crear huecos excesivos.
+- La tarjeta y su descripción conservan su agrupación; la separación se aplica después del bloque descriptivo.
+- Se agrega una prueba de regresión que mide la distancia entre la descripción de un producto y la ficha siguiente en PDF vertical y horizontal.
+
 ## 0.3.9 · Paginación compacta por categoría
 
 - Se elimina el salto de página obligatorio entre categorías que usan una banda de color compacta; estas pueden comenzar en el espacio disponible de la página anterior.

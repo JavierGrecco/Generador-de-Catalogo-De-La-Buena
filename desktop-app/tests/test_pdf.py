@@ -571,3 +571,50 @@ def test_short_categories_share_available_page_in_both_orientations(tmp_path: Pa
         page_text = reader.pages[2].extract_text() or ""
         assert "Bebidas" in page_text and "Infusiones" in page_text
 
+def test_product_options_have_balanced_spacing_after_description(tmp_path: Path):
+    from pypdf import PdfReader
+
+    source = tmp_path / "same_category_options.csv"
+    source.write_text(
+        "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO;DESCRIPCION\n"
+        "JUGOS;Manzana Frutal;Pura Frutta;2500;Primera descripción de referencia para medir el espacio.\n"
+        "JUGOS;Blend Verde;Pura Frutta;2700;Segunda descripción de referencia para medir el espacio.\n",
+        encoding="utf-8",
+    )
+    result = import_products(source)
+    assert result.can_generate
+
+    for orientation in ("vertical", "horizontal"):
+        output = generate_pdf(
+            result, DEFAULT_SETTINGS, tmp_path / f"spacing_{orientation}.pdf",
+            orientation=orientation, profile="interno",
+        )
+        reader = PdfReader(output)
+        positions: dict[str, tuple[int, float]] = {}
+
+        def collect_positions(page_number: int):
+            def visitor(text, canvas_matrix, text_matrix, _font_dict, _font_size):
+                if not text.strip():
+                    return
+                page_y = canvas_matrix[5] + text_matrix[5]
+                if "Primera descripción de referencia" in text:
+                    positions["description"] = (page_number, page_y)
+                if "Blend Verde" in text:
+                    positions["next_product"] = (page_number, page_y)
+            return visitor
+
+        for page_number, page in enumerate(reader.pages):
+            page.extract_text(visitor_text=collect_positions(page_number))
+
+        assert "description" in positions and "next_product" in positions, orientation
+        description_page, description_y = positions["description"]
+        product_page, product_y = positions["next_product"]
+        assert description_page == product_page, (
+            f"El caso compacto debería entrar en una sola página de contenido ({orientation})."
+        )
+        gap = description_y - product_y
+        assert gap >= 26, (
+            f"Separación insuficiente entre descripción y siguiente opción: "
+            f"{gap:.1f} pt en orientación {orientation}; se esperaban al menos 26 pt."
+        )
+

@@ -780,9 +780,11 @@ def generate_pdf(result: ImportResult, settings: dict[str, Any], output: Path, *
                 product_details = blocks
 
             if product_details:
-                story.append(KeepTogether([*product_details, Spacer(1, 0.16 * cm)]))
+                # Separación moderada entre opciones de una misma categoría:
+                # conserva una pausa visual sin desperdiciar una franja excesiva.
+                story.append(KeepTogether([*product_details, Spacer(1, 0.4 * cm)]))
             else:
-                story.append(Spacer(1, 0.16 * cm))
+                story.append(Spacer(1, 0.4 * cm))
 
     doc.multiBuild(
         story,
