@@ -577,8 +577,10 @@ def test_product_options_have_balanced_spacing_after_description(tmp_path: Path)
     source = tmp_path / "same_category_options.csv"
     source.write_text(
         "CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO;DESCRIPCION\n"
-        "JUGOS;Manzana Frutal;Pura Frutta;2500;Primera descripción de referencia para medir el espacio.\n"
-        "JUGOS;Blend Verde;Pura Frutta;2700;Segunda descripción de referencia para medir el espacio.\n",
+        "JUGOS;Manzana Frutal;Pura Frutta;2500;"
+        "Primera descripción de referencia para medir el espacio.\n"
+        "JUGOS;Blend Verde;Pura Frutta;2700;"
+        "Segunda descripción de referencia para medir el espacio.\n",
         encoding="utf-8",
     )
     result = import_products(source)
