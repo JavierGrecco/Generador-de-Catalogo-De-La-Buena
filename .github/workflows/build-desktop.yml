@@ -153,3 +153,34 @@ jobs:
           path: ${{ matrix.artifact_path }}
           if-no-files-found: error
           retention-days: 90
+
+  cleanup-retired-artifacts:
+    name: Remove retired desktop artifacts
+    runs-on: ubuntu-latest
+    needs: build
+    if: ${{ needs.build.result == 'success' }}
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Delete obsolete 0.3.5 and 0.3.6 packages
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const artifactIds = [15665488060,15667213415,15667177679,15669902195,15669676288,15669037293,15670228753,15670223492,15669168840,15671042443,15670158107,15671965937,15670938514,15670853367,15671796634,15671256250,15670528988];
+            for (const artifactId of artifactIds) {
+              try {
+                await github.rest.actions.deleteArtifact({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  artifact_id: artifactId
+                });
+                core.info(`Deleted retired artifact ${artifactId}`);
+              } catch (error) {
+                if (error.status === 404) {
+                  core.info(`Artifact ${artifactId} was already deleted or expired`);
+                  continue;
+                }
+                throw error;
+              }
+            }

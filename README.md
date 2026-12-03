@@ -13,13 +13,13 @@ La aplicación de escritorio recupera el flujo y la presentación del generador 
 
 ## Descargas de la aplicación 0.3.7
 
-<badge color="success">Build #71 verificado</badge>
+<badge color="success">Build #72 verificado</badge>
 
-- **[Descargar Mac — Apple Silicon (ARM64)](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47006169768/artifacts/15671946850)**
-- **[Descargar Mac — Intel (x86_64)](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47006169768/artifacts/15672053912)**
-- **[Descargar Windows — 64 bits (x64)](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47006169768/artifacts/15673285380)**
+- **[Descargar Mac — Apple Silicon (ARM64)](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47006939202/artifacts/15672461899)**
+- **[Descargar Mac — Intel (x86_64)](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47006939202/artifacts/15671388373)**
+- **[Descargar Windows — 64 bits (x64)](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47006939202/artifacts/15673625602)**
 
-Los tres paquetes pertenecen al mismo build #71 y se conservan hasta el **3 de marzo de 2027**. La versión 0.3.6 fue retirada: no uses sus aplicaciones Mac, cuya firma era inválida.
+Los tres paquetes pertenecen a la misma compilación #72 y se conservan hasta el **3 de marzo de 2027**. La versión 0.3.6 fue retirada: no uses sus aplicaciones Mac, cuya firma era inválida.
 
 La firma ad-hoc de los nuevos paquetes Mac ya está verificada, aunque todavía no cuentan con Developer ID ni notarización. Puede aparecer una advertencia de desarrollador no verificado; las instrucciones de apertura están en [Descargas 0.3.7](DESCARGAS.md).
 

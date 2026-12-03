@@ -43,7 +43,7 @@ Dependencias de runtime: `openpyxl`, `Pillow` y `reportlab`. Para desarrollo: `p
 
 ## Probar la aplicación en una MacBook
 
-Para probar la aplicación sin instalar Python ni usar Terminal, descargá el artefacto **DeLaBuenaCatalogos-macOS-ARM64** o **DeLaBuenaCatalogos-macOS-Intel** desde los enlaces directos de [Descargas 0.3.7](../DESCARGAS.md), según la arquitectura de tu Mac. La rama de prueba construye ambos paquetes en cada actualización. Luego seguí el [paso a paso para abrir la aplicación y generar un catálogo local](../MACBOOK_TESTING.md).
+Para probar la aplicación sin instalar Python ni usar Terminal, descargá el artefacto **DeLaBuenaCatalogos-macOS-ARM64** o **DeLaBuenaCatalogos-macOS-Intel** desde los enlaces directos de [Descargas 0.3.7](../DESCARGAS.md), según la arquitectura de tu Mac. La rama de prueba construye ambos paquetes en las compilaciones de distribución. Luego seguí el [paso a paso para abrir la aplicación y generar un catálogo local](../MACBOOK_TESTING.md).
 
 ## Ejecutar desde el código fuente en macOS
 
