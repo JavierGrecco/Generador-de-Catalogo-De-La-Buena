@@ -8,6 +8,7 @@
 - Se compacta moderadamente la composición horizontal: tipografías, interlineados, bandas, imágenes y espacios entre bloques.
 - Las fotografías opacas se guardan como JPEG de alta calidad; los recursos con transparencia conservan PNG sin pérdida.
 - Se agregan pruebas de índice, destinos, ausencia de hojas vacías y formatos de imagen en PDF vertical y horizontal.
+- Se establece y verifica la versión 0.3.6 y un identificador estable en `Info.plist` para los paquetes macOS.
 
 ## 0.3.5 · Calidad visual, rendimiento y preparación Windows
 
