@@ -8,7 +8,7 @@
   </p>
 </div>
 
-Los tres paquetes pertenecen a la misma ejecución exitosa **[build #92 en GitHub Actions](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47012332473)**. Cada paquete fue compilado y verificado para su plataforma.
+Los tres paquetes pertenecen a la misma ejecución exitosa **[build #100 en GitHub Actions](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47014344408)**. Cada paquete fue compilado y verificado para su plataforma.
 
 - **Versión:** 0.3.10
 - **Vencimiento de los artefactos:** **3 de marzo de 2027 (UTC)**.
@@ -20,7 +20,7 @@ Los tres paquetes pertenecen a la misma ejecución exitosa **[build #92 en GitHu
 
 Para Mac con procesadores Apple M1, M2, M3, M4 y posteriores.
 
-<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47012332473/artifacts/15676030518"><strong>🍎 DESCARGAR De La Buena Catálogos 0.3.10 · Mac Apple Silicon</strong></a></p>
+<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47014344408/artifacts/15675829594"><strong>🍎 DESCARGAR De La Buena Catálogos 0.3.10 · Mac Apple Silicon</strong></a></p>
 
 Artefacto: `DeLaBuenaCatalogos-macOS-ARM64`.
 
@@ -28,7 +28,7 @@ Artefacto: `DeLaBuenaCatalogos-macOS-ARM64`.
 
 Para Mac con procesador Intel.
 
-<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47012332473/artifacts/15675965896"><strong>🍎 DESCARGAR De La Buena Catálogos 0.3.10 · Mac Intel</strong></a></p>
+<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47014344408/artifacts/15674169258"><strong>🍎 DESCARGAR De La Buena Catálogos 0.3.10 · Mac Intel</strong></a></p>
 
 Artefacto: `DeLaBuenaCatalogos-macOS-Intel`.
 
@@ -36,7 +36,7 @@ Artefacto: `DeLaBuenaCatalogos-macOS-Intel`.
 
 Para Windows 10/11 de 64 bits.
 
-<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47012332473/artifacts/15676095423"><strong>🖥️ DESCARGAR De La Buena Catálogos 0.3.10 · Windows x64</strong></a></p>
+<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47014344408/artifacts/15675004609"><strong>🖥️ DESCARGAR De La Buena Catálogos 0.3.10 · Windows x64</strong></a></p>
 
 Artefacto: `DeLaBuenaCatalogos-Windows-x64`.
 
@@ -68,13 +68,13 @@ Para comprobar la arquitectura, ejecutá `uname -m` en Terminal: `arm64` es Appl
 
 ---
 
-## ✅ Qué se verificó en el build #92
+## ✅ Qué se verificó en el build #100
 
 - **🍎 Mac ARM64 e Intel:** arquitectura correcta, versión 0.3.10, firma ad-hoc válida, verificación estricta de la app después de extraer el ZIP final y `--self-test` exitoso.
 - **🖥️ Windows x64:** ejecutable PE32+ x86-64, carpeta `_internal` presente, FileVersion y ProductVersion 0.3.10, y `--self-test` exitoso desde la carpeta empaquetada.
 - En los tres runners pasaron la compilación, Ruff y la suite de pruebas de la aplicación.
 - La suite de integración de la PR pasó en Ubuntu Python 3.11/3.12, Windows Python 3.11 y macOS Python 3.11.
-- El job de mantenimiento del build #92 terminó correctamente y retiró los artefactos históricos 0.3.5 y 0.3.6.
+- El job de mantenimiento del build #100 terminó correctamente y retiró los artefactos históricos 0.3.5 y 0.3.6.
 
 Estas comprobaciones automáticas no sustituyen la prueba visual y funcional con la planilla y las fotografías reales del negocio.
 
