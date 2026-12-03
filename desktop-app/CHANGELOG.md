@@ -1,5 +1,11 @@
 # Cambios
 
+## 0.3.8 · Separación visual de las descripciones
+
+- Se aumenta el espacio vertical antes del rótulo «Descripción:» y entre el rótulo y el bloque de texto, tanto en PDF vertical como horizontal.
+- Se endurece la prueba geométrica: exige al menos 20 puntos entre el rótulo y la primera línea de descripción; antes aceptaba 14 puntos y no detectaba el solapamiento visible.
+- Se conserva el flujo de descripciones extensas entre páginas.
+
 ## 0.3.7 · Integridad de paquetes y firma macOS
 
 - Se corrige el orden de empaquetado macOS: los metadatos de versión se establecen antes de volver a firmar el bundle completo.
