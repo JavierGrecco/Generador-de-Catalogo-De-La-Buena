@@ -1,12 +1,16 @@
 # Descargas · De La Buena Catálogos 0.3.6
 
-Esta página contiene enlaces directos a los tres paquetes de escritorio de la versión piloto **0.3.6**. Los tres pertenecen a la misma compilación exitosa de GitHub Actions (**build #58**, commit de aplicación `d0edc5770f3c931404ff550805f96a2ece27762d`).
+Esta página reúne los **tres paquetes directos** de la aplicación de escritorio De La Buena Catálogos 0.3.6. Los tres fueron compilados y verificados correctamente en una misma ejecución de GitHub Actions:
+
+- **Build #68:** [ver compilación completa](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47004115052)
+- **Commit de código compilado:** `73d7c985ecd8de89651c519b3a0aedcf9af3ccd3`
+- **Fecha de vencimiento de estos artefactos:** **3 de marzo de 2027**.
 
 ## Mac Apple Silicon (ARM64)
 
 Compatible con Mac con procesadores Apple M1, M2, M3, M4 y posteriores.
 
-[**Descargar De La Buena Catálogos 0.3.6 para Mac ARM64**](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47002527795/artifacts/15670223492)
+[**DESCARGAR De La Buena Catálogos 0.3.6 — Mac ARM64**](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47004115052/artifacts/15670853367)
 
 Artefacto: `DeLaBuenaCatalogos-macOS-ARM64`.
 
@@ -14,15 +18,15 @@ Artefacto: `DeLaBuenaCatalogos-macOS-ARM64`.
 
 Compatible únicamente con Mac que tengan procesador Intel.
 
-[**Descargar De La Buena Catálogos 0.3.6 para Mac Intel**](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47002527795/artifacts/15669168840)
+[**DESCARGAR De La Buena Catálogos 0.3.6 — Mac Intel**](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47004115052/artifacts/15671965937)
 
 Artefacto: `DeLaBuenaCatalogos-macOS-Intel`.
 
-## Windows 10/11 — 64 bits (x64)
+## Windows x64
 
-Compatible con Windows de 64 bits.
+Compatible con Windows 10/11 de 64 bits.
 
-[**Descargar De La Buena Catálogos 0.3.6 para Windows x64**](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47002527795/artifacts/15670228753)
+[**DESCARGAR De La Buena Catálogos 0.3.6 — Windows x64**](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47004115052/artifacts/15670938514)
 
 Artefacto: `DeLaBuenaCatalogos-Windows-x64`.
 
@@ -40,7 +44,7 @@ GitHub Actions descarga cada artefacto como un ZIP contenedor. Dentro de ese ZIP
 
 Para comprobar tu arquitectura, abrí Terminal y ejecutá `uname -m`: `arm64` corresponde a Apple Silicon y `x86_64` a Intel.
 
-### Windows x64
+### Windows 10/11 x64
 
 1. Descargá el artefacto `DeLaBuenaCatalogos-Windows-x64`.
 2. Extraé el ZIP descargado de GitHub Actions.
@@ -62,7 +66,7 @@ Los paquetes incluyen Python, Tcl/Tk y las dependencias necesarias; no hace falt
 
 ## Retención de descargas
 
-Este conjunto inicial de artefactos 0.3.6 se conserva durante **14 días** desde su publicación. Ya actualicé el workflow del proyecto para que las próximas compilaciones se conserven durante **90 días**.
+Estos tres artefactos se conservan durante **90 días**, hasta el **3 de marzo de 2027**. El workflow del proyecto está configurado para mantener los nuevos paquetes de compilación durante 90 días.
 
 Los ZIP no se agregan al historial Git del código fuente para evitar que cada clon del proyecto tenga que descargar decenas de megabytes de binarios. Quedan adjuntos al proyecto como artefactos de GitHub Actions. La publicación de GitHub Releases permanentes se realizará después de la validación manual del piloto y la aprobación de distribución.
 

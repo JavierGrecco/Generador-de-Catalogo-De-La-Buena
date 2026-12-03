@@ -15,9 +15,11 @@ La aplicación de escritorio recupera el flujo y la presentación del generador 
 
 Los tres paquetes 0.3.6 tienen enlaces directos desde la página [**Descargas 0.3.6**](DESCARGAS.md):
 
-- **[Descargar Mac — Apple Silicon (ARM64)](DESCARGAS.md#mac-apple-silicon-arm64)**: M1, M2, M3, M4 y posteriores.
-- **[Descargar Mac — Intel (x86_64)](DESCARGAS.md#mac-intel-x86_64)**: únicamente equipos Mac con procesador Intel.
-- **[Descargar Windows — 64 bits (x64)](DESCARGAS.md#windows-1011--64-bits-x64)**: Windows 10/11.
+- **[Descargar Mac — Apple Silicon (ARM64)](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47004115052/artifacts/15670853367)**: M1, M2, M3, M4 y posteriores.
+- **[Descargar Mac — Intel (x86_64)](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47004115052/artifacts/15671965937)**: únicamente equipos Mac con procesador Intel.
+- **[Descargar Windows — 64 bits (x64)](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47004115052/artifacts/15670938514)**: Windows 10/11.
+
+[Ver instrucciones de descarga, extracción e instalación](DESCARGAS.md).
 
 **Estado del piloto:** la aplicación abrió y generó catálogos en la primera prueba 0.3.4 en una MacBook Apple Silicon. La revisión 0.3.6 incluye cambios de paginación, índice y optimización; queda pendiente confirmar esa regresión con los archivos reales del negocio. También está pendiente la primera prueba manual en un equipo Windows real. La compilación y el smoke test automatizados no reemplazan esas pruebas manuales.
 
