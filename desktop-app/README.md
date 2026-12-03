@@ -43,7 +43,7 @@ Dependencias de runtime: `openpyxl`, `Pillow` y `reportlab`. Para desarrollo: `p
 
 ## Probar la aplicación en una MacBook
 
-Para probar la aplicación sin instalar Python ni usar Terminal, descargá el artefacto **DeLaBuenaCatalogos-macOS-ARM64** o **DeLaBuenaCatalogos-macOS-Intel** desde [GitHub Actions](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/workflows/build-desktop.yml), según la arquitectura de tu Mac. La rama de prueba construye ambos paquetes en cada actualización. Luego seguí el [paso a paso para abrir la aplicación y generar un catálogo local](../MACBOOK_TESTING.md).
+Para probar la aplicación sin instalar Python ni usar Terminal, descargá el artefacto **DeLaBuenaCatalogos-macOS-ARM64** o **DeLaBuenaCatalogos-macOS-Intel** desde los enlaces directos de [Descargas 0.3.7](../DESCARGAS.md), según la arquitectura de tu Mac. La rama de prueba construye ambos paquetes en cada actualización. Luego seguí el [paso a paso para abrir la aplicación y generar un catálogo local](../MACBOOK_TESTING.md).
 
 ## Ejecutar desde el código fuente en macOS
 
@@ -66,7 +66,7 @@ python -m catalogos_app
 
 ## Probar el paquete Windows
 
-Descargá el artefacto `DeLaBuenaCatalogos-Windows-x64` desde [GitHub Actions](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/workflows/build-desktop.yml). Extraé el artefacto y luego el ZIP de la aplicación que contiene. Conservá completa la carpeta `DeLaBuenaCatalogos`, incluida `_internal`, y abrí `DeLaBuenaCatalogos.exe`. La [guía de prueba en Windows](../WINDOWS_TESTING.md) explica la comprobación con una copia de la planilla y sus fotografías.
+Descargá el artefacto `DeLaBuenaCatalogos-Windows-x64` desde los enlaces directos de [Descargas 0.3.7](../DESCARGAS.md). Extraé el artefacto y luego el ZIP de la aplicación que contiene. Conservá completa la carpeta `DeLaBuenaCatalogos`, incluida `_internal`, y abrí `DeLaBuenaCatalogos.exe`. La [guía de prueba en Windows](../WINDOWS_TESTING.md) explica la comprobación con una copia de la planilla y sus fotografías.
 
 ## Ejecutar en Windows
 

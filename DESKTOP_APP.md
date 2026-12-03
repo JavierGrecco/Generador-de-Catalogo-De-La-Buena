@@ -40,7 +40,7 @@ python -m pip install -e '.[dev,build]'
 ./scripts/build_mac.sh
 ~~~
 
-El paquete se genera en desktop-app/dist/DeLaBuenaCatalogos.app. La compilación debe hacerse en macOS. Para distribuirla fuera de un entorno de prueba todavía se requiere firma y notarización de Apple.
+El paquete se genera en desktop-app/dist/DeLaBuenaCatalogos.app. La compilación debe hacerse en macOS. La app piloto ahora tiene firma ad-hoc verificada, pero la distribución normal fuera del entorno de prueba todavía requiere certificado Developer ID y notarización de Apple.
 
 ## Ejecutar en Windows
 

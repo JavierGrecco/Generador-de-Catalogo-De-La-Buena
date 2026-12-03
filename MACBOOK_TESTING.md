@@ -26,7 +26,7 @@ uname -m
 
 La aplicación empaquetada incluye su propio Python y dependencias; para usarla no necesitás instalar Python ni abrir Terminal.
 
-**Firma del paquete 0.3.7:** la app tiene una firma ad-hoc verificada para impedir el estado de firma dañada, pero todavía no cuenta con certificado Developer ID ni notarización. macOS puede mostrar una advertencia de desarrollador no verificado. Cuando aparezca, hacé Control-clic sobre la aplicación, elegí **Abrir** y confirmá **Abrir** en el diálogo. No desactives Gatekeeper ni cambies la configuración global de seguridad.
+**Firma del paquete 0.3.7:** la app tiene una firma ad-hoc verificada para corregir el estado de firma dañada de 0.3.6, pero todavía no cuenta con certificado Developer ID ni notarización. macOS puede mostrar una advertencia de desarrollador no verificado. Después de intentar abrirla, revisá **Configuración del Sistema → Privacidad y seguridad** y, si aparece **Abrir igualmente**, usá esa autorización puntual. No desactives Gatekeeper ni cambies globalmente la seguridad. Consultá la [guía oficial de Apple](https://support.apple.com/en-us/102445).
 
 ## 3. Preparar los archivos del negocio en la MacBook
 
