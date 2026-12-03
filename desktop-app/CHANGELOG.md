@@ -1,5 +1,14 @@
 # Cambios
 
+## 0.3.6 · Maquetación, índice y optimización de PDF
+
+- Se evitan saltos de página redundantes al terminar una categoría y después del índice, eliminando hojas vacías.
+- El índice mantiene los títulos de categoría en el mismo formato que las portadas; sus páginas se recalculan y se comprueban contra el destino real de cada marcador.
+- Las fichas, el rótulo «Descripción:» y el comienzo del texto se mantienen juntos cuando hay espacio, sin impedir que las descripciones extensas continúen en páginas posteriores.
+- Se compacta moderadamente la composición horizontal: tipografías, interlineados, bandas, imágenes y espacios entre bloques.
+- Las fotografías opacas se guardan como JPEG de alta calidad; los recursos con transparencia conservan PNG sin pérdida.
+- Se agregan pruebas de índice, destinos, ausencia de hojas vacías y formatos de imagen en PDF vertical y horizontal.
+
 ## 0.3.5 · Calidad visual, rendimiento y preparación Windows
 
 - Las fotos grandes se remuestrean a un máximo de 300 DPI según su tamaño impreso; las fotos pequeñas no se amplían.
