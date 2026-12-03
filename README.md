@@ -13,11 +13,11 @@ La aplicación de escritorio recupera el flujo y la presentación del generador 
 
 ## Descargas de la aplicación 0.3.6
 
-Los tres paquetes se compilan y verifican en GitHub Actions. La página [**Descargas 0.3.6**](DESCARGAS.md) explica cuál corresponde a cada equipo y cómo extraer el paquete.
+Los tres paquetes 0.3.6 tienen enlaces directos desde la página [**Descargas 0.3.6**](DESCARGAS.md):
 
-- **Mac — Apple Silicon (ARM64)**: M1, M2, M3, M4 y posteriores.
-- **Mac — Intel (x86_64)**: únicamente equipos Mac con procesador Intel.
-- **Windows — 64 bits (x64)**: Windows 10/11.
+- **[Descargar Mac — Apple Silicon (ARM64)](DESCARGAS.md#mac-apple-silicon-arm64)**: M1, M2, M3, M4 y posteriores.
+- **[Descargar Mac — Intel (x86_64)](DESCARGAS.md#mac-intel-x86_64)**: únicamente equipos Mac con procesador Intel.
+- **[Descargar Windows — 64 bits (x64)](DESCARGAS.md#windows-1011--64-bits-x64)**: Windows 10/11.
 
 **Estado del piloto:** la aplicación abrió y generó catálogos en la primera prueba 0.3.4 en una MacBook Apple Silicon. La revisión 0.3.6 incluye cambios de paginación, índice y optimización; queda pendiente confirmar esa regresión con los archivos reales del negocio. También está pendiente la primera prueba manual en un equipo Windows real. La compilación y el smoke test automatizados no reemplazan esas pruebas manuales.
 
@@ -172,13 +172,13 @@ JUGO CLASICOS: Sabores clásicos, pureza patagónica.
 YERBA MATE: Una selección de yerbas de Misiones.
 ```
 
-La aplicación busca este archivo junto a la planilla y en las ubicaciones locales configuradas.
+La aplicación busca este archivo junto a la planilla y en las ubicaciones locales configuradas. Hay un [CSV de ejemplo](desktop-app/examples/lista_demo.csv) y un [archivo de descripciones de ejemplo](desktop-app/examples/descripciones_categorias.txt) en el repositorio para probar el formato sin usar datos comerciales.
 
 ---
 
 ## Generador original por línea de comandos
 
-El archivo `generador_catalogo.py` permanece en la raíz como herramienta histórica, separada de la interfaz de escritorio. Se puede seguir utilizando sin abrir la aplicación Tkinter.
+El archivo `generador_catalogo.py` permanece en la raíz como herramienta histórica, separada de la interfaz de escritorio. Se puede seguir utilizando sin abrir la aplicación Tkinter. Para este generador original, la planilla debe incluir `PRODUCTOS`, `CATEGORIA`, `MARCAS` y `PRECIO VTA SUGERIDO`; la app nueva es más flexible y permite dejar la marca vacía.
 
 Requiere Python y las dependencias `pandas`, `openpyxl`, `Pillow` y `reportlab`:
 
@@ -193,7 +193,7 @@ También se puede indicar una planilla concreta:
 python generador_catalogo.py "Lista de precios.xlsx"
 ```
 
-El generador original produce los archivos históricos `catalogo_vertical.pdf`, `catalogo_horizontal.pdf` y `catalogo_completo.csv` en su carpeta de trabajo. Los recursos gráficos se organizan en `Fotos/`. La aplicación nueva se desarrolla en `desktop-app/`; no reemplaza ni sobrescribe ese archivo.
+El generador original busca automáticamente un `.xlsx` o `.csv` en la carpeta donde está el script (prioriza nombres que incluyan «lista» o «precios»), o recibe una ruta como argumento. Produce `catalogo_vertical.pdf`, `catalogo_horizontal.pdf` y `catalogo_completo.csv` en esa carpeta. Los recursos gráficos se organizan en `Fotos/`. La aplicación nueva se desarrolla en `desktop-app/`; no reemplaza ni sobrescribe ese archivo.
 
 ---
 
@@ -290,12 +290,16 @@ El desarrollo de escritorio se mantiene en la rama `feature/desktop-app-macos-wi
 ```text
 .
 ├── generador_catalogo.py          # Generador histórico por línea de comandos
+├── releases/source-v0.3.x/        # Respaldos versionados de código fuente
+├── scripts/                       # Restauración y migración de esos respaldos
+├── tests/                         # Pruebas del proceso de restauración
 ├── desktop-app/
 │   ├── catalogos_app/             # Interfaz, importación, validación y PDF
 │   ├── assets/                    # Recursos empaquetados de la aplicación
 │   ├── packaging/                 # Metadatos e instrucciones de distribución
 │   ├── scripts/                   # Ejecución y compilación por plataforma
 │   ├── tests/                     # Pruebas automatizadas
+│   ├── examples/                  # CSV y descripciones de demostración
 │   ├── run_app.py
 │   └── pyproject.toml
 ├── .github/workflows/             # Pruebas y compilación multiplataforma
@@ -312,4 +316,5 @@ El desarrollo de escritorio se mantiene en la rama `feature/desktop-app-macos-wi
 - [Prueba de regresión en MacBook](MACBOOK_TESTING.md)
 - [Prueba manual en Windows](WINDOWS_TESTING.md)
 - [Checklist de validación del piloto](desktop-app/CHECKLIST_PILOTO.md)
+- [Migración y paridad con el generador original](desktop-app/MIGRACION_DESDE_REPOSITORIO.md)
 - [Historial de cambios](desktop-app/CHANGELOG.md)
