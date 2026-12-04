@@ -9,7 +9,6 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
-
 from . import __version__
 from .config import load_settings, save_settings, settings_path, user_data_dir
 from .images import resolve_images_folder
