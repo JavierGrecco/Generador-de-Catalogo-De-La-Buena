@@ -16,7 +16,6 @@ from .pdf_generator import generate_pdf
 from .platform_utils import enable_windows_dpi_awareness
 from .service import generate_catalogs, load_and_validate, recent_generations, validate_profile
 
-
 BRAND = {
     "forest": "#1E4A2E",
     "forest_deep": "#123723",
