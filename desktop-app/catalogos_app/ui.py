@@ -9,7 +9,6 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
-from PIL import Image, ImageTk
 
 from . import __version__
 from .config import load_settings, save_settings, settings_path, user_data_dir
@@ -72,6 +71,8 @@ class CatalogApp(tk.Tk):
         self.after(150, self._drain_events)
 
     def _build_ui(self) -> None:
+        from PIL import Image, ImageTk
+
         self.configure(bg=BRAND["paper"])
         style = ttk.Style(self)
         try:
