@@ -5,14 +5,27 @@ if (Test-Path ".venv\Scripts\Activate.ps1") {
     . .\.venv\Scripts\Activate.ps1
 }
 
-python -c "from PIL import Image; Image.open('assets/brand/delabuena-logo.jpg').save('assets/brand/delabuena.ico', format='ICO', sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])"
+$IconTempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("delabuena-icon-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $IconTempDir -Force | Out-Null
+$IconPath = Join-Path $IconTempDir "delabuena.ico"
 
-python -m PyInstaller --noconfirm --clean --windowed `
-    --icon "assets\brand\delabuena.ico" `
-    --name "DeLaBuenaCatalogos" `
-    --version-file "packaging\windows_version_info.txt" `
-    --add-data "assets;assets" `
-    run_app.py
+try {
+    python -c "import sys; from PIL import Image; Image.open('assets/brand/delabuena-logo.jpg').save(sys.argv[1], format='ICO', sizes=[(16,16),(24,24),(32,32),(48,48),(64,64),(128,128),(256,256)])" $IconPath
+    if ($LASTEXITCODE -ne 0) { throw "No se pudo generar el icono de Windows." }
+
+    python -m PyInstaller --noconfirm --clean --windowed `
+        --icon $IconPath `
+        --name "DeLaBuenaCatalogos" `
+        --version-file "packaging\windows_version_info.txt" `
+        --add-data "assets;assets" `
+        run_app.py
+    if ($LASTEXITCODE -ne 0) { throw "PyInstaller no pudo generar la aplicación Windows." }
+}
+finally {
+    if (Test-Path $IconTempDir) {
+        Remove-Item $IconTempDir -Recurse -Force
+    }
+}
 
 $OutputDir = "dist\DeLaBuenaCatalogos"
 $Readme = "packaging\LEEME-Windows.txt"
