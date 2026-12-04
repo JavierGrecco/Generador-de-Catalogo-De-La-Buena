@@ -9,6 +9,8 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
+from PIL import Image, ImageTk
+
 from . import __version__
 from .config import load_settings, save_settings, settings_path, user_data_dir
 from .images import resolve_images_folder
@@ -17,12 +19,35 @@ from .platform_utils import enable_windows_dpi_awareness
 from .service import generate_catalogs, load_and_validate, recent_generations, validate_profile
 
 
+BRAND = {
+    "forest": "#1E4A2E",
+    "forest_deep": "#123723",
+    "leaf": "#6F8D55",
+    "honey": "#FBB945",
+    "terracotta": "#DF5F14",
+    "paper": "#F8F4E8",
+    "surface": "#FFFEFA",
+    "ink": "#29352D",
+    "muted": "#68746A",
+    "border": "#E5DECF",
+    "soft_green": "#E7EEE3",
+}
+
+
+def _brand_asset_path(filename: str) -> Path:
+    """Resolve assets from the source tree or the PyInstaller application bundle."""
+    bundle_root = getattr(sys, "_MEIPASS", None)
+    if bundle_root:
+        return Path(bundle_root) / "assets" / "brand" / filename
+    return Path(__file__).resolve().parents[1] / "assets" / "brand" / filename
+
+
 class CatalogApp(tk.Tk):
     def __init__(self) -> None:
         super().__init__()
-        self.title(f"De La Buena · Generador de Catálogos {__version__}")
-        self.geometry("820x650")
-        self.minsize(720, 560)
+        self.title(f"De La Buena · Catálogos {__version__}")
+        self.geometry("980x790")
+        self.minsize(820, 700)
         self.settings = load_settings()
         self.source_path: Path | None = None
         configured_images = self.settings.get("paths", {}).get("images", "")
@@ -47,98 +72,419 @@ class CatalogApp(tk.Tk):
         self.after(150, self._drain_events)
 
     def _build_ui(self) -> None:
-        self.configure(bg="#f4f6f3")
+        self.configure(bg=BRAND["paper"])
         style = ttk.Style(self)
         try:
             style.theme_use("clam")
         except tk.TclError:
             pass
-        style.configure("Title.TLabel", font=("Helvetica", 21, "bold"), foreground="#1e4a2e")
-        style.configure("Section.TLabelframe.Label", font=("Helvetica", 11, "bold"), foreground="#1e4a2e")
-        style.configure("Primary.TButton", font=("Helvetica", 10, "bold"), padding=8)
 
-        outer = ttk.Frame(self, padding=22)
+        style.configure("App.TFrame", background=BRAND["paper"])
+        style.configure("App.TLabel", background=BRAND["paper"], foreground=BRAND["ink"])
+        style.configure("Card.TFrame", background=BRAND["surface"])
+        style.configure(
+            "Card.TLabelframe",
+            background=BRAND["surface"],
+            bordercolor=BRAND["border"],
+            borderwidth=1,
+            relief="solid",
+            padding=14,
+        )
+        style.configure(
+            "Card.TLabelframe.Label",
+            background=BRAND["surface"],
+            foreground=BRAND["forest"],
+            font=("Helvetica", 10, "bold"),
+        )
+        style.configure(
+            "Card.TLabel",
+            background=BRAND["surface"],
+            foreground=BRAND["ink"],
+            font=("Helvetica", 10),
+        )
+        style.configure(
+            "Muted.TLabel",
+            background=BRAND["surface"],
+            foreground=BRAND["muted"],
+            font=("Helvetica", 9),
+        )
+        style.configure(
+            "Eyebrow.TLabel",
+            background=BRAND["surface"],
+            foreground=BRAND["leaf"],
+            font=("Helvetica", 8, "bold"),
+        )
+        style.configure(
+            "Primary.TButton",
+            font=("Helvetica", 10, "bold"),
+            padding=(16, 10),
+            foreground="#FFFFFF",
+            background=BRAND["forest"],
+            bordercolor=BRAND["forest"],
+            focuscolor=BRAND["honey"],
+        )
+        style.map(
+            "Primary.TButton",
+            background=[("disabled", "#B8C5B5"), ("active", "#2C6440")],
+            foreground=[("disabled", "#F6F5F0"), ("active", "#FFFFFF")],
+        )
+        style.configure(
+            "Gold.TButton",
+            font=("Helvetica", 10, "bold"),
+            padding=(16, 10),
+            foreground=BRAND["forest_deep"],
+            background=BRAND["honey"],
+            bordercolor=BRAND["honey"],
+            focuscolor=BRAND["terracotta"],
+        )
+        style.map(
+            "Gold.TButton",
+            background=[("disabled", "#E6D7AE"), ("active", "#FFD16B")],
+            foreground=[("disabled", "#77766C"), ("active", BRAND["forest_deep"])],
+        )
+        style.configure(
+            "Secondary.TButton",
+            font=("Helvetica", 9, "bold"),
+            padding=(12, 8),
+            foreground=BRAND["forest"],
+            background="#F1F4EC",
+            bordercolor="#D8E1D2",
+        )
+        style.map(
+            "Secondary.TButton",
+            background=[("disabled", "#F1F1ED"), ("active", "#E3EBDD")],
+            foreground=[("disabled", "#929A90"), ("active", BRAND["forest"])],
+        )
+        style.configure(
+            "TCombobox",
+            padding=7,
+            fieldbackground="#FFFFFF",
+            background="#FFFFFF",
+            foreground=BRAND["ink"],
+            arrowcolor=BRAND["forest"],
+        )
+        style.configure(
+            "TCheckbutton",
+            background=BRAND["surface"],
+            foreground=BRAND["ink"],
+            font=("Helvetica", 9),
+        )
+        style.map("TCheckbutton", background=[("active", BRAND["surface"])])
+        style.configure(
+            "Horizontal.TProgressbar",
+            troughcolor="#E8E2D6",
+            background=BRAND["honey"],
+            bordercolor="#E8E2D6",
+            lightcolor=BRAND["honey"],
+            darkcolor=BRAND["honey"],
+        )
+
+        outer = ttk.Frame(self, style="App.TFrame")
         outer.pack(fill="both", expand=True)
-        ttk.Label(outer, text="Generador de catálogos", style="Title.TLabel").pack(anchor="w")
-        business = self.settings["business"]
-        ttk.Label(outer, text=f"{business['name']}  ·  {business.get('tagline', '')}").pack(anchor="w", pady=(2, 18))
 
-        source_box = ttk.LabelFrame(outer, text="1. Lista de productos", padding=14, style="Section.TLabelframe")
-        source_box.pack(fill="x", pady=(0, 12))
-        self.source_label = ttk.Label(source_box, text="Todavía no seleccionaste una planilla.", wraplength=660)
-        self.source_label.pack(anchor="w", pady=(0, 8))
-        self.source_btn = ttk.Button(source_box, text="Seleccionar Excel o CSV…", command=self._choose_source)
+        # Cabecera de marca: el sello original de De La Buena también identifica
+        # la ventana y el Dock/barra de tareas cuando Tk lo permite.
+        header = tk.Frame(outer, bg=BRAND["forest"], height=118)
+        header.pack(fill="x")
+        header.pack_propagate(False)
+        header_inner = tk.Frame(header, bg=BRAND["forest"])
+        header_inner.pack(fill="both", expand=True, padx=26, pady=17)
+
+        self.brand_logo_photo = None
+        logo_path = _brand_asset_path("delabuena-logo.jpg")
+        if logo_path.is_file():
+            try:
+                with Image.open(logo_path) as source:
+                    logo = source.convert("RGB").resize((78, 78), Image.Resampling.LANCZOS)
+                self.brand_logo_photo = ImageTk.PhotoImage(logo)
+                logo_label = tk.Label(
+                    header_inner,
+                    image=self.brand_logo_photo,
+                    bg=BRAND["forest"],
+                    borderwidth=0,
+                    highlightthickness=0,
+                )
+                logo_label.pack(side="left", padx=(0, 17))
+                try:
+                    self.iconphoto(True, self.brand_logo_photo)
+                except tk.TclError:
+                    pass
+            except (OSError, tk.TclError):
+                self.brand_logo_photo = None
+
+        brand_text = tk.Frame(header_inner, bg=BRAND["forest"])
+        brand_text.pack(side="left", fill="y", expand=True)
+        tk.Label(
+            brand_text,
+            text="DE LA BUENA",
+            bg=BRAND["forest"],
+            fg="#FFFEF5",
+            font=("Helvetica", 20, "bold"),
+        ).pack(anchor="w", pady=(7, 0))
+        tk.Label(
+            brand_text,
+            text="Sabores que hacen bien.",
+            bg=BRAND["forest"],
+            fg=BRAND["honey"],
+            font=("Helvetica", 11, "italic"),
+        ).pack(anchor="w", pady=(3, 0))
+        tk.Frame(brand_text, bg=BRAND["terracotta"], height=3, width=64).pack(
+            anchor="w", pady=(9, 0)
+        )
+
+        header_meta = tk.Frame(header_inner, bg=BRAND["forest"])
+        header_meta.pack(side="right", anchor="ne", pady=(8, 0))
+        tk.Label(
+            header_meta,
+            text="TALLER DE CATÁLOGOS",
+            bg="#28583A",
+            fg="#F8E5B8",
+            font=("Helvetica", 8, "bold"),
+            padx=12,
+            pady=7,
+        ).pack(anchor="e")
+        tk.Label(
+            header_meta,
+            text=f"Versión {__version__}",
+            bg=BRAND["forest"],
+            fg="#D9E4D6",
+            font=("Helvetica", 9),
+        ).pack(anchor="e", pady=(7, 0))
+
+        content = ttk.Frame(outer, style="App.TFrame", padding=(24, 18, 24, 14))
+        content.pack(fill="both", expand=True)
+        content.columnconfigure(0, weight=1, uniform="cards")
+        content.columnconfigure(1, weight=1, uniform="cards")
+        content.rowconfigure(3, weight=1)
+
+        intro = ttk.Frame(content, style="App.TFrame")
+        intro.grid(row=0, column=0, columnspan=2, sticky="ew", pady=(0, 13))
+        ttk.Label(
+            intro,
+            text="De tus productos a un catálogo listo para compartir.",
+            style="App.TLabel",
+            font=("Helvetica", 13, "bold"),
+            foreground=BRAND["forest"],
+        ).pack(anchor="w")
+        ttk.Label(
+            intro,
+            text="Prepará la planilla, vinculá las fotos y elegí cómo presentar tu selección.",
+            style="App.TLabel",
+            foreground=BRAND["muted"],
+            font=("Helvetica", 9),
+        ).pack(anchor="w", pady=(3, 0))
+
+        source_box = ttk.LabelFrame(
+            content, text="01  ·  PLANILLA DE PRODUCTOS", style="Card.TLabelframe", padding=14
+        )
+        source_box.grid(row=1, column=0, sticky="nsew", padx=(0, 8), pady=(0, 12))
+        self.source_label = ttk.Label(
+            source_box,
+            text="Todavía no seleccionaste una planilla.",
+            wraplength=360,
+            style="Card.TLabel",
+        )
+        self.source_label.pack(anchor="w", fill="x", pady=(0, 10))
+        self.source_btn = ttk.Button(
+            source_box,
+            text="Elegir Excel o CSV",
+            command=self._choose_source,
+            style="Secondary.TButton",
+        )
         self.source_btn.pack(anchor="w")
 
-        images_box = ttk.LabelFrame(outer, text="2. Imágenes", padding=14, style="Section.TLabelframe")
-        images_box.pack(fill="x", pady=(0, 12))
-        self.images_label = ttk.Label(images_box, text=str(self.images_path), wraplength=660)
-        self.images_label.pack(anchor="w", pady=(0, 8))
-        self.images_btn = ttk.Button(images_box, text="Seleccionar carpeta de imágenes…", command=self._choose_images)
+        images_box = ttk.LabelFrame(
+            content, text="02  ·  FOTOGRAFÍAS", style="Card.TLabelframe", padding=14
+        )
+        images_box.grid(row=1, column=1, sticky="nsew", padx=(8, 0), pady=(0, 12))
+        self.images_label = ttk.Label(
+            images_box,
+            text=str(self.images_path),
+            wraplength=360,
+            style="Muted.TLabel",
+        )
+        self.images_label.pack(anchor="w", fill="x", pady=(0, 10))
+        self.images_btn = ttk.Button(
+            images_box,
+            text="Elegir carpeta de fotos",
+            command=self._choose_images,
+            style="Secondary.TButton",
+        )
         self.images_btn.pack(anchor="w")
 
-        options = ttk.LabelFrame(outer, text="3. Opciones del catálogo", padding=14, style="Section.TLabelframe")
-        options.pack(fill="x", pady=(0, 12))
-        row = ttk.Frame(options)
-        row.pack(fill="x")
-        ttk.Label(row, text="Perfil:").pack(side="left")
+        options = ttk.LabelFrame(
+            content, text="03  ·  CONFIGURACIÓN DEL CATÁLOGO",
+            style="Card.TLabelframe", padding=14
+        )
+        options.grid(row=2, column=0, columnspan=2, sticky="ew", pady=(0, 12))
+        option_row = ttk.Frame(options, style="Card.TFrame")
+        option_row.pack(fill="x")
+        profile_group = ttk.Frame(option_row, style="Card.TFrame")
+        profile_group.pack(side="left", anchor="w")
+        ttk.Label(profile_group, text="PERFIL COMERCIAL", style="Eyebrow.TLabel").pack(anchor="w")
         default_profile = self.settings["catalog"].get("default_profile", "interno")
         profile_labels = {
             "interno": "Interno De La Buena",
             "publico": "Público",
             "comercios": "Comercios",
         }
-        self.profile = tk.StringVar(value=profile_labels.get(default_profile, "Interno De La Buena"))
-        self.profile_combo = ttk.Combobox(
-            row, textvariable=self.profile,
-            values=("Interno De La Buena", "Público", "Comercios"),
-            state="readonly", width=22,
+        self.profile = tk.StringVar(
+            value=profile_labels.get(default_profile, "Interno De La Buena")
         )
-        self.profile_combo.pack(side="left", padx=(8, 20))
+        self.profile_combo = ttk.Combobox(
+            profile_group,
+            textvariable=self.profile,
+            values=("Interno De La Buena", "Público", "Comercios"),
+            state="readonly",
+            width=23,
+        )
+        self.profile_combo.pack(anchor="w", pady=(5, 0))
         self.profile_combo.bind("<<ComboboxSelected>>", self._profile_changed)
-        self.include_portrait = tk.BooleanVar(value=self.settings["catalog"].get("portrait", True))
-        self.include_landscape = tk.BooleanVar(value=self.settings["catalog"].get("landscape", True))
-        self.portrait_check = ttk.Checkbutton(row, text="PDF vertical", variable=self.include_portrait)
-        self.portrait_check.pack(side="left", padx=6)
-        self.landscape_check = ttk.Checkbutton(row, text="PDF horizontal", variable=self.include_landscape)
-        self.landscape_check.pack(side="left", padx=6)
-        self.output_label = ttk.Label(options, text=f"Destino: {self.output_path}", wraplength=660)
-        self.output_label.pack(anchor="w", pady=(10, 7))
-        self.output_btn = ttk.Button(options, text="Cambiar carpeta de salida…", command=self._choose_output)
-        self.output_btn.pack(anchor="w")
 
-        actions = ttk.Frame(outer)
-        actions.pack(fill="x", pady=(4, 12))
-        self.validate_btn = ttk.Button(actions, text="Validar planilla", command=self._validate, style="Primary.TButton")
+        format_group = ttk.Frame(option_row, style="Card.TFrame")
+        format_group.pack(side="left", padx=(34, 0), anchor="w")
+        ttk.Label(format_group, text="FORMATOS PDF", style="Eyebrow.TLabel").pack(anchor="w")
+        format_checks = ttk.Frame(format_group, style="Card.TFrame")
+        format_checks.pack(anchor="w", pady=(7, 0))
+        self.include_portrait = tk.BooleanVar(
+            value=self.settings["catalog"].get("portrait", True)
+        )
+        self.include_landscape = tk.BooleanVar(
+            value=self.settings["catalog"].get("landscape", True)
+        )
+        self.portrait_check = ttk.Checkbutton(
+            format_checks, text="Vertical", variable=self.include_portrait
+        )
+        self.portrait_check.pack(side="left", padx=(0, 12))
+        self.landscape_check = ttk.Checkbutton(
+            format_checks, text="Horizontal", variable=self.include_landscape
+        )
+        self.landscape_check.pack(side="left")
+
+        output_row = ttk.Frame(options, style="Card.TFrame")
+        output_row.pack(fill="x", pady=(14, 0))
+        output_copy = ttk.Frame(output_row, style="Card.TFrame")
+        output_copy.pack(side="left", fill="x", expand=True)
+        ttk.Label(output_copy, text="CARPETA DE SALIDA", style="Eyebrow.TLabel").pack(anchor="w")
+        self.output_label = ttk.Label(
+            output_copy,
+            text=f"Destino: {self.output_path}",
+            wraplength=620,
+            style="Muted.TLabel",
+        )
+        self.output_label.pack(anchor="w", pady=(4, 0))
+        self.output_btn = ttk.Button(
+            output_row,
+            text="Cambiar carpeta",
+            command=self._choose_output,
+            style="Secondary.TButton",
+        )
+        self.output_btn.pack(side="right", padx=(12, 0), anchor="center")
+
+        actions = ttk.Frame(content, style="App.TFrame")
+        actions.grid(row=3, column=0, columnspan=2, sticky="new", pady=(1, 12))
+        self.validate_btn = ttk.Button(
+            actions,
+            text="Validar planilla",
+            command=self._validate,
+            style="Primary.TButton",
+        )
         self.validate_btn.pack(side="left")
-        self.preview_btn = ttk.Button(actions, text="Previsualizar PDF", command=self._preview, state="disabled")
-        self.preview_btn.pack(side="left", padx=10)
-        self.generate_btn = ttk.Button(actions, text="Generar catálogo", command=self._generate, style="Primary.TButton", state="disabled")
-        self.generate_btn.pack(side="left")
-        self.history_btn = ttk.Button(actions, text="Historial", command=self._show_history)
+        self.preview_btn = ttk.Button(
+            actions,
+            text="Previsualizar PDF",
+            command=self._preview,
+            state="disabled",
+            style="Secondary.TButton",
+        )
+        self.preview_btn.pack(side="left", padx=(9, 0))
+        self.generate_btn = ttk.Button(
+            actions,
+            text="Generar catálogo",
+            command=self._generate,
+            style="Gold.TButton",
+            state="disabled",
+        )
+        self.generate_btn.pack(side="left", padx=(9, 0))
+        self.history_btn = ttk.Button(
+            actions,
+            text="Historial",
+            command=self._show_history,
+            style="Secondary.TButton",
+        )
         self.history_btn.pack(side="right", padx=(8, 0))
-        self.progress = ttk.Progressbar(actions, mode="indeterminate", length=150)
-        self.progress.pack(side="right", padx=4)
+        self.progress = ttk.Progressbar(
+            actions, mode="indeterminate", length=130, style="Horizontal.TProgressbar"
+        )
+        self.progress.pack(side="right", padx=(8, 4), pady=9)
 
-        report_box = ttk.LabelFrame(outer, text="Resultado de validación", padding=10, style="Section.TLabelframe")
-        report_box.pack(fill="both", expand=True)
-        report_body = ttk.Frame(report_box)
+        report_box = ttk.LabelFrame(
+            content, text="ESTADO DEL PROCESO", style="Card.TLabelframe", padding=10
+        )
+        report_box.grid(row=4, column=0, columnspan=2, sticky="nsew")
+        content.rowconfigure(4, weight=1)
+        report_body = tk.Frame(
+            report_box,
+            bg="#FBFAF5",
+            highlightbackground=BRAND["border"],
+            highlightthickness=1,
+        )
         report_body.pack(fill="both", expand=True)
-        self.report = tk.Text(report_body, height=9, wrap="word", font=("TkFixedFont", 9), relief="flat", bg="#fbfcfa")
-        report_scroll = ttk.Scrollbar(report_body, orient="vertical", command=self.report.yview)
+        self.report = tk.Text(
+            report_body,
+            height=8,
+            wrap="word",
+            font=("Helvetica", 9),
+            relief="flat",
+            borderwidth=0,
+            padx=13,
+            pady=11,
+            bg="#FBFAF5",
+            fg=BRAND["ink"],
+            insertbackground=BRAND["forest"],
+            selectbackground="#DCE6D8",
+            selectforeground=BRAND["forest_deep"],
+        )
+        report_scroll = ttk.Scrollbar(
+            report_body, orient="vertical", command=self.report.yview
+        )
         self.report.configure(yscrollcommand=report_scroll.set)
         self.report.pack(side="left", fill="both", expand=True)
         report_scroll.pack(side="right", fill="y")
         self.report.insert(
             "1.0",
-            "Seleccioná la lista de productos y presioná ‘Validar planilla’.\n\n"
-            "El perfil Interno De La Buena conserva Compra, Venta sugerida y Margen declarado. "
-            "Los perfiles Público y Comercios separan la información que se puede compartir.\n\n"
-            "Los sellos mantienen por defecto las reglas históricas del catálogo original. "
-            "Se puede configurar el modo explícito en settings.json para no inferir atributos."
+            "Tu espacio de trabajo está listo.\n\n"
+            "1. Elegí la planilla de productos y la carpeta de fotografías.\n"
+            "2. Seleccioná el perfil comercial y los formatos PDF.\n"
+            "3. Validá la información antes de previsualizar o generar.\n\n"
+            "El perfil Interno conserva Compra, Venta sugerida y Margen declarado. "
+            "Los perfiles Público y Comercios separan la información que se puede compartir.",
         )
         self.report.configure(state="disabled")
-        ttk.Label(outer, text="Aplicación local · Los archivos y catálogos permanecen en esta computadora.", foreground="#667066").pack(anchor="w", pady=(10, 0))
+
+        footer = tk.Frame(content, bg=BRAND["paper"])
+        footer.grid(row=5, column=0, columnspan=2, sticky="ew", pady=(10, 0))
+        tk.Label(
+            footer,
+            text="●",
+            bg=BRAND["paper"],
+            fg=BRAND["leaf"],
+            font=("Helvetica", 9, "bold"),
+        ).pack(side="left")
+        tk.Label(
+            footer,
+            text="  Procesamiento local · Tus planillas, fotos y catálogos permanecen en esta computadora.",
+            bg=BRAND["paper"],
+            fg=BRAND["muted"],
+            font=("Helvetica", 8),
+        ).pack(side="left")
+        tk.Label(
+            footer,
+            text="DE LA BUENA",
+            bg=BRAND["paper"],
+            fg=BRAND["forest"],
+            font=("Helvetica", 8, "bold"),
+        ).pack(side="right")
 
     def _show_history(self) -> None:
         try:

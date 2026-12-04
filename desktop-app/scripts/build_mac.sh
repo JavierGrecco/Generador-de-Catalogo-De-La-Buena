@@ -4,8 +4,19 @@ cd "$(dirname "$0")/.."
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 APP_VERSION="$("$PYTHON_BIN" -c 'from catalogos_app import __version__; print(__version__)')"
 APP_BUNDLE="dist/DeLaBuenaCatalogos.app"
+ICON_TEMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$ICON_TEMP_DIR"' EXIT
+ICONSET_DIR="$ICON_TEMP_DIR/DeLaBuena.iconset"
+mkdir -p "$ICONSET_DIR"
+for spec in "16 16x16" "32 16x16@2x" "32 32x32" "64 32x32@2x" "128 128x128" "256 128x128@2x" "256 256x256" "512 256x256@2x" "512 512x512" "1024 512x512@2x"; do
+  read -r size name <<< "$spec"
+  sips -z "$size" "$size" "assets/brand/delabuena-logo.jpg" --setProperty format png --out "$ICONSET_DIR/icon_$name.png" >/dev/null
+done
+ICON_PATH="$ICON_TEMP_DIR/DeLaBuena.icns"
+iconutil -c icns "$ICONSET_DIR" -o "$ICON_PATH"
 
 "$PYTHON_BIN" -m PyInstaller --noconfirm --clean --windowed \
+  --icon "$ICON_PATH" \
   --name "DeLaBuenaCatalogos" \
   --osx-bundle-identifier "com.delabuena.catalogos" \
   --add-data "assets:assets" \

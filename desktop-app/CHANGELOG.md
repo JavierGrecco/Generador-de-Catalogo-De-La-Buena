@@ -1,5 +1,15 @@
 # Cambios
 
+## 0.3.12 · Identidad De La Buena y rediseño de escritorio
+
+- Se documenta una identidad visual propia basada en el sello original del negocio: verde bosque, crema, miel y terracota, con recursos gráficos botánicos y de producto.
+- El README principal incorpora portada de marca, sello, paleta, flujo de trabajo, módulos y descargas con identidad consistente.
+- La aplicación de escritorio recibe una nueva cabecera de marca, tarjetas de pasos, jerarquía tipográfica, superficies crema y controles verdes/miel.
+- Se integra el logo original como icono de ventana; los builds generan iconos nativos ICNS para macOS e ICO para Windows.
+- Se mantiene el flujo de trabajo y todas las operaciones existentes; el rediseño no modifica las reglas comerciales ni la generación de PDF.
+
+# Cambios
+
 ## 0.3.11 · Títulos largos de categorías
 
 - Las portadas de categoría miden el ancho real del título con la fuente activa y adaptan los saltos de línea para evitar recortes en bandas verticales y horizontales.

@@ -22,3 +22,8 @@ Fotografías de producto:
 - SKU.jpg / SKU.png o el nombre de archivo declarado en la columna Imagen.
 - Se admite JPG, JPEG, PNG, WEBP, TIFF, BMP, GIF y AVIF según el soporte de Pillow.
 - Si hay varias coincidencias posibles, no se elige una automáticamente.
+
+
+Identidad visual incorporada en la aplicación:
+- brand/delabuena-logo.jpg: sello original utilizado en la cabecera y el icono de ventana.
+- Los scripts de compilación generan el recurso ICNS (macOS) y el ICO (Windows) temporalmente desde el sello original; no hace falta mantener variantes generadas en el repositorio.
