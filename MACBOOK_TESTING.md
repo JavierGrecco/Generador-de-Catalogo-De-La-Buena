@@ -53,15 +53,16 @@ Usá una copia de la planilla real y de sus recursos. No muevas ni sobrescribas 
 ## 4. Abrir la app y generar el catálogo desde la MacBook
 
 1. Abrí **De La Buena Catálogos** desde Aplicaciones o el Escritorio.
-2. En **Lista de productos**, pulsá **Seleccionar Excel o CSV…** y elegí la copia de `Lista de precios.xlsx`.
-3. Revisá el apartado **Imágenes**. La aplicación debe detectar automáticamente la carpeta `Fotos` que está junto a la planilla. Si muestra otra ubicación, pulsá **Seleccionar carpeta de imágenes…** y elegí la carpeta correcta.
-4. Dejá el perfil **Interno De La Buena** seleccionado. Es el perfil predeterminado para esta prueba.
-5. Dejá seleccionados **PDF vertical** y **PDF horizontal**.
-6. Pulsá **Validar planilla** y esperá el resultado. La pantalla informa productos listos, filas excluidas, errores y advertencias.
-7. Revisá las advertencias. Las filas sin nombre o sin precio de venta válido y los SKU duplicados posteriores deben figurar como excluidos; los demás productos válidos deben continuar.
-8. Pulsá **Previsualizar PDF** y revisá el diseño antes de crear los archivos definitivos.
-9. Pulsá **Generar catálogo**. Si existen filas excluidas, la aplicación debe explicar cuáles quedarán afuera y pedir confirmación.
-10. Al terminar, la app mostrará la carpeta de salida y ofrecerá abrirla.
+2. Revisá la nueva identidad visual: cabecera verde bosque, sello original De La Buena, frase «Sabores que hacen bien», versión y tarjetas de trabajo.
+3. En **01 · PLANILLA DE PRODUCTOS**, pulsá **Elegir Excel o CSV** y seleccioná la copia de `Lista de precios.xlsx`.
+4. En **02 · FOTOGRAFÍAS**, confirmá que la carpeta `Fotos` junto a la planilla esté seleccionada. Si no, pulsá **Elegir carpeta de fotos** y elegí la ubicación correcta.
+5. En **03 · CONFIGURACIÓN DEL CATÁLOGO**, dejá **Interno De La Buena** como perfil comercial y mantené seleccionados los formatos **Vertical** y **Horizontal**.
+6. En **CARPETA DE SALIDA**, comprobá el destino. Podés cambiarlo con **Cambiar carpeta** si querés usar otra ubicación para la prueba.
+7. Pulsá **Validar planilla** y revisá el área **ESTADO DEL PROCESO**. Debe informar productos listos, filas excluidas, errores y advertencias.
+8. Revisá las advertencias. Las filas sin nombre o sin precio de venta válido y los SKU duplicados posteriores deben figurar como excluidos; los demás productos válidos deben continuar.
+9. Pulsá **Previsualizar PDF** y revisá ambas composiciones antes de generar los archivos definitivos.
+10. Pulsá **Generar catálogo**. Si existen filas excluidas, la aplicación debe explicar cuáles quedarán afuera y pedir confirmación.
+11. Al terminar, abrí la carpeta de salida desde el aviso de finalización o desde el destino configurado. **Historial** permite revisar generaciones anteriores.
 
 La carpeta de salida predeterminada está en **Documentos / De La Buena / Catálogos**. Cada generación crea una carpeta nueva con fecha y hora para no sobrescribir un catálogo anterior.
 
@@ -72,14 +73,17 @@ En esa carpeta deben aparecer, según las opciones y perfil elegidos:
 - `catalogo_completo.csv` (perfil Interno)
 - `informe_validacion.json`
 
-**Este es el punto central de la prueba:** confirmar que pudiste crear y abrir estos archivos desde la aplicación que corre en tu MacBook, usando la planilla y fotografías locales.
+El pie de la ventana debe indicar que el procesamiento es local y que las planillas, fotos y catálogos permanecen en esta computadora.
+
+**Este es el punto central de la prueba:** confirmar que pudiste crear y abrir estos archivos desde la nueva aplicación en tu MacBook, usando la planilla y fotografías locales.
 
 ## 5. Qué revisar en el catálogo generado
 
 Compará los PDF nuevos con el catálogo que produce hoy el generador original usando una copia de la misma planilla y recursos:
 
 - Cantidad de productos y orden por categoría, marca y producto.
-- Portada general, logo, contacto, portadas de categoría y paleta histórica de 14 colores.
+- Identidad de la aplicación: sello original en la cabecera y el icono de ventana, frase de marca, cabecera verde bosque, tarjetas, botones y legibilidad en el tamaño de pantalla del MacBook.
+- Portada general del PDF, logo, contacto, portadas de categoría y paleta histórica de 14 colores.
 - Fotografías correctas asociadas por SKU o referencia; revisar que el PDF no se vuelva innecesariamente pesado y que las fotos pequeñas mantengan nitidez.
 - Sellos Orgánico, Vegano y Sin TACC según las reglas históricas de De La Buena.
 - Tamaño, presentación, descripciones y textos introductorios de categoría.
