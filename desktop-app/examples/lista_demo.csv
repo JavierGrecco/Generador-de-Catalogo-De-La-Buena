@@ -1,0 +1,3 @@
+SKU;CATEGORIA;PRODUCTOS;MARCAS;PRECIO VTA SUGERIDO;PRECIO NEGOCIO;TAMAÑO;PRESENTACION;DESCRIPCION;Imagen;ORGANICO;VEGANO;SIN TACC
+DB-DEMO-001;Jugos;Jugo de manzana;De La Buena;2500,00;1600;1 L;6 unidades;Jugo de manzana de ejemplo;DB-DEMO-001;Sí;Sí;Sí
+DB-DEMO-002;Infusiones;Té de hierbas;De La Buena;1800;1100;50 g;12 unidades;Mezcla de hierbas de ejemplo;DB-DEMO-002;No;Sí;No
