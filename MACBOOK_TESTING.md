@@ -19,7 +19,7 @@ uname -m
 
 ## 2. Descargar la aplicación ya compilada
 
-1. Según el resultado de `uname -m` del paso anterior, abrí [Descargas 0.3.12](DESCARGAS.md) y elegí el enlace directo **Mac Apple Silicon (ARM64)** o **Mac Intel (x86_64)** del build #122.
+1. Según el resultado de `uname -m` del paso anterior, abrí [Descargas 0.3.12](DESCARGAS.md) y elegí el enlace directo **Mac Apple Silicon (ARM64)** o **Mac Intel (x86_64)** del build #123.
 2. Descargá el artefacto de la arquitectura correspondiente. No uses el paquete Intel en una Mac Apple Silicon ni viceversa.
 3. macOS descargará un ZIP contenedor de GitHub Actions. Descomprimilo; dentro encontrarás el ZIP de la aplicación. Descomprimí también ese segundo ZIP.
 4. Mové `DeLaBuenaCatalogos.app` a Aplicaciones o al Escritorio.
