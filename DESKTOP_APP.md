@@ -1,6 +1,6 @@
 # Aplicación de escritorio De La Buena
 
-> **Antes de incorporar a main:** completar el [protocolo de prueba local en MacBook](MACBOOK_TESTING.md). Esta rama se mantiene separada y el merge queda pendiente de esa validación.
+> **Estado:** la versión 0.3.12 ya está centralizada en `main`. La prueba manual en MacBook y la primera prueba en Windows siguen siendo verificaciones de producto posteriores a la integración.
 
 ## Alcance y estado
 
@@ -27,7 +27,7 @@ El [paquete Windows x64](DESCARGAS.md) es un ZIP autocontenido con la carpeta co
 Requisitos: macOS, Python 3.11 o superior y una distribución de Python que incluya Tcl/Tk.
 
 ~~~bash
-git clone -b feature/desktop-app-macos-windows https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena.git
+git clone https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena.git
 cd Generador-de-Catalogo-De-La-Buena/desktop-app
 
 python3 -m venv .venv
@@ -51,7 +51,7 @@ El paquete se genera en desktop-app/dist/DeLaBuenaCatalogos.app. La compilación
 Requisitos: Windows 10/11, Python 3.11 o superior con Tcl/Tk y PowerShell.
 
 ~~~powershell
-git clone -b feature/desktop-app-macos-windows https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena.git
+git clone https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena.git
 cd Generador-de-Catalogo-De-La-Buena/desktop-app
 
 py -3.11 -m venv .venv

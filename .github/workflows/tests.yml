@@ -1,7 +1,7 @@
 name: Desktop tests
 
 on:
-  # Los PR ya validan la rama feature; no duplicar el workflow por cada push.
+  # La rama main es la fuente de verdad; cada PR a main se valida antes de integrar.
   push:
     branches: [main]
     paths:

@@ -47,4 +47,6 @@ El original ya ofrecía más que un PDF básico: portada general, portadas de ca
 
 ## Integración
 
-La rama de trabajo es `feature/desktop-app-macos-windows` y la propuesta permanece en el Pull Request #1. `main` sigue conservando el script original. No se recomienda retirar el generador anterior hasta que la revisión comparativa sea aprobada por el negocio.
+La aplicación de escritorio se integró en `main` mediante el Pull Request #1 (squash merge, 5 de diciembre de 2026). La fuente de verdad del proyecto es ahora `main`; los cambios futuros deben desarrollarse en ramas breves y entrar por Pull Request.
+
+El archivo histórico `generador_catalogo.py` continúa en la raíz y conserva exactamente su contenido original. No se debe eliminar ni reemplazar hasta que el negocio apruebe expresamente la comparación funcional entre el generador y la aplicación nueva.

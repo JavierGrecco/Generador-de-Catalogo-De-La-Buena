@@ -4,7 +4,13 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - feature/desktop-app-macos-windows
+      - main
+    paths:
+      - ".github/workflows/build-desktop.yml"
+      - "desktop-app/**"
+      - "generador_catalogo.py"
+      - "scripts/**"
+      - "assets/brand/**"
     tags:
       - "desktop-v*"
 
@@ -155,7 +161,7 @@ jobs:
           retention-days: 90
 
   cleanup-retired-artifacts:
-    name: Remove retired desktop artifacts
+    name: Keep only the latest desktop packages
     runs-on: ubuntu-latest
     needs: build
     if: ${{ needs.build.result == 'success' }}
@@ -163,24 +169,72 @@ jobs:
       actions: write
       contents: read
     steps:
-      - name: Delete obsolete 0.3.5 and 0.3.6 packages
+      - name: Remove superseded platform packages
         uses: actions/github-script@v8
         with:
           script: |
-            const artifactIds = [15665488060,15667213415,15667177679,15669902195,15669676288,15669037293,15670228753,15670223492,15669168840,15671042443,15670158107,15671965937,15670938514,15670853367,15671796634,15671256250,15670528988];
-            for (const artifactId of artifactIds) {
+            const packageNames = new Set([
+              "DeLaBuenaCatalogos-macOS-ARM64",
+              "DeLaBuenaCatalogos-macOS-Intel",
+              "DeLaBuenaCatalogos-Windows-x64"
+            ]);
+
+            // Collect every page before deleting so pagination cannot skip records.
+            const artifacts = await github.paginate(
+              github.rest.actions.listArtifactsForRepo,
+              {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                per_page: 100
+              }
+            );
+
+            const currentRunArtifacts = artifacts.filter(
+              artifact =>
+                packageNames.has(artifact.name) &&
+                Number(artifact.workflow_run?.id) === context.runId &&
+                !artifact.expired
+            );
+            const currentPlatforms = new Set(
+              currentRunArtifacts.map(artifact => artifact.name)
+            );
+
+            // Never prune previous builds unless this run has all three verified packages.
+            if (currentPlatforms.size !== packageNames.size) {
+              throw new Error(
+                `Expected three current desktop packages, found: ${[...currentPlatforms].join(", ")}`
+              );
+            }
+
+            const obsolete = artifacts.filter(
+              artifact =>
+                packageNames.has(artifact.name) &&
+                Number(artifact.workflow_run?.id) !== context.runId
+            );
+
+            let deleted = 0;
+            for (const artifact of obsolete) {
+              if (!artifact.workflow_run?.id) {
+                core.warning(`Skipping artifact ${artifact.id}: no workflow run metadata`);
+                continue;
+              }
               try {
                 await github.rest.actions.deleteArtifact({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
-                  artifact_id: artifactId
+                  artifact_id: artifact.id
                 });
-                core.info(`Deleted retired artifact ${artifactId}`);
+                deleted += 1;
+                core.info(`Deleted superseded package ${artifact.name} (${artifact.id})`);
               } catch (error) {
                 if (error.status === 404) {
-                  core.info(`Artifact ${artifactId} was already deleted or expired`);
+                  core.info(`Artifact ${artifact.id} was already deleted or expired`);
                   continue;
                 }
                 throw error;
               }
             }
+
+            core.notice(
+              `Kept the three packages from run ${context.runId}; deleted ${deleted} superseded desktop packages.`
+            );

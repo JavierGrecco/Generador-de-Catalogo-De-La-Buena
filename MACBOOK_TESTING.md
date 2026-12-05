@@ -2,9 +2,9 @@
 
 **Contexto:** la versión 0.3.9 ya se probó en tu MacBook: abrió y generó el catálogo correctamente. Esta guía verifica la nueva identidad visual y la regresión del PDF en la versión 0.3.12, utilizando la misma planilla y carpeta de fotografías.
 
-**Rama única:** `feature/desktop-app-macos-windows`  
-**Versión piloto:** 0.3.12  
-**Regla:** no hacer merge a `main` hasta terminar esta prueba y revisar los catálogos generados.
+**Rama principal:** `main`  
+**Versión:** 0.3.12  
+**Estado:** la aplicación ya está centralizada. Esta guía registra la validación manual pendiente en el equipo real.
 
 ## 1. Identificar qué paquete corresponde a tu MacBook
 
@@ -19,7 +19,7 @@ uname -m
 
 ## 2. Descargar la aplicación ya compilada
 
-1. Según el resultado de `uname -m` del paso anterior, abrí [Descargas 0.3.12](DESCARGAS.md) y elegí el enlace directo **Mac Apple Silicon (ARM64)** o **Mac Intel (x86_64)** del build #115.
+1. Según el resultado de `uname -m` del paso anterior, abrí [Descargas 0.3.12](DESCARGAS.md) y elegí el enlace directo **Mac Apple Silicon (ARM64)** o **Mac Intel (x86_64)** del build #122.
 2. Descargá el artefacto de la arquitectura correspondiente. No uses el paquete Intel en una Mac Apple Silicon ni viceversa.
 3. macOS descargará un ZIP contenedor de GitHub Actions. Descomprimilo; dentro encontrarás el ZIP de la aplicación. Descomprimí también ese segundo ZIP.
 4. Mové `DeLaBuenaCatalogos.app` a Aplicaciones o al Escritorio.

@@ -1,0 +1,98 @@
+name: Cleanup merged branches
+
+on:
+  # Run once when this workflow is introduced, then on every PR closed against main.
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/cleanup-merged-branches.yml"
+  pull_request:
+    branches: [main]
+    types: [closed]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  delete-merged-head-branches:
+    name: Delete unchanged branches from merged PRs
+    if: ${{ github.event_name == 'push' || github.event.pull_request.merged == true }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete safely merged branches
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const repositoryFullName = `${owner}/${repo}`.toLowerCase();
+
+            const [closedPulls, openPulls] = await Promise.all([
+              github.paginate(github.rest.pulls.list, {
+                owner, repo, state: "closed", base: "main", per_page: 100
+              }),
+              github.paginate(github.rest.pulls.list, {
+                owner, repo, state: "open", base: "main", per_page: 100
+              })
+            ]);
+
+            const mergedByBranch = new Map();
+            for (const pull of closedPulls) {
+              const branch = pull.head?.ref;
+              const headRepository = pull.head?.repo?.full_name?.toLowerCase();
+              if (
+                !pull.merged_at ||
+                pull.base?.ref !== "main" ||
+                !branch ||
+                branch === "main" ||
+                headRepository !== repositoryFullName
+              ) continue;
+
+              const existing = mergedByBranch.get(branch);
+              if (!existing || new Date(pull.merged_at) > new Date(existing.merged_at)) {
+                mergedByBranch.set(branch, pull);
+              }
+            }
+
+            let deleted = 0;
+            for (const [branch, pull] of mergedByBranch) {
+              const usedByOpenPull = openPulls.some(
+                openPull =>
+                  openPull.head?.ref === branch &&
+                  openPull.head?.repo?.full_name?.toLowerCase() === repositoryFullName
+              );
+              if (usedByOpenPull) {
+                core.info(`Keeping ${branch}: another open PR still uses it.`);
+                continue;
+              }
+
+              let branchInfo;
+              try {
+                branchInfo = await github.rest.repos.getBranch({ owner, repo, branch });
+              } catch (error) {
+                if (error.status === 404) {
+                  core.info(`Branch ${branch} is already absent.`);
+                  continue;
+                }
+                throw error;
+              }
+
+              if (branchInfo.data.protected) {
+                core.info(`Keeping ${branch}: it is protected.`);
+                continue;
+              }
+              if (branchInfo.data.commit.sha !== pull.head.sha) {
+                core.info(`Keeping ${branch}: it advanced after PR #${pull.number} was merged.`);
+                continue;
+              }
+
+              await github.rest.git.deleteRef({
+                owner,
+                repo,
+                ref: `heads/${branch}`
+              });
+              deleted += 1;
+              core.notice(`Deleted merged branch ${branch} (PR #${pull.number}).`);
+            }
+
+            core.notice(`Merged branch cleanup complete. Deleted ${deleted} branch(es).`);

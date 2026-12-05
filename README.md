@@ -35,6 +35,7 @@
 - [Privacidad y datos locales](#-privacidad-y-datos-locales)
 - [Generador original](#-generador-original)
 - [Desarrollo y validaciones](#-desarrollo-y-validaciones)
+- [Contribuir y mantenimiento](#-contribuir-y-mantenimiento)
 - [Documentación](#-documentación)
 
 ---
@@ -222,7 +223,7 @@ python -m catalogos_app
 
 En cada PR, GitHub Actions prueba Ubuntu (Python 3.11 y 3.12), Windows (3.11) y macOS (3.11). Los paquetes se construyen en runners nativos para macOS ARM64, macOS Intel y Windows x64.
 
-El trabajo continúa en `feature/desktop-app-macos-windows`. La PR #1 permanece abierta, en borrador y sin merge hasta completar las validaciones manuales y recibir aprobación expresa.
+El desarrollo se centraliza en `main`. Para incorporar cambios, abrí una rama de trabajo y una PR; consultá el [proceso de contribución y mantenimiento](CONTRIBUTING.md).
 
 ## 📚 Documentación
 
@@ -232,6 +233,7 @@ El trabajo continúa en `feature/desktop-app-macos-windows`. La PR #1 permanece 
 - [🖥️ Prueba manual en Windows](WINDOWS_TESTING.md)
 - [🎨 Guía de identidad visual](assets/brand/BRAND.md)
 - [📝 Historial de cambios](desktop-app/CHANGELOG.md)
+- [🤝 Contribuir y mantenimiento](CONTRIBUTING.md)
 - [✅ Checklist de validación](desktop-app/CHECKLIST_PILOTO.md)
 
 <div align="center">
