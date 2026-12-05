@@ -2,13 +2,13 @@
   <h1>⬇️ Descargas · De La Buena Catálogos</h1>
   <p><strong>Aplicación de escritorio · Versión 0.3.12</strong></p>
   <p>
-    <img src="https://img.shields.io/badge/Build-115%20verificado-2D6A4F?style=for-the-badge" alt="Build 115 verificado">
+    <img src="https://img.shields.io/badge/Build-122%20verificado-2D6A4F?style=for-the-badge" alt="Build 122 verificado">
     <img src="https://img.shields.io/badge/macOS-ARM64%20%7C%20Intel-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Apple Silicon e Intel">
     <img src="https://img.shields.io/badge/Windows-x64-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Windows x64">
   </p>
 </div>
 
-Los tres paquetes pertenecen a la misma ejecución exitosa **[build #115 en GitHub Actions](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47418720889)**. Cada paquete fue compilado y verificado para su plataforma.
+Los tres paquetes pertenecen a la misma ejecución exitosa **[build #122 en GitHub Actions](https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47419318114)**. Cada paquete fue compilado y verificado para su plataforma.
 
 - **Versión:** 0.3.12
 - **Vencimiento de los artefactos:** **4 de marzo de 2027 (UTC)**.
@@ -20,7 +20,7 @@ Los tres paquetes pertenecen a la misma ejecución exitosa **[build #115 en GitH
 
 Para Mac con procesadores Apple M1, M2, M3, M4 y posteriores.
 
-<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47418720889/artifacts/15884883026"><strong>🍎 DESCARGAR De La Buena Catálogos 0.3.12 · Mac Apple Silicon</strong></a></p>
+<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47419318114/artifacts/15884573906"><strong>🍎 DESCARGAR De La Buena Catálogos 0.3.12 · Mac Apple Silicon</strong></a></p>
 
 Artefacto: `DeLaBuenaCatalogos-macOS-ARM64`.
 
@@ -28,7 +28,7 @@ Artefacto: `DeLaBuenaCatalogos-macOS-ARM64`.
 
 Para Mac con procesador Intel.
 
-<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47418720889/artifacts/15884548461"><strong>🍎 DESCARGAR De La Buena Catálogos 0.3.12 · Mac Intel</strong></a></p>
+<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47419318114/artifacts/15885847487"><strong>🍎 DESCARGAR De La Buena Catálogos 0.3.12 · Mac Intel</strong></a></p>
 
 Artefacto: `DeLaBuenaCatalogos-macOS-Intel`.
 
@@ -36,7 +36,7 @@ Artefacto: `DeLaBuenaCatalogos-macOS-Intel`.
 
 Para Windows 10/11 de 64 bits.
 
-<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47418720889/artifacts/15885980275"><strong>🖥️ DESCARGAR De La Buena Catálogos 0.3.12 · Windows x64</strong></a></p>
+<p align="center"><a href="https://github.com/JavierGrecco/Generador-de-Catalogo-De-La-Buena/actions/runs/47419318114/artifacts/15884684005"><strong>🖥️ DESCARGAR De La Buena Catálogos 0.3.12 · Windows x64</strong></a></p>
 
 Artefacto: `DeLaBuenaCatalogos-Windows-x64`.
 
@@ -68,7 +68,7 @@ Para comprobar la arquitectura, ejecutá `uname -m` en Terminal: `arm64` es Appl
 
 ---
 
-## ✅ Qué se verificó en el build #115
+## ✅ Qué se verificó en el build #122
 
 - **🍎 Mac ARM64 e Intel:** arquitectura correcta, versión 0.3.12, firma ad-hoc válida, verificación estricta de la app después de extraer el ZIP final y `--self-test` exitoso.
 - **🖥️ Windows x64:** ejecutable PE32+ x86-64, carpeta `_internal` presente, FileVersion y ProductVersion 0.3.12, y `--self-test` exitoso desde la carpeta empaquetada.
@@ -76,7 +76,7 @@ Para comprobar la arquitectura, ejecutá `uname -m` en Terminal: `arm64` es Appl
 - **Identidad De La Buena:** el sello original está integrado en la cabecera de la aplicación y como icono de ventana; los paquetes incluyen iconos nativos ICNS/ICO generados en carpetas temporales durante el build.
 - En los tres runners pasaron la compilación, Ruff y la suite de pruebas de la aplicación.
 - La suite de integración de la PR pasó en Ubuntu Python 3.11/3.12, Windows Python 3.11 y macOS Python 3.11.
-- El job de mantenimiento del build #115 terminó correctamente y retiró los artefactos históricos 0.3.5 y 0.3.6.
+- El job de mantenimiento del build #122 terminó correctamente y retiró los artefactos históricos 0.3.5 y 0.3.6.
 
 Estas comprobaciones automáticas no sustituyen la prueba visual y funcional con la planilla y las fotografías reales del negocio.
 
